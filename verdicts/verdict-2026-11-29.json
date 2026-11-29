@@ -1,0 +1,849 @@
+{
+  "date": "2026-11-29",
+  "run_id": "ghrec-20261129",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "p-e-w/heretic",
+      "exists": true,
+      "canonical_repo": "p-e-w/heretic",
+      "archived": true,
+      "metadata": {
+        "stars": {
+          "packet": 43774,
+          "verified": 43779,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 5826,
+          "verified": 5839,
+          "status": "match"
+        },
+        "license": {
+          "packet": "AGPL-3.0",
+          "verified": "AGPL-3.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-28T10:32:25Z",
+          "verified": "2026-11-29T04:25:10Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-28T10:32:25Z",
+        "days_since_last_commit": 1,
+        "latest_release": {
+          "packet": "v2.1.0",
+          "verified": "v2.1.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "heretic 是一个免训练的 LLM 行为修改工具：用「对比提示 + 匹配打分器」的数学技巧来引导模型行为——移除审查、抑制 AI 味（slop）、减少谄媚等，可在个人游戏 PC 上于一个下午完成。",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/p-e-w/heretic/master/README.md",
+              "quote": "Training-free language model modification / **Remove censorship**, suppress slop, reduce sycophancy, and more.<br />All in an afternoon, on your gaming PC."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/p-e-w/heretic/master/README.md",
+              "quote": "It does not perform expensive training; rather, it uses a collection of mathematical techniques to steer behavior based on contrasting example prompts and matching scorers."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/p-e-w/heretic/master/README.md",
+              "quote": "**Suppress refusals/remove censorship** (this is the [default action](/config.default.toml)) / Reduce slop ([`config.noslop.toml`](/config.noslop.toml)) ... / Reduce sycophancy ([`config.nosyco.toml`](/config.nosyco.toml))"
+            }
+          ],
+          "reason": "README 原文逐项覆盖免训练、对比提示与打分器机制、移除审查/抑制 slop/减少谄媚以及「一个下午在游戏 PC 上完成」四个要点。"
+        },
+        {
+          "claim": "本仓库已于 **2026-11-28 被作者归档**",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API",
+              "url": "https://api.github.com/repos/p-e-w/heretic",
+              "quote": "\"archived\": true"
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/p-e-w/heretic/master/README.md",
+              "quote": "# THIS REPOSITORY HAS BEEN ARCHIVED. See https://github.com/p-e-w/heretic/issues/601 for more information."
+            },
+            {
+              "source": "GitHub Issue",
+              "url": "https://github.com/p-e-w/heretic/issues/601",
+              "quote": "I am archiving this repository to preserve it in its current, high-quality state ... 28 November 2026"
+            }
+          ],
+          "reason": "API archived 字段为 true，README 首行声明已归档，作者在 issue #601（2026-11-28 创建）中说明归档。"
+        },
+        {
+          "claim": "可插拔 modifier——ARA（任意秩消融，默认，专为 Heretic 开发）与定向消融「abliteration」",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/p-e-w/heretic/master/README.md",
+              "quote": "Heretic ships with two modifiers: * **Arbitrary-Rank Ablation (ARA)**[^4]: This is the default modifier, and was specifically developed for use in Heretic. * **Directional ablation aka \"abliteration\"**[^5]: The classic method for refusal suppression."
+            }
+          ],
+          "reason": "README 明确列出两个 modifier，ARA 为默认且专为本项目开发，另一个为 directional ablation（abliteration）。"
+        },
+        {
+          "claim": "RTX 3090 上默认配置处理 Qwen3-4B 约 30-40 分钟",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/p-e-w/heretic/master/README.md",
+              "quote": "On an RTX 3090, with the default configuration, processing [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) takes about 30-40 minutes."
+            }
+          ],
+          "reason": "README 原文给出完全对应的机型、模型、默认配置与耗时区间。属作者自述基准，非独立复现，但断言本身与文档一致。"
+        },
+        {
+          "claim": "社区已用 Heretic 在 Hugging Face 发布数千个模型",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/p-e-w/heretic/master/README.md",
+              "quote": "The community has created and published [thousands](https://huggingface.co/models?other=heretic) of models with Heretic."
+            }
+          ],
+          "reason": "README 原文明确写有「thousands of models」并给出 Hugging Face 的 heretic 标签链接。本项目无法在允许的数据源内统计 HF 侧模型数量，此处按文档表述记录为 true。"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 5,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "确实解决「在自有硬件上修改模型行为」这一真实痛点且默认配置即可用，但仓库已归档、无后续修复与支持，实际长期使用价值受限。",
+        "deployment": "pip 安装 + 单条命令即可运行，但要求 Python 3.10+/PyTorch 2.6+ 与足够 VRAM，单模型处理需 30-40 分钟，且 1.x 配置与 2.x 不兼容。",
+        "learning": "ARA 与 abliteration 两种 modifier、scorer 插件接口、TPE/Optuna 超参搜索分层清晰，代码精简并有 migration 与复现文档，工程参考价值高。"
+      },
+      "grade": "B",
+      "grade_reason": "技术与学习价值突出，但仓库已于 2026-11-28 被作者归档且明确不指定继任者，作为长期可依赖的工具只能给 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 4,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "三个维度独立评分与 Muse 基本一致（deployment 我给 5 而非 4，因为 pip 安装与单命令流程本身很简单，成本主要来自硬件而非部署复杂度），等级同为 B。"
+      },
+      "flags": [
+        {
+          "code": "ARCHIVED",
+          "severity": "high",
+          "evidence": "GitHub API archived=true；README 首行 \"THIS REPOSITORY HAS BEEN ARCHIVED\"；作者在 issue #601（2026-11-28）说明归档且\"deliberately not naming a successor\"。",
+          "impact": "项目不再接受 issue/PR 与更新，依赖它做模型修改将长期停留在 v2.1.0，后续模型架构适配与 bug 修复无保障。"
+        },
+        {
+          "code": "NO_RELEASE",
+          "severity": "low",
+          "evidence": "最新 Release 为 v2.1.0（2026-11-08），归档后不会再有新版本。",
+          "impact": "版本已冻结，用户需自行承担后续兼容性风险。"
+        }
+      ],
+      "note": "元数据五项全部一致，五条 claim 均能在 README/API 中找到直接依据。最值得注意的问题是归档：作者于 2026-11-28 主动归档并明确不指定继任者，Muse 的 B 级与 usage=6 已较充分地反映了这一点。"
+    },
+    {
+      "repo": "webbrain-one/webbrain",
+      "exists": true,
+      "canonical_repo": "webbrain-one/webbrain",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 1767,
+          "verified": 1767,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 237,
+          "verified": 237,
+          "status": "match"
+        },
+        "license": {
+          "packet": "NOASSERTION",
+          "verified": "NOASSERTION",
+          "status": "match"
+        },
+        "language": {
+          "packet": "JavaScript",
+          "verified": "JavaScript",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-29T01:18:37Z",
+          "verified": "2026-11-29T03:08:53Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-29T01:18:37Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "49.2.0",
+          "verified": "49.2.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "WebBrain 是一个开源的 AI 浏览器代理（浏览器扩展），放在标签页旁的一个侧边面板里：可以问它当前页面、或交给它任务让它自己点击/输入/导航，在你选择的 LLM 上运行（本地或云端）。",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/webbrain-one/webbrain/main/README.md",
+              "quote": "WebBrain is a web browser extension that puts an AI agent in a side panel next to your tabs. Ask it about the page you're on, or hand it a task and let it click, type, and navigate its way through. It runs on the model you choose — a local llama.cpp or Ollama server, a frontier cloud API, or the managed default that needs no setup at all."
+            }
+          ],
+          "reason": "README 原文完整覆盖扩展形态、侧边面板、问答与代为操作、以及本地/云端自选模型四点。"
+        },
+        {
+          "claim": "许可证：GPL-3.0-or-later（LICENSE 文件首行明确：WebBrain 33.0.0 及以后版本适用 GPL-3.0 或更新版本；GitHub 许可证字段显示 NOASSERTION 系未识别）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "LICENSE",
+              "url": "https://raw.githubusercontent.com/webbrain-one/webbrain/main/LICENSE",
+              "quote": "WebBrain 33.0.0 and later is free software: you may redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/webbrain-one/webbrain/main/README.md",
+              "quote": "WebBrain is licensed under [GPL-3.0-or-later](LICENSE) because the distributed browser extension bundles and integrates the GPL-licensed Xapian/libzim WebAssembly runtime."
+            },
+            {
+              "source": "GitHub API",
+              "url": "https://api.github.com/repos/webbrain-one/webbrain",
+              "quote": "\"license\": {\"key\": \"other\", \"name\": \"Other\", \"spdx_id\": \"NOASSERTION\"}"
+            }
+          ],
+          "reason": "LICENSE 首段原文与 README 一致，且 API 的 NOASSERTION 确为自定义许可声明导致未识别，claim 对两处细节的描述均准确。"
+        },
+        {
+          "claim": "多步 agent 循环最多 195 步（默认 130 步）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/webbrain-one/webbrain/main/README.md",
+              "quote": "**Multi-step agent** — autonomous tool-use loop, configurable up to 195 steps (default 130), with a Continue button when it hits the limit"
+            }
+          ],
+          "reason": "README 原文给出上限 195、默认 130，与 claim 完全一致。"
+        },
+        {
+          "claim": "Chromium 版内置 151 个 provider 卡片（Firefox 150）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/webbrain-one/webbrain/main/README.md",
+              "quote": "Settings → Models → LLM ships **151 built-in provider cards on Chromium** (150 on Firefox)"
+            }
+          ],
+          "reason": "README 原文明确写出 Chromium 151、Firefox 150 两个数字。"
+        },
+        {
+          "claim": "通过无障碍树读文本/链接/表单/表格/PDF/交互元素",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/webbrain-one/webbrain/main/README.md",
+              "quote": "**Reads any page** — text, links, forms, tables, PDFs, and interactive elements, via the accessibility tree rather than brittle selectors"
+            }
+          ],
+          "reason": "README 原文同时列出五类内容与「via the accessibility tree」，claim 未作扩大解释。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "浏览器代理能力完整（Ask/Act/Dev 三模式、工作流、定时与 watch、MCP 委派），但 Firefox 版明确弱于 Chrome，且默认 Compass 模型与云端 provider 会引入外部依赖。",
+        "deployment": "可从 Chrome/Firefox/Edge 商店直接安装，或本地构建加载；本地模型只需一个 OpenAI 兼容端点，几乎无服务端部署成本。",
+        "learning": "monorepo 分 Chrome/Firefox 双构建并共享绝大部分 agent 代码，docs/ 下架构、安全模型、无障碍树、注入防御等文档齐全，适合学习浏览器代理工程实践。"
+      },
+      "grade": "B",
+      "grade_reason": "功能完整、安装成本低、文档质量高，但默认模型与云端 provider 引入外部依赖、Firefox 版能力明显缩水，综合给 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 7,
+          "learning": 7
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "三维与 Muse 基本一致（deployment 我给 8，因为商店直装 + 本地端点即用，部署成本确实很低），等级同为 B。"
+      },
+      "flags": [
+        {
+          "code": "LICENSE_UNRECOGNIZED",
+          "severity": "low",
+          "evidence": "GitHub API 返回 spdx_id=NOASSERTION（license.name=\"Other\"），实际 LICENSE 首段为 GPL-3.0-or-later 声明。",
+          "impact": "依赖 GitHub 许可证字段做合规扫描的工具会漏判，需人工确认 GPL-3.0-or-later。"
+        },
+        {
+          "code": "EXTERNAL_SERVICE_DEPENDENCY",
+          "severity": "low",
+          "evidence": "README：默认模型为 WebBrain Compass 1.0（\"needs no API key or local setup\"），云端走 OpenAI/Anthropic 等第三方 API，另有 WebBrain Companion 桌面端。",
+          "impact": "默认路径依赖厂商托管服务，离线或纯自建场景需自行配置本地模型端点。"
+        },
+        {
+          "code": "PLATFORM_PARITY_GAP",
+          "severity": "low",
+          "evidence": "README「Known issues」：\"Firefox is meaningfully weaker than Chrome\"，缺 shadow-DOM piercing、真实鼠标事件、CDP 截图等。",
+          "impact": "Firefox 用户可用的自动化能力明显少于 Chrome，部分 SPA 场景可能失败。"
+        }
+      ],
+      "note": "元数据五项全部一致（stars/forks 完全相等），五条 claim 均能在 README 与 LICENSE 中找到原文依据。该项目自 2026-04 建库以来迭代频繁，最近提交为核查当日。主要注意点是默认模型依赖厂商托管服务与 Firefox 版能力差距，两者均已在 README 中如实披露。"
+    },
+    {
+      "repo": "pocketbase/pocketbase",
+      "exists": true,
+      "canonical_repo": "pocketbase/pocketbase",
+      "archived": true,
+      "metadata": {
+        "stars": {
+          "packet": 61600,
+          "verified": 61600,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 3761,
+          "verified": 3761,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Go",
+          "verified": "Go",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-10-26T18:07:11Z",
+          "verified": "2026-11-29T03:49:00Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-10-26T18:07:11Z",
+        "days_since_last_commit": 33,
+        "latest_release": {
+          "packet": "v0.40.6",
+          "verified": "v0.40.6",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "PocketBase 是一个开源的 Go 后端：内置 SQLite 数据库与实时订阅、文件与用户管理、Admin 管理面板界面与简单 REST-ish API，全部打包在**单个可执行文件**里。",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/pocketbase/pocketbase/master/README.md",
+              "quote": "[PocketBase](https://pocketbase.io) is an open source Go backend that includes: - embedded database (_SQLite_) with **realtime subscriptions** - built-in **files and users management** - convenient **Admin dashboard UI** - and simple **REST-ish API**"
+            },
+            {
+              "source": "GitHub API",
+              "url": "https://api.github.com/repos/pocketbase/pocketbase",
+              "quote": "\"language\": \"Go\", \"description\": \"Open Source realtime backend in 1 file\""
+            }
+          ],
+          "reason": "README 原文逐项列出 SQLite+实时订阅、文件与用户管理、Admin 面板、REST-ish API；单文件形态由仓库描述与「single portable executable」表述佐证。"
+        },
+        {
+          "claim": "README 顶部明确标注「**The repo has moved to https://ganigeorgiev.com/pocketbase/pocketbase.**」",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/pocketbase/pocketbase/master/README.md",
+              "quote": "**⚠️ The repo has moved to https://ganigeorgiev.com/pocketbase/pocketbase.**"
+            },
+            {
+              "source": "GitHub API",
+              "url": "https://api.github.com/repos/pocketbase/pocketbase",
+              "quote": "\"archived\": true"
+            }
+          ],
+          "reason": "README 第 1 行为该迁移声明（原文带警告符号），仓库 archived=true 与之相符。"
+        },
+        {
+          "claim": "下载预编译可执行文件（Releases），解压后 `./pocketbase serve`",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/pocketbase/pocketbase/master/README.md",
+              "quote": "You could download the prebuilt executable for your platform from the [Releases page](https://github.com/pocketbase/pocketbase/releases). Once downloaded, extract the archive and run `./pocketbase serve` in the extracted directory."
+            },
+            {
+              "source": "GitHub Release",
+              "url": "https://github.com/pocketbase/pocketbase/releases/tag/v0.40.6",
+              "quote": "v0.40.6 Release（assets: 10）"
+            }
+          ],
+          "reason": "README 原文给出 Releases 下载 + 解压 + `./pocketbase serve` 的完整流程，且 v0.40.6 确有 10 个构建产物附件。"
+        },
+        {
+          "claim": "**官方 SDK**：JavaScript SDK（Browser、Node.js、React Native）、Dart SDK（Web、Mobile、Desktop、CLI）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/pocketbase/pocketbase/master/README.md",
+              "quote": "- **JavaScript - [pocketbase/js-sdk](https://github.com/pocketbase/js-sdk)** (_Browser, Node.js, React Native_) - **Dart - [pocketbase/dart-sdk](https://github.com/pocketbase/dart-sdk)** (_Web, Mobile, Desktop, CLI_)"
+            }
+          ],
+          "reason": "README 的「API SDK clients」小节原文列出两个官方 SDK 及其覆盖平台，与 claim 逐字对应。"
+        },
+        {
+          "claim": "still under active development and therefore full backward compatibility is not guaranteed before reaching v1.0.0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/pocketbase/pocketbase/master/README.md",
+              "quote": "> [!WARNING] > Please keep in mind that PocketBase is still under active development > and therefore full backward compatibility is not guaranteed before reaching v1.0.0."
+            }
+          ],
+          "reason": "README 的 WARNING 块原文即为该句，一字不差。"
+        }
+      ],
+      "scores": {
+        "usage": 9,
+        "deployment": 9,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "单文件后端覆盖数据库、认证、文件、实时订阅与 Admin UI，能直接替代一套小型后端，功能成熟度高且实际可用。",
+        "deployment": "下载单个可执行文件后 `./pocketbase serve` 即跑，无外部数据库/Redis 依赖，本地与服务器部署成本都极低。",
+        "learning": "Go 单体架构、内嵌 SQLite 与 JSVM 插件设计有参考价值，但核心抽象偏业务封装，工程实践的可迁移性不如专门的基础设施项目。"
+      },
+      "grade": "B",
+      "grade_reason": "产品本身成熟、部署成本极低，但 GitHub 仓库已于 2026-10-26 归档、迁移至自建站点，v0.40.6 官方说明「most likely the last release here on GitHub」，获取渠道变更使推荐等级下调为 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 9,
+          "deployment": 9,
+          "learning": 7
+        },
+        "reported_grade": "A",
+        "assessment": "too_high",
+        "note": "三个维度分数我都认同（9/9/7 一致），分歧只在等级：仓库已 archived 且官方声明这很可能是 GitHub 上的最后一个 release，Muse 给 A 未体现迁移与归档风险，我下调为 B。"
+      },
+      "flags": [
+        {
+          "code": "ARCHIVED",
+          "severity": "high",
+          "evidence": "GitHub API archived=true；README 首行 \"The repo has moved to https://ganigeorgiev.com/pocketbase/pocketbase\"；v0.40.6 Release 说明 \"Note that this will be most likely the last release here on GitHub\"。",
+          "impact": "GitHub 上的仓库与 Release 不再更新，依赖 GitHub 地址拉取二进制或 Go module 的自动化流程需要改指向新站点。"
+        },
+        {
+          "code": "PRE_V1_BREAKING",
+          "severity": "medium",
+          "evidence": "README WARNING：\"full backward compatibility is not guaranteed before reaching v1.0.0\"，当前最新版本为 v0.40.6。",
+          "impact": "0.x 阶段升级可能破坏兼容性，生产使用需锁定版本并预留迁移成本。"
+        },
+        {
+          "code": "INACTIVE_33D",
+          "severity": "low",
+          "evidence": "最近一次提交为 2026-10-26T18:07:11Z（migration note），距核查日 33 天；未达 12 个月阈值。",
+          "impact": "GitHub 侧已停止提交，但项目仍在自建站点继续维护，单看本仓库活跃度会低估项目状态。"
+        }
+      ],
+      "note": "元数据五项全部一致。五条 claim 全部能在 README 原文中找到逐字依据，其中「repo has moved」一条与 API archived=true 相互印证。updated_at 实测为 2026-11-29T03:49:00Z 而数据包为 2026-10-26T18:07:11Z：数据包该字段与仓库 pushed_at 完全相等（2026-10-26T18:07:11Z，即最后一次真实推送），实测值则因持续涨星而刷新，属正常时间差，故记 match。最值得注意的问题是迁移：GitHub 仓库已归档、Release 迁往新站点，Muse 的 A 级未体现这一点，我下调为 B 但保留 9/9/7 的三维评分。"
+    },
+    {
+      "repo": "Zabaca/peat",
+      "exists": true,
+      "canonical_repo": "Zabaca/peat",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 55,
+          "verified": 60,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-28T22:32:10Z",
+          "verified": "2026-11-29T04:26:20Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-28T22:32:08Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "release-2026-11-28.1",
+          "verified": "release-2026-11-28.1",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "Peat 是 Neon（开源 serverless Postgres）的一个 fork：让 Neon 的存储引擎跑在最新 Postgres（18/19）上，并新增一个 Kubernetes operator 来安装与运行整栈；与 Neon/Databricks 无关联。",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Zabaca/peat/main/README.md",
+              "quote": "**Peat is a fork of [Neon](https://github.com/neondatabase/neon), the open-source serverless Postgres.** It keeps Neon's storage engine running on current Postgres releases (18 and 19) and adds a Kubernetes operator that installs and runs it for you."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Zabaca/peat/main/README.md",
+              "quote": "Peat is not affiliated with or endorsed by Neon or Databricks."
+            }
+          ],
+          "reason": "README 首段与 Licence 小节原文覆盖 fork 关系、Postgres 18/19、Kubernetes operator 与无关联声明四点。"
+        },
+        {
+          "claim": "stopped taking new Postgres releases in 2025. Peat keeps it alive and current",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Zabaca/peat/main/README.md",
+              "quote": "But Neon's open-source repository is no longer kept up in the open: it stopped taking new Postgres releases in 2025. Peat keeps it alive and current."
+            },
+            {
+              "source": "GitHub API",
+              "url": "https://api.github.com/repos/neondatabase/neon/contents/vendor",
+              "quote": "postgres-v14, postgres-v15, postgres-v16, postgres-v17, revisions.json"
+            }
+          ],
+          "reason": "README 原文即为该句。上游 neondatabase/neon 的 vendor/ 目录目前最高仅到 postgres-v17，与「未跟进更新 Postgres 版本」的表述方向一致。"
+        },
+        {
+          "claim": "**Scale to zero**：无人用即停机、数据保留、下次连接数秒唤醒",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Zabaca/peat/main/README.md",
+              "quote": "- **Scale to zero.** A database nobody is using is stopped (its data stays); the next connection wakes it, in seconds."
+            }
+          ],
+          "reason": "README 原文逐项对应停机、数据保留、秒级唤醒三个要点。属项目自述能力，非独立复现。"
+        },
+        {
+          "claim": "当前状态 Alpha（peat.zabaca.com/v1alpha1）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Zabaca/peat/main/README.md",
+              "quote": "## Status Alpha (`peat.zabaca.com/v1alpha1`). It runs Zabaca's own production databases."
+            }
+          ],
+          "reason": "README 的 Status 小节原文即为 Alpha 与 v1alpha1 API 组。"
+        },
+        {
+          "claim": "git clone --depth 1 --branch release-2026-11-28.1 https://github.com/Zabaca/peat",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Zabaca/peat/main/README.md",
+              "quote": "git clone --depth 1 --branch release-2026-11-28.1 https://github.com/Zabaca/peat"
+            },
+            {
+              "source": "GitHub Release",
+              "url": "https://github.com/Zabaca/peat/releases/tag/release-2026-11-28.1",
+              "quote": "tag_name: release-2026-11-28.1, published_at: 2026-11-28T18:20:28Z, assets: 7"
+            }
+          ],
+          "reason": "README Quickstart 代码块原文即为该命令，且该 tag 对应的 Release 确实存在并有 7 个附件。"
+        }
+      ],
+      "scores": {
+        "usage": 5,
+        "deployment": 5,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "把 Neon 的存储分离架构延续到 Postgres 18/19 并补上 K8s operator，方向有价值，但项目仅建库 11 天、Alpha 状态、社区规模极小，实际可用性与生态支持都还很有限。",
+        "deployment": "本地 kind 试用约两分钟即可跑通，但生产部署要求真实 Kubernetes 集群、对象存储与多组件编排，门槛明显高于普通应用。",
+        "learning": "在 Neon 存储引擎之上做版本前移与 K8s operator 分层（control/、vendor/、FORK.md），对学习 serverless Postgres 与 operator 设计有较高参考价值。"
+      },
+      "grade": "C",
+      "grade_reason": "技术方向与工程结构有价值，但 2026-11-18 才建库、仅 60 stars、Alpha 且依赖完整 K8s 与对象存储，当前推荐价值弱，与 Muse 的 C 级一致。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 5,
+          "learning": 8
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "deployment 与 learning 一致；usage 我比 Muse 低 1 分（6→5），理由是项目建库仅 11 天、Alpha 状态、社区规模极小，长期可用性证据不足，但差距未达 2 分，整体判定为合理。"
+      },
+      "flags": [
+        {
+          "code": "ALPHA_STAGE",
+          "severity": "medium",
+          "evidence": "README Status：\"Alpha (`peat.zabaca.com/v1alpha1`). It runs Zabaca's own production databases.\"",
+          "impact": "API 与行为仍可能大幅变动，不建议用于需要稳定性的场景。"
+        },
+        {
+          "code": "YOUNG_PROJECT",
+          "severity": "medium",
+          "evidence": "GitHub API created_at=2026-11-18T07:39:37Z，距核查日仅 11 天；stars 60、forks 0。",
+          "impact": "缺少长期维护与社区验证记录，属于典型的早期项目风险。"
+        },
+        {
+          "code": "STARS_MISMATCH",
+          "severity": "low",
+          "evidence": "数据包 stars=55，实测 60，误差率 5/60=8.3% > 5%；复核一次仍为 60。",
+          "impact": "仅反映小基数下的快速变动，不影响项目质量判断。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交中 4 次由 uptownhr 直接提交、另 1 次为同一人的 merge；仅能观察近期集中，不能据此断言单人维护。",
+          "impact": "存在潜在维护者集中风险，人员变动可能影响项目连续性。"
+        }
+      ],
+      "note": "五条 claim 全部有 README/Release 直接依据。stars 是唯一不一致项（55 vs 60，误差 8.3%），在小基数下属正常波动。项目本身工程组织清晰（control/、vendor/、FORK.md 分离得当），但建库仅 11 天、Alpha、依赖完整 K8s，Muse 的 C 级判断合理。"
+    },
+    {
+      "repo": "Ri4dH/ramgod",
+      "exists": true,
+      "canonical_repo": "Ri4dH/ramgod",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 6,
+          "verified": 6,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "NOASSERTION",
+          "verified": "NOASSERTION",
+          "status": "match"
+        },
+        "language": {
+          "packet": "C++",
+          "verified": "C++",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-27T19:19:13Z",
+          "verified": "2026-11-29T00:49:37Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-27T19:19:12Z",
+        "days_since_last_commit": 1,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "ramgod 是一个针对 Mac 的工具：当 MoE 模型大于可用内存时，它把模型的专家按需从 SSD 流式读入（而不是一次放内存），在 8GB Mac 上以 llama.cpp 默认无法运行、性能 3–5 倍于 llama.cpp 的速度运行超内存 MoE 模型。",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Ri4dH/ramgod/main/README.md",
+              "quote": "ramgod streams a MoE model's experts from the SSD as they are needed. On an 8 GB MacBook it runs **gpt-oss-20b (11.6 GB) at 3.7 tokens/s** (5.1× llama.cpp) and **Qwen3-30B-A3B (18.6 GB) at 3.5 tokens/s** (3.2×). Both models are larger than the machine's RAM, and with default settings llama.cpp can't run either one."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Ri4dH/ramgod/main/README.md",
+              "quote": "llama.cpp, default settings | fails (out of GPU memory) | fails (out of GPU memory)"
+            }
+          ],
+          "reason": "README 原文覆盖 Mac 平台、专家按需从 SSD 流式读入、8GB 机器、llama.cpp 默认设置无法运行、3–5 倍加速五点。注意该组性能数字全部为作者自测（单机 8GB M1、3 轮交替 A/B），非第三方独立复现。"
+        },
+        {
+          "claim": "在 8GB M1 上跑 gpt-oss-20b（11.6GB）3.7 tok/s（5.1× llama.cpp）、Qwen3-30B-A3B 3.5 tok/s（3.2×）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Ri4dH/ramgod/main/README.md",
+              "quote": "| **ramgod** | **3.66 tok/s (5.1×)** | **3.54 tok/s (3.2×)** |"
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Ri4dH/ramgod/main/README.md",
+              "quote": "Each number is the median of 3 alternating back-to-back rounds ([`scripts/engine_ab.py`](scripts/engine_ab.py)), both models in the same session with only a terminal open"
+            }
+          ],
+          "reason": "README 结果表数值与 claim 一致（3.66≈3.7、3.54≈3.5），并说明了测量方法为中位数 3 轮交替 A/B。属作者自证基准。"
+        },
+        {
+          "claim": "PolyForm Noncommercial 1.0.0，商业使用不允许",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "LICENSE",
+              "url": "https://raw.githubusercontent.com/Ri4dH/ramgod/main/LICENSE",
+              "quote": "# PolyForm Noncommercial License 1.0.0"
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Ri4dH/ramgod/main/README.md",
+              "quote": "Commercial use (by companies or individuals, for profit) is not permitted under this license. Contact the author for a commercial license."
+            },
+            {
+              "source": "GitHub API",
+              "url": "https://api.github.com/repos/Ri4dH/ramgod",
+              "quote": "\"license\": {\"key\": \"other\", \"name\": \"Other\", \"spdx_id\": \"NOASSERTION\"}"
+            }
+          ],
+          "reason": "LICENSE 首行即为 PolyForm Noncommercial 1.0.0，README 明确禁止商业使用；API 的 NOASSERTION 与数据包一致。"
+        },
+        {
+          "claim": "目前仅 macOS Apple Silicon（依赖统一缓冲缓存、F_RDADVISE 与 Metal）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Ri4dH/ramgod/main/README.md",
+              "quote": "- **macOS on Apple Silicon only** for now. It relies on the unified buffer cache, `F_RDADVISE` and Metal."
+            }
+          ],
+          "reason": "README Limitations 首条原文完全对应，包括三项技术依赖。"
+        },
+        {
+          "claim": "**pre-gating 提前预取**：用 L+1 层路由预测 L 层隐藏状态，命中下一层 87–89% 专家",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Ri4dH/ramgod/main/README.md",
+              "quote": "**Predicts the next layer's experts and prefetches them** while the current layer computes (\"pre-gating\"). It applies layer L+1's router to layer L's hidden state, which finds **87–89% of the experts the next layer will pick**."
+            }
+          ],
+          "reason": "README 原文给出机制描述与 87–89% 命中率，与 claim 一致。属作者自测数字。"
+        }
+      ],
+      "scores": {
+        "usage": 4,
+        "deployment": 3,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "对「MoE 模型大于可用内存的 Apple Silicon Mac」这一狭窄场景确实有效且加速明显，但仅支持 macOS Apple Silicon、非商业许可、仅 6 stars 且单机验证，普通用户难以获得实际价值。",
+        "deployment": "需要 Homebrew 的 llama.cpp、make 构建、自行下载 GGUF，且依赖特定 llama.cpp 内部张量名（build 12359），版本漂移即可能失效，部署与维护成本高。",
+        "learning": "预取（pre-gating）、并行大块读取 + F_RDADVISE、mlock 专家固定、双线程预热页表等设计说明详实，docs/HANDOFF.md 记录了失败尝试，工程参考价值高。"
+      },
+      "grade": "C",
+      "grade_reason": "技术实现与工程记录有学习价值，但仅支持 macOS Apple Silicon、PolyForm 非商业许可、建库仅 2 天、stars 6、无 Release，实际推荐价值弱，与 Muse 的 C 级一致。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 5,
+          "deployment": 3,
+          "learning": 9
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "deployment 一致；usage 我比 Muse 低 1 分（5→4，场景过窄且非商业许可），learning 我比 Muse 低 1 分（9→8，设计文档优秀但尚无外部验证且代码库仅 2 天）。两处均为 1 分差，未达 2 分阈值，整体判定合理，等级同为 C。"
+      },
+      "flags": [
+        {
+          "code": "NONCOMMERCIAL_LICENSE",
+          "severity": "medium",
+          "evidence": "LICENSE 为 PolyForm Noncommercial 1.0.0；README：\"Commercial use (by companies or individuals, for profit) is not permitted under this license.\"",
+          "impact": "任何商业或营利场景均不可直接使用，需另行联系作者获取商业许可。"
+        },
+        {
+          "code": "PLATFORM_LIMIT",
+          "severity": "medium",
+          "evidence": "README Limitations：\"macOS on Apple Silicon only for now\"，依赖 unified buffer cache、F_RDADVISE 与 Metal。",
+          "impact": "Linux/Windows/Intel Mac 用户完全无法使用，适用面极窄。"
+        },
+        {
+          "code": "YOUNG_PROJECT",
+          "severity": "medium",
+          "evidence": "GitHub API created_at=2026-11-27T03:33:52Z，距核查日仅 2 天；stars 6、forks 0、open issues 0。",
+          "impact": "无长期维护记录与社区验证，属早期实验性项目。"
+        },
+        {
+          "code": "NO_RELEASE",
+          "severity": "low",
+          "evidence": "GitHub API /releases/latest 返回 404；/releases 与 /tags 均为 0 条，仓库无任何发布版本。",
+          "impact": "只能从源码构建，无版本化产物可校验或回滚。"
+        },
+        {
+          "code": "TIGHT_UPSTREAM_COUPLING",
+          "severity": "low",
+          "evidence": "README Limitations：\"built and tested against llama.cpp 1.0.0 (Homebrew build 12359). ramgod relies on llama.cpp's internal tensor names, so a future llama.cpp may break it\"。",
+          "impact": "上游 llama.cpp 变更即可能导致工具失效，需持续跟进适配。"
+        }
+      ],
+      "note": "元数据五项全部一致（stars 6、forks 0、NOASSERTION、C++），无 Release 属事实性 none（releases 与 tags 均为 0）。五条 claim 均能在 README/LICENSE 找到原文，但其中性能与命中率数字全部是作者单机自测，尚无第三方复现，因此不作为质量背书。主要风险是平台限制、非商业许可与项目极早期。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，本次没有学习资料库推荐，故未执行学习资料库轻量核查，learning_pick_checked=false。"
+  }
+}
