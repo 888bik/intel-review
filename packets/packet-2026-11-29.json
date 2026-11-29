@@ -1,0 +1,152 @@
+{
+  "date": "2026-11-29",
+  "run_id": "ghrec-20261129",
+  "projects": [
+    {
+      "repo": "p-e-w/heretic",
+      "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/ai-agent/heretic.md",
+      "packet_metadata": {
+        "stars": 43774,
+        "forks": 5826,
+        "license": "AGPL-3.0",
+        "language": "Python",
+        "updated_at": "2026-11-28T10:32:25Z",
+        "latest_release": "v2.1.0"
+      },
+      "claims": [
+        "heretic 是一个免训练的 LLM 行为修改工具：用「对比提示 + 匹配打分器」的数学技巧来引导模型行为——移除审查、抑制 AI 味（slop）、减少谄媚等，可在个人游戏 PC 上于一个下午完成。",
+        "本仓库已于 **2026-11-28 被作者归档**",
+        "可插拔 modifier——ARA（任意秩消融，默认，专为 Heretic 开发）与定向消融「abliteration」",
+        "RTX 3090 上默认配置处理 Qwen3-4B 约 30-40 分钟",
+        "社区已用 Heretic 在 Hugging Face 发布数千个模型"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 4,
+        "learning": 8
+      },
+      "proposed_grade": "B"
+    },
+    {
+      "repo": "webbrain-one/webbrain",
+      "description": "Open-source AI browser agent for Chrome and Firefox (monorepo)",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/ai-agent/webbrain.md",
+      "packet_metadata": {
+        "stars": 1767,
+        "forks": 237,
+        "license": "NOASSERTION",
+        "language": "JavaScript",
+        "updated_at": "2026-11-29T01:18:37Z",
+        "latest_release": "49.2.0"
+      },
+      "claims": [
+        "WebBrain 是一个开源的 AI 浏览器代理（浏览器扩展），放在标签页旁的一个侧边面板里：可以问它当前页面、或交给它任务让它自己点击/输入/导航，在你选择的 LLM 上运行（本地或云端）。",
+        "许可证：GPL-3.0-or-later（LICENSE 文件首行明确：WebBrain 33.0.0 及以后版本适用 GPL-3.0 或更新版本；GitHub 许可证字段显示 NOASSERTION 系未识别）",
+        "多步 agent 循环最多 195 步（默认 130 步）",
+        "Chromium 版内置 151 个 provider 卡片（Firefox 150）",
+        "通过无障碍树读文本/链接/表单/表格/PDF/交互元素"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 7,
+        "learning": 7
+      },
+      "proposed_grade": "B"
+    },
+    {
+      "repo": "pocketbase/pocketbase",
+      "description": "Open Source realtime backend in 1 file",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/developer-tools/pocketbase.md",
+      "packet_metadata": {
+        "stars": 61600,
+        "forks": 3761,
+        "license": "MIT",
+        "language": "Go",
+        "updated_at": "2026-10-26T18:07:11Z",
+        "latest_release": "v0.40.6"
+      },
+      "claims": [
+        "PocketBase 是一个开源的 Go 后端：内置 SQLite 数据库与实时订阅、文件与用户管理、Admin 管理面板界面与简单 REST-ish API，全部打包在**单个可执行文件**里。",
+        "README 顶部明确标注「**The repo has moved to https://ganigeorgiev.com/pocketbase/pocketbase.**」",
+        "下载预编译可执行文件（Releases），解压后 `./pocketbase serve`",
+        "**官方 SDK**：JavaScript SDK（Browser、Node.js、React Native）、Dart SDK（Web、Mobile、Desktop、CLI）",
+        "still under active development and therefore full backward compatibility is not guaranteed before reaching v1.0.0"
+      ],
+      "proposed_scores": {
+        "usage": 9,
+        "deployment": 9,
+        "learning": 7
+      },
+      "proposed_grade": "A"
+    },
+    {
+      "repo": "Zabaca/peat",
+      "description": "Peat: a fork of Neon's open-source serverless Postgres, kept on the latest PostgreSQL (19), with a Kubernetes operator. Not affiliated with Neon or Databricks.",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/self-hosted/peat.md",
+      "packet_metadata": {
+        "stars": 55,
+        "forks": 0,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-11-28T22:32:10Z",
+        "latest_release": "release-2026-11-28.1"
+      },
+      "claims": [
+        "Peat 是 Neon（开源 serverless Postgres）的一个 fork：让 Neon 的存储引擎跑在最新 Postgres（18/19）上，并新增一个 Kubernetes operator 来安装与运行整栈；与 Neon/Databricks 无关联。",
+        "stopped taking new Postgres releases in 2025. Peat keeps it alive and current",
+        "**Scale to zero**：无人用即停机、数据保留、下次连接数秒唤醒",
+        "当前状态 Alpha（peat.zabaca.com/v1alpha1）",
+        "git clone --depth 1 --branch release-2026-11-28.1 https://github.com/Zabaca/peat"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 5,
+        "learning": 8
+      },
+      "proposed_grade": "C"
+    },
+    {
+      "repo": "Ri4dH/ramgod",
+      "description": "Run Mixture-of-Experts LLMs bigger than your RAM on a Mac, 3-5x faster than llama.cpp",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/ai-agent/ramgod.md",
+      "packet_metadata": {
+        "stars": 6,
+        "forks": 0,
+        "license": "NOASSERTION",
+        "language": "C++",
+        "updated_at": "2026-11-27T19:19:13Z",
+        "latest_release": null
+      },
+      "claims": [
+        "ramgod 是一个针对 Mac 的工具：当 MoE 模型大于可用内存时，它把模型的专家按需从 SSD 流式读入（而不是一次放内存），在 8GB Mac 上以 llama.cpp 默认无法运行、性能 3–5 倍于 llama.cpp 的速度运行超内存 MoE 模型。",
+        "在 8GB M1 上跑 gpt-oss-20b（11.6GB）3.7 tok/s（5.1× llama.cpp）、Qwen3-30B-A3B 3.5 tok/s（3.2×）",
+        "PolyForm Noncommercial 1.0.0，商业使用不允许",
+        "目前仅 macOS Apple Silicon（依赖统一缓冲缓存、F_RDADVISE 与 Metal）",
+        "**pre-gating 提前预取**：用 L+1 层路由预测 L 层隐藏状态，命中下一层 87–89% 专家"
+      ],
+      "proposed_scores": {
+        "usage": 5,
+        "deployment": 3,
+        "learning": 9
+      },
+      "proposed_grade": "C"
+    }
+  ],
+  "learning_pick": null
+}
