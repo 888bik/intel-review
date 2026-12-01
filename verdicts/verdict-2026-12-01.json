@@ -1,0 +1,756 @@
+{
+  "date": "2026-12-01",
+  "run_id": "ghrec-20261201",
+  "overall": {
+    "status": "partial",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": [
+      "API_RATE_LIMIT_EXHAUSTED: GitHub REST core 额度在核查中耗尽（remaining=0，limit=60），5 个仓库的 /commits?per_page=5 均无法查询，latest_commit_at 与 days_since_last_commit 记 null；元数据与 README 已在耗尽前取到。",
+      "RELEASE_QUERY_BLOCKED: Th0rgal/satmux 的 /releases/latest 经 web reader 返回 403 target_blocked，重试一次仍失败，latest_release.status 记 unknown。",
+      "LOCAL_TUNNEL_TLS_DROP: api.github.com 经本地 127.0.0.1:7897 隧道的 ghfetch/batch-fetch 多次出现 'Client network socket disconnected before secure TLS connection'；改用 web reader 完成官方 GitHub API 取数。",
+      "LEARNING_PICK_NULL: 数据包 learning_pick 为 null，无学习资料库可核查。"
+    ]
+  },
+  "verdicts": [
+    {
+      "repo": "Th0rgal/satmux",
+      "exists": true,
+      "canonical_repo": "Th0rgal/satmux",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 1158,
+          "verified": 1174,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 57,
+          "verified": 57,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-07T16:26:20Z",
+          "verified": "2026-12-01T04:38:47Z",
+          "status": "match"
+        },
+        "latest_commit_at": null,
+        "days_since_last_commit": null,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "unknown"
+        }
+      },
+      "claims": [
+        {
+          "claim": "纯 Python 3 标准库、零外部依赖的 TCP 多路复用器 + 1-RTT HTTP/TLS 中继",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Th0rgal/satmux/main/README.md",
+              "quote": "TCP multiplexer and `1-RTT` HTTP/TLS relay for geostationary (GEO) inflight Wi-Fi ... Pure Python 3 stdlib, zero external dependencies."
+            }
+          ],
+          "reason": "README 首行明确写明纯 Python 标准库、零外部依赖以及 1-RTT HTTP/TLS 中继，与断言一致。"
+        },
+        {
+          "claim": "12 条预热 TCP :8444 载波（BBR + zlib）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Th0rgal/satmux/main/README.md",
+              "quote": "satmux (:8444) ... laptop ══(12 persistent TCP :8444 BBR + zlib pipes)══▶ ground VM"
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Th0rgal/satmux/main/README.md",
+              "quote": "Persistent non-443 carrier pool (`:8444`): Keeps 12 pre-warmed TCP connections open ... BBR + `MSS 1280`: ... TCP_CONGESTION=bbr"
+            }
+          ],
+          "reason": "README 明确给出 12 条预热的 :8444 TCP 载波，并写明 BBR 与 zlib 压缩。"
+        },
+        {
+          "claim": "6 源并行突发 19.13 秒（3/6 失败）→ 5.35 秒（0/6 失败），快 3.6 倍、TTFB -76%",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Th0rgal/satmux/main/README.md",
+              "quote": "6-Origin Burst:    19.13s (3/6 failed)  →  5.35s (0/6 failed)   [3.6× faster · -76% TTFB]"
+            }
+          ],
+          "reason": "README 基准区块逐字列出该组数字；这是项目自报测量值，仅证明 README 确实如此声明，不构成第三方验证。"
+        },
+        {
+          "claim": "每座位约 4-5 Mbps",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Th0rgal/satmux/main/README.md",
+              "quote": "Per-seat shaper (`~4–5 Mbps` typical): Cabin routers police total bandwidth per client lease."
+            }
+          ],
+          "reason": "README 限制章节明确给出每座位约 4–5 Mbps 的典型带宽。"
+        },
+        {
+          "claim": "不绕过 captive portal，只用你自己的已认证机上会话",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Th0rgal/satmux/main/README.md",
+              "quote": "Single paid session: Uses your authenticated cabin Wi-Fi lease; it does not bypass captive portals."
+            }
+          ],
+          "reason": "README 限制章节逐字写明不绕过 captive portal、使用已认证的机上会话。"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 4,
+        "learning": 6
+      },
+      "score_reasons": {
+        "usage": "针对 GEO 机载 Wi-Fi 的特定痛点给出可操作的加速方案，但高度依赖自租地面 VM 与特定运营商环境，通用性受限。",
+        "deployment": "需另租地面 VM、开放 8444 端口、本机改动 macOS 代理/gh 配置并在落地后拆除，手工步骤多且有运维成本。",
+        "learning": "单文件 Python 实现展示了 BBR、预热连接池、SOCKS5/HTTP CONNECT 与端到端 TLS 的组合，有一定实现参考价值，但架构较单一。"
+      },
+      "grade": "B",
+      "grade_reason": "场景明确、实现有巧思，但部署门槛高、性能数字为自报且缺少第三方验证，因此定 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 5,
+          "learning": 7
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "独立评分 usage 相同，deployment 与 learning 各低 1 分（地面 VM 运维成本、单文件实现的架构参考价值有限），差异在 1 分以内，整体合理。"
+      },
+      "flags": [
+        {
+          "code": "NO_RELEASE_INFO",
+          "severity": "low",
+          "evidence": "releases/latest 查询被 web reader 403 拦截并重试失败；数据包 latest_release 为 null。",
+          "impact": "无法确认发布情况，仅影响信息完整性，不影响项目可用性判断。"
+        },
+        {
+          "code": "NARROW_USE_CASE",
+          "severity": "medium",
+          "evidence": "README 自述需租用地面 VM、仅针对 GEO 卫星机载 Wi-Fi，且 'already-compressed binaries stay bounded by the seat cap'。",
+          "impact": "适用面窄、部署成本较高，不适合作为通用网络加速工具推荐。"
+        }
+      ],
+      "note": "仓库真实、元数据匹配。基准数字为项目自报，只按 README 原文核验，未做独立性能验证。由于 API 额度耗尽，未能取得最近提交时间；仓库 pushed_at 为 2026-11-07T16:26:20Z，仅供参考，不替代最近提交。"
+    },
+    {
+      "repo": "vicotrbb/cubebot",
+      "exists": true,
+      "canonical_repo": "vicotrbb/cubebot",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 132,
+          "verified": 132,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 10,
+          "verified": 10,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-30T18:31:35Z",
+          "verified": "2026-12-01T03:36:38Z",
+          "status": "match"
+        },
+        "latest_commit_at": null,
+        "days_since_last_commit": null,
+        "latest_release": {
+          "packet": "v0.7.2",
+          "verified": "v0.7.2",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "每个 agent 有自己的名字、记忆、工作区和一台属于它的电脑（沙箱）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/vicotrbb/cubebot/main/README.md",
+              "quote": "Each agent has its own name, memory, workspace and computer."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/vicotrbb/cubebot/main/README.md",
+              "quote": "A computer for every agent. Each agent runs in its own sandbox, a KVM virtual machine or a container"
+            }
+          ],
+          "reason": "README 简介与 What you get 章节均明确说明每个 agent 有名字、记忆、工作区与独立沙箱。"
+        },
+        {
+          "claim": "45 个原生连接器（GitHub、GitLab、Google、Microsoft 365、Slack、Notion、Linear、Devin、Jira、Home Assistant、Proxmox、Prometheus 等）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/vicotrbb/cubebot/main/README.md",
+              "quote": "Native connectors. 45 of them, including GitHub, GitLab, Google, Microsoft 365, Slack, Notion, Linear, Devin, Jira, Home Assistant, Proxmox and Prometheus, plus any MCP server."
+            }
+          ],
+          "reason": "README 逐字列出 45 个原生连接器及所列示例，与断言一致。"
+        },
+        {
+          "claim": "编排器通过宿主机 Docker socket 启动 agent，等于在该机器上有 root 权限",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/vicotrbb/cubebot/main/README.md",
+              "quote": "[!WARNING] The orchestrator starts agents through the host's Docker socket, which gives it root on that machine. Install Cubebot only where you would grant that."
+            }
+          ],
+          "reason": "README 以警告块明确写明编排器通过宿主机 Docker socket 启动 agent，等于该机 root 权限。"
+        },
+        {
+          "claim": "ChatGPT 与 SuperGrok 套餐可登录代替 API key",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/vicotrbb/cubebot/main/README.md",
+              "quote": "ChatGPT and SuperGrok plans can sign in instead of an API key."
+            }
+          ],
+          "reason": "README Any model 章节逐字说明 ChatGPT 与 SuperGrok 套餐可登录代替 API key。"
+        },
+        {
+          "claim": "空闲 agent 会「dream」整理记忆",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/vicotrbb/cubebot/main/README.md",
+              "quote": "Idle agents sleep, then \"dream\" to tidy their memory, and you can see what changed."
+            }
+          ],
+          "reason": "README Agents that last 条目明确写明空闲 agent 会 dream 整理记忆。"
+        }
+      ],
+      "scores": {
+        "usage": 8,
+        "deployment": 6,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "自托管持久 agent 平台，功能覆盖记忆、沙箱、连接器、日历与审批，目标场景清晰且文档完整。",
+        "deployment": "提供一键安装脚本与 Helm chart，部署路径清楚，但需要 Docker/KVM、PostgreSQL 与模型密钥，且存在宿主机 root 级风险。",
+        "learning": "Rust 编写，含自研 KVM 沙箱、orchestrator/agent 分层与 ADR 文档，架构可学习；但库很新，测试深度未逐一验证。"
+      },
+      "grade": "B",
+      "grade_reason": "功能与文档扎实，但宿主机 Docker socket 等同 root 的安全风险与较新的项目阶段使其暂不进入 A。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 6,
+          "learning": 7
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "独立 usage 高 1 分（功能体系完整度较高），deployment 与 learning 相同，整体合理。"
+      },
+      "flags": [
+        {
+          "code": "ROOT_EQUIVALENT_DOCKER_SOCKET",
+          "severity": "high",
+          "evidence": "README 警告：orchestrator 通过宿主机 Docker socket 启动 agent，等于在该机器上有 root 权限。",
+          "impact": "安装即授予 root 级能力，只能在愿意授予该权限的机器上使用，显著抬高安全门槛。"
+        },
+        {
+          "code": "EARLY_STAGE",
+          "severity": "low",
+          "evidence": "仓库创建于 2026-10-25，最新 Release 为 v0.7.2，项目仍处于早期版本阶段。",
+          "impact": "成熟度与长期稳定性尚需观察。"
+        }
+      ],
+      "note": "仓库真实、元数据匹配、Release 一致。最近提交时间因 API 额度耗尽未能取得；仓库 pushed_at/updated_at 为 2026-12-01T03:36:38Z，仅供参考。"
+    },
+    {
+      "repo": "brmmm3/zar-rs",
+      "exists": true,
+      "canonical_repo": "brmmm3/zar-rs",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 43,
+          "verified": 46,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 6,
+          "verified": 6,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-30T19:52:13Z",
+          "verified": "2026-12-01T04:29:46Z",
+          "status": "match"
+        },
+        "latest_commit_at": null,
+        "days_since_last_commit": null,
+        "latest_release": {
+          "packet": "0.18.0",
+          "verified": "0.18.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "快速并行 zstd 压缩、单文件随机访问、基于提交的历史、去重、FUSE 挂载与流式支持",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/brmmm3/zar-rs/master/README.md",
+              "quote": "ZAR is a modern replacement for tar/zip/7z with fast parallel zstd compression, instant random access, commit-based history, deduplication, FUSE mounting (`zarmount`) and streaming support."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/brmmm3/zar-rs/master/README.md",
+              "quote": "Highlights: Speed. Data is split into blocks compressed in parallel with Zstandard."
+            }
+          ],
+          "reason": "README 首段与 Highlights 明确列出全部所列能力，与断言一致。"
+        },
+        {
+          "claim": "7z 创建需 26.86-27.61 秒，ZAR 0.98-1.03 秒",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/brmmm3/zar-rs/master/README.md",
+              "quote": "hot-cache unencrypted ZAR creation took 0.98–1.03 s ... 7z creation took 26.86–27.61 s. Results depend on hardware, data, settings, and cache state."
+            }
+          ],
+          "reason": "README 基准表与正文逐字给出该组时间；这是项目在特定硬件/缓存条件下的自报基准，只证明文档如此声明。"
+        },
+        {
+          "claim": "AES-256-GCM / ChaCha20-Poly1305 + Argon2id 认证加密",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/brmmm3/zar-rs/master/README.md",
+              "quote": "Modern authenticated encryption (AES-256-GCM / ChaCha20-Poly1305, Argon2id)"
+            }
+          ],
+          "reason": "README 特性表明确列出 AES-256-GCM、ChaCha20-Poly1305 与 Argon2id，与断言一致。"
+        },
+        {
+          "claim": "C、C++、C#、Go、Java、Python、Lua、Node.js、WASI",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/brmmm3/zar-rs/master/README.md",
+              "quote": "Library integrations: Python, C, C++, Go, Java, C#, Lua, WASI"
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/brmmm3/zar-rs/master/README.md",
+              "quote": "wasizarlib | WebAssembly / Node.js | WASI Preview 2 component with a WIT interface; Node support via Jco and the Preview 2 shim"
+            }
+          ],
+          "reason": "README 绑定表逐项列出 C、C++、C#、Go、Java、Python、Lua、WASI/Node.js，与断言一致。"
+        },
+        {
+          "claim": "无密码则连接不认证",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/brmmm3/zar-rs/master/README.md",
+              "quote": "zcopy transfers files ... Encryption is optional; without a password the connection is not authenticated."
+            }
+          ],
+          "reason": "README Network copy 条目逐字说明无密码时连接不认证，与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "现代归档格式特性完整，CLI/GUI/库/绑定齐全，能实际替代 tar/zip/7z 的部分场景，但生态与采用度仍早期。",
+        "deployment": "提供 cargo-binstall、各平台安装包与包管理器定义，安装路径多；zarmount 仅限 Linux 且需 FUSE 3。",
+        "learning": "Rust workspace 含 CLI、GUI、库、多语言绑定与格式文档，架构分层清晰，工程实践参考价值较高。"
+      },
+      "grade": "B",
+      "grade_reason": "工程质量与文档较好，但项目较新、采用度低、安全审计尚未 documented，定 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "独立评分与 Muse 原始三维评分完全一致，等级相同，合理。"
+      },
+      "flags": [
+        {
+          "code": "NO_SECURITY_AUDIT",
+          "severity": "medium",
+          "evidence": "README 自述 'An independent security audit is not documented in this repository' 且含 AI 辅助重构说明。",
+          "impact": "加密与归档格式未经独立安全审计，作为备份/安全工具需谨慎。"
+        },
+        {
+          "code": "SELF_REPORTED_BENCHMARK",
+          "severity": "low",
+          "evidence": "性能数字来自 README 中特定硬件、热缓存条件下的自报基准，README 自述 'Results depend on hardware, data, settings, and cache state'。",
+          "impact": "实际加速幅度依环境而异，不宜作为通用结论。"
+        }
+      ],
+      "note": "仓库真实、元数据匹配、Release 一致。注意 API 的 license.spdx_id 为 Apache-2.0，而 README 写 MIT OR Apache-2.0 双许可；按规范以 API 为准记 match。最近提交时间因额度耗尽未取得；仓库 pushed_at 为 2026-12-01T04:29:46Z，仅供参考。"
+    },
+    {
+      "repo": "fixed-width/glass",
+      "exists": true,
+      "canonical_repo": "fixed-width/glass",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 32,
+          "verified": 33,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 1,
+          "verified": 1,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-29T23:58:40Z",
+          "verified": "2026-12-01T04:51:21Z",
+          "status": "match"
+        },
+        "latest_commit_at": null,
+        "days_since_last_commit": null,
+        "latest_release": {
+          "packet": "v2.0.0",
+          "verified": "v2.0.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "让它能启动自己正在写的原生 GUI 应用、把界面驱动起来、再验证结果是否正常",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/fixed-width/glass/master/README.md",
+              "quote": "Glass lets an agent launch a GUI app, capture what is on screen, inject mouse and keyboard input, read the app's logs, and detect visual changes"
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/fixed-width/glass/master/README.md",
+              "quote": "A Rust MCP server that gives an AI coding agent a closed build → see → interact → debug loop over external native GUI applications."
+            }
+          ],
+          "reason": "README 明确描述启动 GUI 应用、驱动输入并验证结果的完整闭环，与断言一致。"
+        },
+        {
+          "claim": "把「界面变没变」变成可量化、可断言的数据",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/fixed-width/glass/master/README.md",
+              "quote": "Use `glass_diff` to verify a change from `changed_pct` and `bbox` without another image."
+            }
+          ],
+          "reason": "README 说明 glass_diff 以 changed_pct 与 bbox 量化界面变化，支持断言式验证。"
+        },
+        {
+          "claim": "Linux X11/Wayland、Windows、macOS、Android 模拟器、iOS Simulator 五类后端",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/fixed-width/glass/master/README.md",
+              "quote": "It has two Linux backends (**X11** and **Wayland**), a **Windows** backend, an **Android** backend ... an **iOS** backend ... and a **macOS** backend"
+            }
+          ],
+          "reason": "README Platform support 段落逐字列出 X11/Wayland、Windows、Android、iOS、macOS 后端，与断言一致。"
+        },
+        {
+          "claim": "18 个工具的 lean profile",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/fixed-width/glass/master/README.md",
+              "quote": "Glass defaults to the 18-tool lean profile, with actions through `glass_do`, annotated screenshots and optional log waits."
+            }
+          ],
+          "reason": "README 明确写明默认 18-tool lean profile，与断言一致。"
+        },
+        {
+          "claim": "下载对应平台预编译包",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/fixed-width/glass/master/README.md",
+              "quote": "Download the latest build for your platform from the Releases page"
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/fixed-width/glass/master/README.md",
+              "quote": "Every asset is listed in docs/reference/platforms.md#release-artifacts"
+            }
+          ],
+          "reason": "README Install at a glance 明确提供各平台预编译包下载路径，且 Release v2.0.0 已核实存在。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "为 coding agent 补齐 GUI 验证闭环，跨平台覆盖广、无应用内嵌需求，实用价值明确。",
+        "deployment": "提供预编译包与 MCP 连接文档，但各平台仍需额外运行时（Xvfb/Sandboxie/idb 等），安装与配置非开箱即用。",
+        "learning": "Rust 编写的 MCP server，平台无关核心+各平台后端分层，含详尽 docs，架构有参考价值；未逐文件审阅源码。"
+      },
+      "grade": "B",
+      "grade_reason": "场景新颖、文档完整、Release 齐备，但项目较新、平台配置较重，定 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "mixed",
+        "note": "usage 与 deployment 相同；learning 独立给 7 分，比 Muse 的 8 分低 1 分，因未逐文件审阅源码、不能据 README 断言工程质量优秀。单维差 1 分未达 2 分门槛。"
+      },
+      "flags": [
+        {
+          "code": "PLATFORM_SETUP_COST",
+          "severity": "low",
+          "evidence": "README 各平台需要 Xvfb/sway+bubblewrap、Sandboxie、idb_companion 等额外组件，且 'glass-mcp doctor' 用于排查环境。",
+          "impact": "部署需要按平台补齐运行时依赖，配置成本不低。"
+        }
+      ],
+      "note": "仓库真实、元数据匹配、Release 一致。最近提交时间因 API 额度耗尽未能取得；仓库 pushed_at/updated_at 为 2026-12-01T04:51:21Z，仅供参考。"
+    },
+    {
+      "repo": "QuixiAI/nvdriver",
+      "exists": true,
+      "canonical_repo": "QuixiAI/nvdriver",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 2002,
+          "verified": 2084,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 183,
+          "verified": 193,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-01T01:55:28Z",
+          "verified": "2026-12-01T04:40:54Z",
+          "status": "match"
+        },
+        "latest_commit_at": null,
+        "days_since_last_commit": null,
+        "latest_release": {
+          "packet": "v0.1.0",
+          "verified": "v0.1.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "目标是直接替换 NVIDIA 专有内核驱动",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/QuixiAI/nvdriver/master/README.md",
+              "quote": "`nvdriver` (`nvidia_rs.ko`) is a clean-room, open-source `#![no_std]` Rust Linux kernel driver for NVIDIA GPUs — built to be a drop-in replacement for NVIDIA's proprietary kernel driver"
+            }
+          ],
+          "reason": "README 首段明确写明目标是替代 NVIDIA 专有内核驱动的 drop-in replacement。"
+        },
+        {
+          "claim": "开箱即用未修改的 NVIDIA 用户态",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/QuixiAI/nvdriver/master/README.md",
+              "quote": "It works out of the box with unmodified NVIDIA userspace (`CUDA`, `PyTorch`, `cuDNN`, `NCCL`, `llama.cpp`, `nvidia-smi`, `NVENC`/`NVDEC`) and unmodified stock companion modules"
+            }
+          ],
+          "reason": "README 明确声明开箱即用支持未修改的 NVIDIA 用户态；这是项目自述的兼容性主张，未做独立运行验证。"
+        },
+        {
+          "claim": "100% Linux UVM ioctl 兼容（73/73）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/QuixiAI/nvdriver/master/README.md",
+              "quote": "nvidia_rs.ko ships 4 standalone Linux kernel modules ... with **100% Linux UVM ioctl parity (`73/73`)**, **2,096/2,096 RM controls dispatched**, and **899 passing Rust unit/oracle tests**"
+            }
+          ],
+          "reason": "README 明确写出 100% Linux UVM ioctl parity (73/73)；这是项目自报测试数字，仅证明文档如此声明。"
+        },
+        {
+          "claim": "建库仅 4 天即到 2002 星",
+          "result": "unverifiable",
+          "evidence": [],
+          "reason": "API 只能提供当前 Stars（2084）与 created_at（2026-11-27T20:42:34Z），无法从允许的数据源取得 4 天时的历史星数快照，按规范不得判定；本次数据源无法判断 Stars 增长异常。"
+        },
+        {
+          "claim": "P2P、BAR1、Resizable BAR、GPUDirect RDMA、NVENC 会话数、无白名单、pre-GSP 支持",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/QuixiAI/nvdriver/master/README.md",
+              "quote": "PCIe & BAR1 P2P across consumer and datacenter GPUs, Resizable BAR1 enabled by default, GPUDirect RDMA, unlocked NVENC sessions, no vGPU/hypervisor/CSP allowlists, and native support for pre-GSP architectures (Maxwell, Pascal, Volta)"
+            }
+          ],
+          "reason": "README 首段逐项列出 P2P、BAR1、Resizable BAR、GPUDirect RDMA、NVENC 解锁、无白名单与 pre-GSP 支持，与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 4,
+        "deployment": 3,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "替代闭源 NVIDIA 内核驱动的目标价值极高，但仅在 8× Tesla V100 上实测，绝大多数 GPU 家族仍 'awaiting physical silicon test'，当前实际可用性很有限。",
+        "deployment": "需编译内核模块、Secure Boot MOK 签名、配套用户态与 companion 模块，且仅支持独立 PCIe GPU，部署门槛高。",
+        "learning": "#![no_std] Rust 内核驱动、UVM ioctl 兼容层与 GSP-RM 桥接工程量大，架构与技术实践有较高学习参考价值；未逐文件审阅源码。"
+      },
+      "grade": "C",
+      "grade_reason": "目标宏大但处于早期验证阶段，实际适用范围窄、部署困难、性能与兼容性多为自报，按规范定 C。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 5,
+          "deployment": 3,
+          "learning": 8
+        },
+        "reported_grade": "C",
+        "assessment": "mixed",
+        "note": "deployment 相同；usage 独立给 4（比 Muse 低 1，因大多数 GPU 尚未物理验证），learning 独立给 7（比 Muse 低 1，未逐文件审阅源码）。单维差均为 1 分，整体仍为 C。"
+      },
+      "flags": [
+        {
+          "code": "EARLY_HARDWARE_VALIDATION",
+          "severity": "high",
+          "evidence": "README 自述 Maxwell/Pascal/Turing–Blackwell–Rubin 'awaiting physical silicon test'，仅在 8× Tesla V100 上实机验证。",
+          "impact": "对绝大多数 GPU 仅为离线验证，作为通用 NVIDIA 驱动替代尚不成熟，不适合作为稳定推荐。"
+        },
+        {
+          "code": "KERNEL_MODULE_RISK",
+          "severity": "medium",
+          "evidence": "需编译并加载内核模块、Secure Boot MOK 签名；README 列出 Dynamic V/F、非 Volta 显示芯片等多项 Known Limitations。",
+          "impact": "部署与运维风险高，故障可能影响系统稳定性。"
+        },
+        {
+          "code": "SELF_REPORTED_CLAIMS",
+          "severity": "low",
+          "evidence": "性能与兼容性数字（如 +26.2% HBM2 带宽、73/73 UVM、77/77 CUDA 一致性）均为 README 自报，README 亦致谢第三方硬件研究。",
+          "impact": "宣传性性能数字未独立验证，第三方研究成果不计入本项目自证。"
+        }
+      ],
+      "note": "仓库真实、元数据匹配、Release 一致；题库自述 4 天 2002 星无法由允许数据源验证。最近提交时间因 API 额度耗尽未能取得；仓库 pushed_at/updated_at 为 2026-12-01T04:40:54Z，仅供参考。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，当日无学习资料库推荐，无对象可核查。"
+  }
+}
