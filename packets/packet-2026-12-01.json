@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-01",
+  "run_id": "ghrec-20261201",
+  "projects": [
+    {
+      "repo": "Th0rgal/satmux",
+      "description": "Accelerate high-latency GEO inflight Wi-Fi via warm BBR TCP multiplexing + 1-RTT Ground-TLS + zlib (zero dependencies)",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/developer-tools/satmux.md",
+      "packet_metadata": {
+        "stars": 1158,
+        "forks": 57,
+        "license": "MIT",
+        "language": "Python",
+        "updated_at": "2026-11-07T16:26:20Z",
+        "latest_release": null
+      },
+      "claims": [
+        "纯 Python 3 标准库、零外部依赖的 TCP 多路复用器 + 1-RTT HTTP/TLS 中继",
+        "12 条预热 TCP :8444 载波（BBR + zlib）",
+        "6 源并行突发 19.13 秒（3/6 失败）→ 5.35 秒（0/6 失败），快 3.6 倍、TTFB -76%",
+        "每座位约 4-5 Mbps",
+        "不绕过 captive portal，只用你自己的已认证机上会话"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 5,
+        "learning": 7
+      },
+      "proposed_grade": "B"
+    },
+    {
+      "repo": "vicotrbb/cubebot",
+      "description": "Kubernetes-native runtime for persistent, collaborative AI agents.",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/ai-agent/cubebot.md",
+      "packet_metadata": {
+        "stars": 132,
+        "forks": 10,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-11-30T18:31:35Z",
+        "latest_release": "v0.7.2"
+      },
+      "claims": [
+        "每个 agent 有自己的名字、记忆、工作区和一台属于它的电脑（沙箱）",
+        "45 个原生连接器（GitHub、GitLab、Google、Microsoft 365、Slack、Notion、Linear、Devin、Jira、Home Assistant、Proxmox、Prometheus 等）",
+        "编排器通过宿主机 Docker socket 启动 agent，等于在该机器上有 root 权限",
+        "ChatGPT 与 SuperGrok 套餐可登录代替 API key",
+        "空闲 agent 会「dream」整理记忆"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 7
+      },
+      "proposed_grade": "B"
+    },
+    {
+      "repo": "brmmm3/zar-rs",
+      "description": "High-performance archive(r) written in Rust with lanuage bindings for C, C++, C#, Go, Java, Python, Lua and node.js",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/developer-tools/zar-rs.md",
+      "packet_metadata": {
+        "stars": 43,
+        "forks": 6,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-11-30T19:52:13Z",
+        "latest_release": "0.18.0"
+      },
+      "claims": [
+        "快速并行 zstd 压缩、单文件随机访问、基于提交的历史、去重、FUSE 挂载与流式支持",
+        "7z 创建需 26.86-27.61 秒，ZAR 0.98-1.03 秒",
+        "AES-256-GCM / ChaCha20-Poly1305 + Argon2id 认证加密",
+        "C、C++、C#、Go、Java、Python、Lua、Node.js、WASI",
+        "无密码则连接不认证"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 8
+      },
+      "proposed_grade": "B"
+    },
+    {
+      "repo": "fixed-width/glass",
+      "description": "MCP server: build → see → interact → debug loop over native GUI apps",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/developer-tools/glass.md",
+      "packet_metadata": {
+        "stars": 32,
+        "forks": 1,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-11-29T23:58:40Z",
+        "latest_release": "v2.0.0"
+      },
+      "claims": [
+        "让它能启动自己正在写的原生 GUI 应用、把界面驱动起来、再验证结果是否正常",
+        "把「界面变没变」变成可量化、可断言的数据",
+        "Linux X11/Wayland、Windows、macOS、Android 模拟器、iOS Simulator 五类后端",
+        "18 个工具的 lean profile",
+        "下载对应平台预编译包"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 8
+      },
+      "proposed_grade": "B"
+    },
+    {
+      "repo": "QuixiAI/nvdriver",
+      "description": "",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/developer-tools/nvdriver.md",
+      "packet_metadata": {
+        "stars": 2002,
+        "forks": 183,
+        "license": "MIT",
+        "language": "Rust",
+        "updated_at": "2026-12-01T01:55:28Z",
+        "latest_release": "v0.1.0"
+      },
+      "claims": [
+        "目标是直接替换 NVIDIA 专有内核驱动",
+        "开箱即用未修改的 NVIDIA 用户态",
+        "100% Linux UVM ioctl 兼容（73/73）",
+        "建库仅 4 天即到 2002 星",
+        "P2P、BAR1、Resizable BAR、GPUDirect RDMA、NVENC 会话数、无白名单、pre-GSP 支持"
+      ],
+      "proposed_scores": {
+        "usage": 5,
+        "deployment": 3,
+        "learning": 8
+      },
+      "proposed_grade": "C"
+    }
+  ],
+  "learning_pick": null
+}
