@@ -1,0 +1,785 @@
+{
+  "date": "2026-12-02",
+  "run_id": "ghrec-20261202",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "SemiAnalysisAI/InferenceX",
+      "exists": true,
+      "canonical_repo": "SemiAnalysisAI/InferenceX",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 2133,
+          "verified": 2133,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 401,
+          "verified": 401,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-02T03:55:17Z",
+          "verified": "2026-12-02T02:16:42Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-02T04:39:24Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "h3-v2-release-v1-references",
+          "verified": "h3-v2-release-v1-references",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "持续对主流开源推理框架（SGLang、vLLM、TensorRT-LLM）在最新模型上的真实性能做基准测试",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md",
+              "quote": "AI software like SGLang, vLLM, TensorRT-LLM, CUDA, ROCm and achieve this continuous improvement in performance through kernel-level optimizations"
+            },
+            {
+              "source": "GitHub API (git trees)",
+              "url": "https://api.github.com/repos/SemiAnalysisAI/InferenceX/git/trees/main?recursive=1",
+              "quote": "仓库树中存在 inferencex-e2e/benchmarks/multi_node/srt-slurm-recipes/dsr1/sglang/... 与大量 vllm 结果文件；路径名含 tensorrt 的条目为 0"
+            }
+          ],
+          "reason": "SGLang 与 vLLM 有实际基准配置/结果文件佐证；TensorRT-LLM 只在背景叙述与致谢中出现，仓库内未找到任何 TensorRT-LLM 基准配置，三框架并列持续基准这一点无法整体证实"
+        },
+        {
+          "claim": "100 万+长上下文、多轮真实 agent 编码工作负载基准",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md",
+              "quote": "AgentX: World's First Fully Open Source Apache 2.0 Realistic 1Mil+ Long Context, Multi Turn Benchmark Live"
+            },
+            {
+              "source": "README (AgentX standalone doc)",
+              "url": "https://github.com/SemiAnalysisAI/InferenceX/blob/main/inferencex-e2e/docs/agentx-standalone.md",
+              "quote": "DATASET=\"semianalysis_cc_traces_weka_062126\"  ... uncapped corpus (semianalysis_cc_traces_weka_062126)"
+            }
+          ],
+          "reason": "README 明确写有 1Mil+ 长上下文、多轮 AgentX 基准，且数据集为 Claude Code 真实轨迹语料，与\"agent 编码工作负载\"一致"
+        },
+        {
+          "claim": "只有本仓库的结果是官方的，fork 的数据不算数",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md",
+              "quote": "Only SemiAnalysisAI/InferenceX repo contains the Official InferenceX™ result, all other forks & repos are Unofficial. ... Forks may not remove this disclaimer"
+            }
+          ],
+          "reason": "README 的 IMPORTANT 区块逐字声明官方口径仅限本仓库，其余 fork 均为 Unofficial"
+        },
+        {
+          "claim": "新模型 Day 0 上线",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md",
+              "quote": "Kimi K3.1 Pro: continuous benchmarks live since Day 0 on B200, B300, GB200 and MI355X (SGLang + vLLM)"
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md",
+              "quote": "Kimi K3 2.8T: continuous benchmarks live since Day 0"
+            }
+          ],
+          "reason": "News 区多条记录明确使用 \"live since Day 0\" 表述，属项目自述的发布节奏事实"
+        },
+        {
+          "claim": "Vera Rubin NVL72、GB300/GB200 NVL72、MI355X、B300/B200、MI325X/MI300X、H200/H100、TPUv7x Ironwood、RTX PRO 6000 Server",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/SemiAnalysisAI/InferenceX/blob/main/README.md",
+              "quote": "Officially Supported Hardware: Vera Rubin NVL72 ✅ / GB300 NVL72 ✅ / GB200 NVL72 ✅ / MI355X ✅ / B300 ✅ / B200 ✅ / MI325X ✅ / MI300X ✅ / H200 ✅ / H100 ✅ / TPUv7x Ironwood Ghostfish ✅ / RTX PRO 6000 Server ✅"
+            }
+          ],
+          "reason": "README 官方支持硬件表逐项列出全部断言机型并标记 ✅"
+        }
+      ],
+      "scores": {
+        "usage": 8,
+        "deployment": 5,
+        "learning": 9
+      },
+      "score_reasons": {
+        "usage": "对 SGLang/vLLM 等框架在最新模型与多代加速卡上的持续真实性能基准，直接服务推理选型与容量规划，但价值集中在持有对应硬件的团队。",
+        "deployment": "官方口径结果依赖 Slurm 多节点、特定数据中心 SKU 与配套 dashboard，单机只能跑受限的 AgentX 客户端，复现成本高。",
+        "learning": "目录按 InferenceX-e2e/CollectiveX/OperatorX/UBenchX 分模块，配 PR 审查清单、AGENTS.md、双语文档与大量真实集群配置，工程组织值得研究。"
+      },
+      "grade": "A",
+      "grade_reason": "基准体系完整、维护极活跃（当日仍有提交）、文档与流程成熟，唯一实质门槛是硬件与集群依赖。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 8,
+          "deployment": 6,
+          "learning": 9
+        },
+        "reported_grade": "A",
+        "assessment": "reasonable",
+        "note": "三维仅 deployment 相差 1 分：Muse 给 6 偏乐观，官方口径结果实际要求多节点集群与指定加速卡。"
+      },
+      "flags": [
+        {
+          "code": "HARDWARE_DEPENDENT_BENCHMARK",
+          "severity": "low",
+          "evidence": "README 官方支持硬件表要求 Vera Rubin NVL72、GB300/GB200 NVL72、MI355X、B200/B300、H100/H200 等数据中心 SKU，并依赖 Slurm 多节点流程",
+          "impact": "普通用户难以复现官方口径数据，采用前需确认自有硬件与集群条件。"
+        }
+      ],
+      "note": "仓库真实、活跃度极高（最近提交为核查当日 04:39Z），元数据与数据包完全一致。updated_at 实测值（02:16:42Z）略早于数据包值（03:55:17Z），属 API 缓存/事件刷新差异，不作 mismatch。TensorRT-LLM 支持未在仓库中找到证据。"
+    },
+    {
+      "repo": "Vinay-Umrethe/heretic",
+      "exists": true,
+      "canonical_repo": "Vinay-Umrethe/heretic",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 303,
+          "verified": 329,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 31,
+          "verified": 32,
+          "status": "match"
+        },
+        "license": {
+          "packet": "AGPL-3.0",
+          "verified": "AGPL-3.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-29T14:50:07Z",
+          "verified": "2026-12-02T04:50:12Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-29T10:42:59Z",
+        "days_since_last_commit": 3,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "不用重新训练，只用对比示例与评分优化，就能改掉模型",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Vinay-Umrethe/heretic/blob/master/README.md",
+              "quote": "It does not perform expensive training; rather, it uses a collection of mathematical techniques to steer behavior based on contrasting example prompts and matching scorers."
+            }
+          ],
+          "reason": "README 直接说明不做训练，而是基于对比示例与评分器优化 steer 模型行为"
+        },
+        {
+          "claim": "原项目 p-e-w/heretic 已于 2026-11-28 归档",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API",
+              "url": "https://api.github.com/repos/p-e-w/heretic",
+              "quote": "\"archived\": true, \"pushed_at\": \"2026-11-28T10:32:25Z\", \"full_name\": \"p-e-w/heretic\""
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/Vinay-Umrethe/heretic/blob/master/README.md",
+              "quote": "THIS REPOSITORY IS MAINTAINED BY THE NEW OFFICIAL HERETIC COMMUNITY."
+            }
+          ],
+          "reason": "API 确认 p-e-w/heretic 已归档且最后推送为 2026-11-28；归档动作的精确时间戳 API 不提供，日期与最后推送一致"
+        },
+        {
+          "claim": "RTX 3090 上 Qwen3-4B 默认配置约 30-40 分钟",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Vinay-Umrethe/heretic/blob/master/README.md",
+              "quote": "On an RTX 3090, with the default configuration, processing Qwen3-4B-Instruct-2507 takes about 30-40 minutes."
+            }
+          ],
+          "reason": "README 给出具体硬件与模型下的耗时区间，属自述实测口径，未做独立复测"
+        },
+        {
+          "claim": "ARA（Arbitrary-Rank Ablation，默认，Weidmann 2026，预印本待发布）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Vinay-Umrethe/heretic/blob/master/README.md",
+              "quote": "Arbitrary-Rank Ablation (ARA): This is the default modifier ... [^4]: Weidmann 2026. A preprint explaining the technique will be available soon."
+            }
+          ],
+          "reason": "README 明确 ARA 为默认 modifier，并注明 Weidmann 2026 预印本尚未发布"
+        },
+        {
+          "claim": "reproduce.json（约 9KB）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Vinay-Umrethe/heretic/blob/master/README.md",
+              "quote": "a machine-readable manifest file named `reproduce.json` ... Since a reproduction manifest is only around 9 kilobytes in size"
+            }
+          ],
+          "reason": "README 明确列出 reproduce.json 文件名与约 9KB 体积"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "无需训练即可按配置移除拒答、抑制 slop 或谄媚，社区已产出数千个模型，实际可用性强，但需本地 GPU 且单模型耗时数十分钟。",
+        "deployment": "pip 安装一步到位，但要求 Python 3.10+、PyTorch 2.6+ 与足够显存，且 1.x 配置与 2.x 不兼容，升级需迁移。",
+        "learning": "modifier/scorer 双插件抽象配合 Optuna TPE 调参，ARA 与 abliteration 实现分离，代码精简且有测试指南与迁移文档，可迁移的工程设计多。"
+      },
+      "grade": "B",
+      "grade_reason": "核心能力扎实且活跃维护，但治理主体刚从原作者迁移到新社区、原仓库归档，长期稳定性待观察，暂不给 A。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "三维与独立评分完全一致，B 级判断也符合\"能力扎实但存在治理变动\"的定位。"
+      },
+      "flags": [
+        {
+          "code": "OWNERSHIP_CHANGE",
+          "severity": "medium",
+          "evidence": "p-e-w/heretic 现 archived=true（最后推送 2026-11-28T10:32:25Z）；当前推荐仓库 Vinay-Umrethe/heretic 的 README 首行声明由新官方社区维护，且该仓库 fork=false、由 Vinay-Umrethe 创建于 2025-11-23",
+          "impact": "维护主体与发布渠道发生变更，后续版本节奏、路线与治理需重新评估，不宜按原作者时期的成熟度对待。"
+        },
+        {
+          "code": "NO_RELEASE",
+          "severity": "low",
+          "evidence": "/releases/latest 返回 404，仓库无任何 GitHub Release，分发依赖 PyPI 包 heretic-llm",
+          "impact": "无官方发布版本可对照，版本可追溯性弱于有 Release 的项目。"
+        },
+        {
+          "code": "AGPL_COPYLEFT",
+          "severity": "low",
+          "evidence": "API license.spdx_id = AGPL-3.0，README 载明 AGPL v3 全文条款",
+          "impact": "网络服务化使用或二次分发需评估 AGPL 传染性义务。"
+        }
+      ],
+      "note": "仓库真实、未归档，最近提交 3 天前。stars 实测 329 对数据包 303，误差 7.9% 超 5% 阈值判 mismatch（增长方向正常，非数据造假）。原仓库已归档、当前仓库为新社区维护，是本条最需要注意的点。"
+    },
+    {
+      "repo": "jankutschera/theonotes",
+      "exists": true,
+      "canonical_repo": "jankutschera/theonotes",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 8,
+          "verified": 8,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "GPL-3.0",
+          "verified": "GPL-3.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Swift",
+          "verified": "Swift",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-01T19:42:49Z",
+          "verified": "2026-12-02T03:27:31Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-01T19:42:46Z",
+        "days_since_last_commit": 1,
+        "latest_release": {
+          "packet": "v1.1.1",
+          "verified": "v1.1.1",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "开源 Markdown 笔记应用，定位为 Apple Notes 与 Obsidian 的开源替代",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/jankutschera/theonotes/blob/main/README.md",
+              "quote": "Open-source alternative to Apple Notes and Obsidian: Markdown notes for Mac, iPhone, iPad and Apple Watch, with an MCP server for Claude."
+            }
+          ],
+          "reason": "README 首段逐字给出该定位"
+        },
+        {
+          "claim": "Mac、iPhone、iPad 与 Apple Watch",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/jankutschera/theonotes/blob/main/README.md",
+              "quote": "| Mac | theonotes.app/download ... | iPhone and iPad | App Store ... | Apple Watch | installs with the iPhone app |"
+            }
+          ],
+          "reason": "README 平台表列出 Mac、iPhone/iPad、Apple Watch 四端及各自系统要求"
+        },
+        {
+          "claim": "App Lock 不适用于 MCP 服务器",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/jankutschera/theonotes/blob/main/README.md",
+              "quote": "The server reads and writes the library directly, so the app does not need to be running. App Lock does not apply to it."
+            }
+          ],
+          "reason": "README 明确说明 MCP 服务器不受 App Lock 约束"
+        },
+        {
+          "claim": "v1.1.1 已于 2026-11-26 发布",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub Release",
+              "url": "https://github.com/jankutschera/theonotes/releases/tag/v1.1.1",
+              "quote": "tag_name: v1.1.1, name: Theo Notes 1.1.1, published_at: 2026-11-26T00:29:22Z"
+            }
+          ],
+          "reason": "Release API 返回 v1.1.1，发布时间为 2026-11-26（UTC），与断言一致"
+        },
+        {
+          "claim": "名称、Logo、图标是 True Brew Birdie Ltd 的商标",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/jankutschera/theonotes/blob/main/README.md",
+              "quote": "The name \"Theo Notes\", the logo and the app icon are trademarks of True Brew Birdie Ltd. and are **not** covered by the GPL."
+            }
+          ],
+          "reason": "README 商标章节逐字声明商标归属与不受 GPL 覆盖"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 7,
+        "learning": 6
+      },
+      "score_reasons": {
+        "usage": "Markdown 笔记、标签、全文检索、iCloud 同步与 MCP 接入功能面完整且已上架 App Store，但发布仅一周、社区验证几乎为零，实际口碑未知。",
+        "deployment": "成品 App 免费下载即用（Mac 需 macOS 26，iOS/watchOS 26）；自建需 macOS 26 + Xcode 27.2 + XcodeGen + Node/pnpm，门槛偏高。",
+        "learning": "SwiftUI + Packages/TheoNotesCore + XcodeGen 生成工程 + Swift/编辑器/浏览器/Python 多层测试脚本，结构清晰但规模有限，可学但非大型工程范本。"
+      },
+      "grade": "B",
+      "grade_reason": "产品完成度与工程规范明显高于同星数量级项目，但社区与维护样本过小、平台锁定 Apple 生态，属有实际价值但需谨慎采用。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 8,
+          "deployment": 7,
+          "learning": 6
+        },
+        "reported_grade": "B",
+        "assessment": "mixed",
+        "note": "usage 相差 2 分：Muse 给 8 分，但仓库 2026-11-25 才创建、8 stars、0 forks，缺少任何外部采用证据，功能列表完整不等于已被验证好用；deployment 与 learning 判断一致。"
+      },
+      "flags": [
+        {
+          "code": "EARLY_STAGE_SMALL_COMMUNITY",
+          "severity": "low",
+          "evidence": "仓库创建于 2026-11-25，8 stars / 0 forks，最近 5 次提交中 4 次由 jankutschera 完成（另 1 次为 dependabot）",
+          "impact": "外部采用与问题反馈样本极少，质量主要依赖单一维护者，存在维护者集中风险。"
+        },
+        {
+          "code": "APPLE_PLATFORM_LOCKIN",
+          "severity": "low",
+          "evidence": "README 要求 macOS 26 / iOS / iPadOS 26 / watchOS 26，构建需 Xcode 27.2（Swift 6.4）",
+          "impact": "非 Apple 生态用户完全无法使用，且随 Apple 系统版本强制升级。"
+        },
+        {
+          "code": "TRADEMARK_RESTRICTION",
+          "severity": "low",
+          "evidence": "README：名称、Logo、图标为 True Brew Birdie Ltd. 商标，不受 GPL 覆盖，二次分发需先读 TRADEMARK.md / BRANDING.md",
+          "impact": "fork 后自行分发必须改名换标，GPL 自由被商标条款部分限制。"
+        }
+      ],
+      "note": "仓库真实、活跃（最近提交为 dependabot 依赖升级），5 条断言全部有 README/Release 直接证据。需注意 LICENSE 为 GPL-3.0-only（README 明确 \"version 3 only\"），与 API 的 GPL-3.0 标识一致但更严格。"
+    },
+    {
+      "repo": "aattaran/subagents-mcp",
+      "exists": true,
+      "canonical_repo": "aattaran/subagents-mcp",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 2,
+          "verified": 3,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "JavaScript",
+          "verified": "JavaScript",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-02T02:10:28Z",
+          "verified": "2026-12-02T04:13:32Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-02T02:10:27Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.1.0",
+          "verified": "v0.1.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "把你本地已登录的 Google（Gemini，经 agy）、ChatGPT（Codex）、Claude 订阅变成 Claude Code 与 claude.ai 里可选的多模型 agent",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/aattaran/subagents-mcp/blob/main/README.md",
+              "quote": "Use your existing Google (Gemini), ChatGPT (Codex), and Claude subscriptions as selectable agents inside Claude Code and `claude.ai`"
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/aattaran/subagents-mcp/blob/main/README.md",
+              "quote": "`claude mcp add subagents -- node /absolute/path/to/subagents-mcp/src/cli.js` ... Add the Custom Connector in `claude.ai`"
+            }
+          ],
+          "reason": "README 给出 Claude Code stdio MCP 与 claude.ai OAuth Custom Connector 两条接入路径，与断言一致"
+        },
+        {
+          "claim": "生成子进程前硬剥离所有 *_API_KEY 与 GOOGLE_APPLICATION_CREDENTIALS",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "src/env.js",
+              "url": "https://github.com/aattaran/subagents-mcp/blob/main/src/env.js",
+              "quote": "const FORBIDDEN_ENV_RE = /(?:_API_KEY$|^GOOGLE_APPLICATION_CREDENTIALS$|^CLAUDECODE$|^CLAUDE_CODE_|^SUBAGENTS_)/i; ... subscriptionOnlyEnv(env) 过滤后再传给 spawn"
+            }
+          ],
+          "reason": "源码在 spawn 前用正则过滤环境变量，_API_KEY 后缀与 GOOGLE_APPLICATION_CREDENTIALS 均被剥离"
+        },
+        {
+          "claim": "所有 runner 在隔离的空 0700 目录运行",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "src/env.js",
+              "url": "https://github.com/aattaran/subagents-mcp/blob/main/src/env.js",
+              "quote": "fs.mkdirSync(dir, { recursive: true, mode: 0o700 }); fs.chmodSync(dir, 0o700); if (fs.readdirSync(dir).length > 0) { throw new Error(`Isolated cwd ${dir} must be empty`); }"
+            }
+          ],
+          "reason": "ensureEmptyCwd 创建 0700 目录并在非空时直接抛错，runSubprocess 强制要求显式 cwd"
+        },
+        {
+          "claim": "codex 用 --sandbox read-only；claude 用 --permission-mode plan",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "src/runners/codex.js",
+              "url": "https://github.com/aattaran/subagents-mcp/blob/main/src/runners/codex.js",
+              "quote": ": ['exec', '--sandbox', 'read-only', '--skip-git-repo-check', '--json', '-'] 与 resume 分支的 '-c', 'sandbox_mode=\"read-only\"'"
+            },
+            {
+              "source": "src/runners/claude.js",
+              "url": "https://github.com/aattaran/subagents-mcp/blob/main/src/runners/claude.js",
+              "quote": "'--permission-mode', 'plan',"
+            }
+          ],
+          "reason": "两个 runner 源码中的实参数组与断言完全对应"
+        },
+        {
+          "claim": "Claude Code 2.1.331+ 在 ANTHROPIC_BASE_URL 非 api.anthropic.com 时拒绝 claude remote-control",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/aattaran/subagents-mcp/blob/main/README.md",
+              "quote": "Claude Code `2.1.331+` explicitly refuses `claude remote-control` whenever `ANTHROPIC_BASE_URL` does not point at `api.anthropic.com`"
+            }
+          ],
+          "reason": "该断言描述第三方 CLI（Claude Code）的行为，只有本仓库 README 自述的\"实测限制\"，GitHub 官方数据源无法独立复现或反证"
+        }
+      ],
+      "scores": {
+        "usage": 5,
+        "deployment": 5,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "把已付费的 Gemini/Codex/Claude 订阅统一成 MCP agent，对 Claude Code 重度用户确有价值，但三个 CLI 必须已登录、能力被 read-only/plan 锁死，实际是只读咨询而非可执行 agent。",
+        "deployment": "需 Node、三个订阅 CLI 登录态；claude.ai 接入还要 Cloudflare Tunnel 暴露 HTTPS 并走 OAuth 2.1 授权，链路长且依赖上游 CLI 参数不变。",
+        "learning": "env 剥离、0700 空目录、runner 分文件、OAuth 2.1/PKCE/暴力锁定与多套测试（含 --network=none Docker 隔离跑）组织清楚，小体量但有参考价值。"
+      },
+      "grade": "C",
+      "grade_reason": "仓库创建仅 1 天、唯一版本 v0.1.0、能力被安全策略限制为只读，且强依赖三个第三方订阅 CLI 与隧道，推荐价值受成熟度制约。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 6,
+          "learning": 7
+        },
+        "reported_grade": "C",
+        "assessment": "too_high",
+        "note": "usage 与 deployment 各高估 1 分：实际产出被 read-only / plan / 全工具拒绝限制，且 claude.ai 路径要额外维护隧道与 OAuth，成本高于 Muse 描述；learning 判断一致。"
+      },
+      "flags": [
+        {
+          "code": "EARLY_STAGE_V0",
+          "severity": "medium",
+          "evidence": "仓库创建于 2026-12-01，唯一 Release 为 v0.1.0（2026-12-01T22:40:49Z），最近 5 次提交全部由 aliyarattaran-debug 完成",
+          "impact": "0.1 阶段接口与行为可能快速变化，且存在单一维护者集中风险。"
+        },
+        {
+          "code": "EXTERNAL_SERVICE_DEPENDENCY",
+          "severity": "medium",
+          "evidence": "claude.ai 接入需 cloudflared 隧道暴露 127.0.0.1:3456 为 HTTPS，并依赖 agy / codex / claude 三个第三方 CLI 的登录态与命令行参数",
+          "impact": "部署链路长，任一上游 CLI 参数或登录机制变更即失效，维护成本转移给使用者。"
+        },
+        {
+          "code": "SUBSCRIPTION_TOS_EXPOSURE",
+          "severity": "low",
+          "evidence": "README 自述：\"Before driving any subscription CLI from a custom setup or UI, verify that your usage complies with the provider's current subscription Terms of Service.\"",
+          "impact": "用订阅额度驱动自定义客户端与 UI 可能触及服务条款，使用者需自行评估账号风险。"
+        }
+      ],
+      "note": "仓库真实、当日仍在提交，4 条实现类断言均能在源码中逐字对上，第 5 条属第三方 CLI 行为自述故判 unverifiable。stars 实测 3 对数据包 2，误差 33% 判 mismatch（基数过小所致，非异常）。"
+    },
+    {
+      "repo": "Faiziimam/Footnote",
+      "exists": true,
+      "canonical_repo": "Faiziimam/Footnote",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 2,
+          "verified": 3,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-11-25T02:15:51Z",
+          "verified": "2026-12-02T04:09:34Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-05T03:44:18Z",
+        "days_since_last_commit": 27,
+        "latest_release": {
+          "packet": "v0.1.0",
+          "verified": "v0.1.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "它读你的笔记、文档与 git 历史，自动把任务状态同步到 Obsidian、Notion、Google Sheets、Excel 或 SQLite",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Faiziimam/Footnote/blob/main/README.md",
+              "quote": "It reads your notes and docs, watches your work (git, or just you saying what happened), and keeps your tracker current in Obsidian, Notion, Google Sheets, Excel or a database."
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/Faiziimam/Footnote/blob/main/README.md",
+              "quote": "| Obsidian | ... | Notion | `footnote add-tracker notion` | ... | Google Sheets | `footnote add-tracker gsheets` | ... | Excel / Numbers | `footnote add-tracker csv` | ... | A database | `footnote add-tracker sqlite` |"
+            }
+          ],
+          "reason": "README 说明输入为笔记/文档/git，输出端逐项列出 Obsidian、Notion、Sheets、CSV(Excel)、SQLite"
+        },
+        {
+          "claim": "提交信息提及任务 ID（如 T-004）→ In progress",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Faiziimam/Footnote/blob/main/README.md",
+              "quote": "Mention a task ID (`T-004`) in a commit → **In progress**; \"closes T-004\" or a merge → **Done**."
+            }
+          ],
+          "reason": "README「What updates automatically」首条逐字给出该映射规则"
+        },
+        {
+          "claim": "Python 3.9+，零运行时依赖",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "pyproject.toml",
+              "url": "https://github.com/Faiziimam/Footnote/blob/main/pyproject.toml",
+              "quote": "requires-python = \">=3.9\"  … [project.scripts] footnote = \"footnote.cli:main\"（无 dependencies 字段）"
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/Faiziimam/Footnote/blob/main/README.md",
+              "quote": "<img alt=\"No runtime dependencies\" src=\"...runtime%20dependencies-0-brightgreen\">"
+            }
+          ],
+          "reason": "pyproject 声明 requires-python >=3.9 且无 dependencies，README 徽章标注运行时依赖为 0"
+        },
+        {
+          "claim": "仅针对 Notion、Sheets、Stripe、GitHub、Shopify、WooCommerce、Trello、Slack 的\"假版本\"测试过",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Faiziimam/Footnote/blob/main/README.md",
+              "quote": "Tested against fake versions of Notion, Sheets, Stripe, GitHub, Shopify, WooCommerce, Trello and Slack — not yet against the real services (`footnote doctor --live` is how you check yours)."
+            }
+          ],
+          "reason": "README「Honest limits」逐字列出八个假版本测试对象并声明未对真实服务验证"
+        },
+        {
+          "claim": "无账号、无服务器、不向作者发送数据",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Faiziimam/Footnote/blob/main/README.md",
+              "quote": "It runs on **your computer**: no accounts, no servers of ours, no data sent to us (a deliberate decision: ADR 0001)"
+            }
+          ],
+          "reason": "README「Safe by design」明确声明无账号、无自有服务器、不上传数据，并有 ADR 记录"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 8,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "把笔记/文档/git 自动映射成任务状态并双向同步多后端，思路实用，但所有外部集成只在假服务上验证过，真实环境可靠性未知。",
+        "deployment": "只需 Python 3.9+，可跑单文件 footnote.pyz 或 pip 安装，零运行时依赖、无数据库与外部服务要求，启动成本极低。",
+        "learning": "单类即可扩展 mirror 后端、Tracker 纯文本存储 + Changelog、undo/history、威胁模型与 ADR 文档齐全，架构克制且可读。"
+      },
+      "grade": "B",
+      "grade_reason": "部署与设计明显优秀、文档诚实，但 0.1 版本、单人维护、27 天无提交且集成未经真实服务验证，达不到 A。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 8,
+          "learning": 7
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "deployment 与 learning 完全一致；usage 相差 1 分，Muse 略乐观——真实服务未验证会直接折损实际使用价值。"
+      },
+      "flags": [
+        {
+          "code": "EARLY_STAGE_SOLO_MAINTAINER",
+          "severity": "medium",
+          "evidence": "仓库创建于 2026-11-04，唯一 Release 为 v0.1.0，最近提交 2026-11-05（距核查 27 天），最近 5 次提交全部由 Faiziimam 完成",
+          "impact": "0.1 阶段 + 单人维护 + 近一月无代码提交，长期维护与问题响应不确定。"
+        },
+        {
+          "code": "UNTESTED_REAL_INTEGRATIONS",
+          "severity": "medium",
+          "evidence": "README「Honest limits」：仅在 Notion、Sheets、Stripe、GitHub、Shopify、WooCommerce、Trello、Slack 的假版本上测试，未对真实服务验证，需用户自行 footnote doctor --live",
+          "impact": "核心卖点（多后端双向同步）在真实环境可能失败，采用前必须自行逐项验证。"
+        },
+        {
+          "code": "STALE_27D",
+          "severity": "low",
+          "evidence": "最近一次代码提交为 2026-11-05T03:44:18Z，距核查日 27 天；数据包 updated_at（2026-11-25T02:15:51Z）实为 pushed_at 值",
+          "impact": "短期停滞，尚不构成长期停更，但需持续观察。"
+        }
+      ],
+      "note": "仓库真实、未归档，5 条断言全部有直接证据且项目自述诚实（主动披露集成未对真实服务验证）。stars 实测 3 对数据包 2，基数过小导致误差率 33% 判 mismatch。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，本次无学习资料库推荐可核查。"
+  }
+}
