@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-02",
+  "run_id": "ghrec-20261202",
+  "projects": [
+    {
+      "repo": "SemiAnalysisAI/InferenceX",
+      "description": "Open Source AI Accelerator Research Platform Standard / 开源推理研究平台",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/ai-agent/InferenceX.md",
+      "packet_metadata": {
+        "stars": 2133,
+        "forks": 401,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "updated_at": "2026-12-02T03:55:17Z",
+        "latest_release": "h3-v2-release-v1-references"
+      },
+      "claims": [
+        "持续对主流开源推理框架（SGLang、vLLM、TensorRT-LLM）在最新模型上的真实性能做基准测试",
+        "100 万+长上下文、多轮真实 agent 编码工作负载基准",
+        "只有本仓库的结果是官方的，fork 的数据不算数",
+        "新模型 Day 0 上线",
+        "Vera Rubin NVL72、GB300/GB200 NVL72、MI355X、B300/B200、MI325X/MI300X、H200/H100、TPUv7x Ironwood、RTX PRO 6000 Server"
+      ],
+      "proposed_scores": {
+        "usage": 8,
+        "deployment": 6,
+        "learning": 9
+      },
+      "proposed_grade": "A"
+    },
+    {
+      "repo": "Vinay-Umrethe/heretic",
+      "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/ai-agent/heretic.md",
+      "packet_metadata": {
+        "stars": 303,
+        "forks": 31,
+        "license": "AGPL-3.0",
+        "language": "Python",
+        "updated_at": "2026-11-29T14:50:07Z",
+        "latest_release": null
+      },
+      "claims": [
+        "不用重新训练，只用对比示例与评分优化，就能改掉模型",
+        "原项目 p-e-w/heretic 已于 2026-11-28 归档",
+        "RTX 3090 上 Qwen3-4B 默认配置约 30-40 分钟",
+        "ARA（Arbitrary-Rank Ablation，默认，Weidmann 2026，预印本待发布）",
+        "reproduce.json（约 9KB）"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 8
+      },
+      "proposed_grade": "B"
+    },
+    {
+      "repo": "jankutschera/theonotes",
+      "description": "Open-source Markdown notes for Mac, iPhone, iPad and Apple Watch, with iCloud sync and an MCP server for Claude. GPL-3.0.",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/productivity/theonotes.md",
+      "packet_metadata": {
+        "stars": 8,
+        "forks": 0,
+        "license": "GPL-3.0",
+        "language": "Swift",
+        "updated_at": "2026-12-01T19:42:49Z",
+        "latest_release": "v1.1.1"
+      },
+      "claims": [
+        "开源 Markdown 笔记应用，定位为 Apple Notes 与 Obsidian 的开源替代",
+        "Mac、iPhone、iPad 与 Apple Watch",
+        "App Lock 不适用于 MCP 服务器",
+        "v1.1.1 已于 2026-11-26 发布",
+        "名称、Logo、图标是 True Brew Birdie Ltd 的商标"
+      ],
+      "proposed_scores": {
+        "usage": 8,
+        "deployment": 7,
+        "learning": 6
+      },
+      "proposed_grade": "B"
+    },
+    {
+      "repo": "aattaran/subagents-mcp",
+      "description": "Subscription-only multi-model MCP bridge for Claude Code and claude.ai — use your Google (Gemini via agy), ChatGPT (Codex), and Claude subscriptions with $0 API billing",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/ai-agent/subagents-mcp.md",
+      "packet_metadata": {
+        "stars": 2,
+        "forks": 0,
+        "license": "MIT",
+        "language": "JavaScript",
+        "updated_at": "2026-12-02T02:10:28Z",
+        "latest_release": "v0.1.0"
+      },
+      "claims": [
+        "把你本地已登录的 Google（Gemini，经 agy）、ChatGPT（Codex）、Claude 订阅变成 Claude Code 与 claude.ai 里可选的多模型 agent",
+        "生成子进程前硬剥离所有 *_API_KEY 与 GOOGLE_APPLICATION_CREDENTIALS",
+        "所有 runner 在隔离的空 0700 目录运行",
+        "codex 用 --sandbox read-only；claude 用 --permission-mode plan",
+        "Claude Code 2.1.331+ 在 ANTHROPIC_BASE_URL 非 api.anthropic.com 时拒绝 claude remote-control"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 6,
+        "learning": 7
+      },
+      "proposed_grade": "C"
+    },
+    {
+      "repo": "Faiziimam/Footnote",
+      "description": "A project tracker that creates and updates itself. Reads your notes, docs and git history, then keeps Obsidian, Notion, Google Sheets, Excel or SQLite current. Local-first, no account, works with any AI tool. Try: npx footnote-app",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true,
+      "deep_report": "projects/productivity/Footnote.md",
+      "packet_metadata": {
+        "stars": 2,
+        "forks": 0,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "updated_at": "2026-11-25T02:15:51Z",
+        "latest_release": "v0.1.0"
+      },
+      "claims": [
+        "它读你的笔记、文档与 git 历史，自动把任务状态同步到 Obsidian、Notion、Google Sheets、Excel 或 SQLite",
+        "提交信息提及任务 ID（如 T-004）→ In progress",
+        "Python 3.9+，零运行时依赖",
+        "仅针对 Notion、Sheets、Stripe、GitHub、Shopify、WooCommerce、Trello、Slack 的\"假版本\"测试过",
+        "无账号、无服务器、不向作者发送数据"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 7
+      },
+      "proposed_grade": "B"
+    }
+  ],
+  "learning_pick": null
+}
