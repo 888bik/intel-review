@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-03",
+  "run_id": "ghrec-20261203",
+  "projects": [
+    {
+      "repo": "fwdai/rowel",
+      "description": "An on-device encrypted vault for your sensitive data: a local-first secrets and password manager that AI agents can use without seeing your keys.",
+      "deep_report": "projects/ai-agent/rowel.md",
+      "packet_metadata": {
+        "stars": 982,
+        "forks": 82,
+        "license": "GPL-3.0",
+        "language": "Rust",
+        "updated_at": "2026-12-02T20:33:53Z",
+        "latest_release": "v1.2.2"
+      },
+      "claims": [
+        "把密码、passkey、卡片、证件、SSH 密钥、.env 文件等存在你自己设备上的加密仓库里",
+        "无后端持有密钥",
+        "用 24 小时过期、可撤销的加密分享链接替代发消息。",
+        "Windows 与 Linux 安装包尚未代码签名",
+        "2019 年建库、v1.2.2、推送至 2026-12-02、open issues 仅 6"
+      ],
+      "proposed_scores": {
+        "usage": 8,
+        "deployment": 6,
+        "learning": 8
+      },
+      "proposed_grade": "A",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "img2threejs/img2threejs",
+      "description": "Rebuild the object in a reference image as a code-only, procedural, quality-gated, animation-ready Three.js model. Token-efficient image-to-3D.",
+      "deep_report": "projects/developer-tools/img2threejs.md",
+      "packet_metadata": {
+        "stars": 22501,
+        "forks": 1907,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "updated_at": "2026-12-01T08:50:34Z",
+        "latest_release": "v2.0.1"
+      },
+      "claims": [
+        "blockout → structural → form → material → surface → lighting → interaction → optimization",
+        "未见区域记为低置信度而不编造",
+        "img2threejs.io 上全部模型都是生成的代码、浏览器内实时运行，无网格文件、无下载",
+        "22501 星、1907 Fork、v2.0.1、推送至 2026-12-01",
+        "npx --yes img2threejs@latest install"
+      ],
+      "proposed_scores": {
+        "usage": 8,
+        "deployment": 8,
+        "learning": 8
+      },
+      "proposed_grade": "A",
+      "kind": "regular",
+      "backfill": true,
+      "is_new": false
+    },
+    {
+      "repo": "finiteloop/truss",
+      "description": "Truss is a programming language designed for agent-written software",
+      "deep_report": "projects/ai-agent/truss.md",
+      "packet_metadata": {
+        "stars": 611,
+        "forks": 41,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-12-01T16:06:31Z",
+        "latest_release": null
+      },
+      "claims": [
+        "为\"agent 编写的软件\"而设计的编程语言",
+        "规定数据结构与函数及其形式化验证的行为",
+        "比重新构造证明快一个数量级",
+        "无 release、建库 3 天、README 自述 prototype",
+        "作者：Bret Taylor"
+      ],
+      "proposed_scores": {
+        "usage": 2,
+        "deployment": 1,
+        "learning": 7
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "laravel/go",
+      "description": "Laravel Go is a full-stack web framework for ambitious applications.",
+      "deep_report": "projects/developer-tools/laravel-go.md",
+      "packet_metadata": {
+        "stars": 741,
+        "forks": 23,
+        "license": "MIT",
+        "language": "Go",
+        "updated_at": "2026-12-03T01:44:07Z",
+        "latest_release": "v0.1.1"
+      },
+      "claims": [
+        "框架本身在 laravel/go-framework 仓库",
+        "构建于 Go 的 net/http 之上",
+        "骨架目前通过 sibling path 依赖框架",
+        "默认分支名为 0.x",
+        "Go 1.27+、Node.js 22.18+"
+      ],
+      "proposed_scores": {
+        "usage": 5,
+        "deployment": 3,
+        "learning": 7
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "storytold/pdfcraft",
+      "description": "PdfCraft: An open-source PDF reader and editor written from scratch in pure Rust",
+      "deep_report": "projects/productivity/pdfcraft.md",
+      "packet_metadata": {
+        "stars": 22404,
+        "forks": 7923,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-12-03T04:18:00Z",
+        "latest_release": "v0.23.2"
+      },
+      "claims": [
+        "PdfCraft 是用纯 Rust 从零写的现代 PDF 阅读与编辑器",
+        "983 个 pdf.js 测试语料 0 崩溃",
+        "无账号、无遥测、无云端，文档不出本机",
+        "v0.23.2，2026-12-02 发布",
+        "open issues：4245"
+      ],
+      "proposed_scores": {
+        "usage": 8,
+        "deployment": 9,
+        "learning": 9
+      },
+      "proposed_grade": "A",
+      "kind": "regular",
+      "backfill": true,
+      "is_new": false
+    }
+  ],
+  "learning_pick": null
+}
