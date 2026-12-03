@@ -1,0 +1,791 @@
+{
+  "date": "2026-12-03",
+  "run_id": "ghrec-20261203",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "fwdai/rowel",
+      "exists": true,
+      "canonical_repo": "fwdai/rowel",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 982,
+          "verified": 982,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 82,
+          "verified": 82,
+          "status": "match"
+        },
+        "license": {
+          "packet": "GPL-3.0",
+          "verified": "GPL-3.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-02T20:33:53Z",
+          "verified": "2026-12-03T01:26:45Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-02T20:33:50Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v1.2.2",
+          "verified": "v1.2.2",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "把密码、passkey、卡片、证件、SSH 密钥、.env 文件等存在你自己设备上的加密仓库里",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/fwdai/rowel/blob/main/README.md",
+              "quote": "Keep every password, passkey, card, ID, SSH key, `.env` file and more in one encrypted vault on your own devices."
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/fwdai/rowel/blob/main/README.md",
+              "quote": "Each lockbox in it is an encrypted SQLite database (SQLCipher) on your own device, and each item is sealed again inside it in an application-level AEAD layer."
+            }
+          ],
+          "reason": "README 首段与 How it works 段落均直接说明条目类型与本地加密存储形态。"
+        },
+        {
+          "claim": "无后端持有密钥",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/fwdai/rowel/blob/main/README.md",
+              "quote": "No backend holds your secrets. All cryptography lives in the Rust core, and the app UI never sees your master key."
+            },
+            {
+              "source": "docs/threat-model.md",
+              "url": "https://github.com/fwdai/rowel/blob/main/docs/threat-model.md",
+              "quote": "No backend for the lockboxes a user makes. They need no account, and no server holds them or their keys. Org lockboxes are the exception, listed under \"What is not protected\"."
+            }
+          ],
+          "reason": "README 与威胁模型一致声明个人 lockbox 无后端持钥；威胁模型同时明确把组织版 Rowel Server 排除在该承诺之外，该限定已在 note 中记录。属于文档层面的架构声明，未做源码级独立审计。"
+        },
+        {
+          "claim": "用 24 小时过期、可撤销的加密分享链接替代发消息。",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/fwdai/rowel/blob/main/README.md",
+              "quote": "Share one item through an encrypted link that expires in 24 hours and can be revoked. The key lives only in the link."
+            }
+          ],
+          "reason": "README 第 7 条功能点逐字给出 24 小时过期与可撤销两个属性。"
+        },
+        {
+          "claim": "Windows 与 Linux 安装包尚未代码签名",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/fwdai/rowel/blob/main/README.md",
+              "quote": "Windows and Linux installers aren't code-signed yet, so check those with their build provenance."
+            }
+          ],
+          "reason": "README 主动披露 Windows/Linux 安装包未做代码签名，仅 macOS 签名并公证。"
+        },
+        {
+          "claim": "2019 年建库、v1.2.2、推送至 2026-12-02、open issues 仅 6",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/fwdai/rowel",
+              "url": "https://api.github.com/repos/fwdai/rowel",
+              "quote": "created_at: 2019-06-30T14:09:08Z, pushed_at: 2026-12-02T20:33:53Z, open_issues_count: 6"
+            },
+            {
+              "source": "GitHub API /repos/fwdai/rowel/releases/latest",
+              "url": "https://api.github.com/repos/fwdai/rowel/releases/latest",
+              "quote": "tag_name: v1.2.2, published_at: 2026-11-27T04:46:47Z"
+            }
+          ],
+          "reason": "建库时间、最新 tag、推送时间与 open issues 数四项全部与 API 实际值一致。"
+        }
+      ],
+      "scores": {
+        "usage": 8,
+        "deployment": 6,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "密码/通行密钥/SSH/.env 分类型建模，配浏览器自动填充、iOS AutoFill、Agent 授权与审计日志，解决的是本地优先密钥管理的真实痛点。",
+        "deployment": "桌面三平台与 iOS 均有现成安装包，Homebrew 与 gh 一条命令可用；但 Windows/Linux 包未签名需自行校验 provenance，自建还要 Tauri + bun + Rust 工具链。",
+        "learning": "Tauri 2 + Rust 核心 + React 前端的分层，SQLCipher 加应用级 AEAD 双层加密、minisign 更新签名、SLSA provenance 与 CycloneDX SBOM 构成完整供应链样本。"
+      },
+      "grade": "A",
+      "grade_reason": "能力与工程规范都扎实、维护当日仍活跃、供应链证据齐全，仅存在 Windows/Linux 安装包未签名这一可接受不足。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 8,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "A",
+        "assessment": "reasonable",
+        "note": "三维与独立评分完全一致；A 级判断符合\"成熟可用但非零门槛\"的定位。"
+      },
+      "flags": [
+        {
+          "code": "UNSIGNED_WIN_LINUX_INSTALLERS",
+          "severity": "low",
+          "evidence": "README: \"Windows and Linux installers aren't code-signed yet\"；v1.2.2 release 资产含 .exe/.deb/.rpm/.AppImage 与对应 .sig 文件。",
+          "impact": "非 macOS 用户需手工用 gh attestation 或 SHA256SUMS 校验，安装链路信任成本略高。"
+        }
+      ],
+      "note": "真实性与元数据全部对得上，维护活跃（最近提交为核查前 0.3 天）。需注意 README 的\"无后端持钥\"仅覆盖用户自建 lockbox，组织版 Rowel Server 是威胁模型明示的例外；本次仅做文档核对，未做源码级密码学审计。"
+    },
+    {
+      "repo": "img2threejs/img2threejs",
+      "exists": true,
+      "canonical_repo": "img2threejs/img2threejs",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 22501,
+          "verified": 22506,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 1907,
+          "verified": 1907,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-01T08:50:34Z",
+          "verified": "2026-12-03T04:49:14Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-05T05:56:55Z",
+        "days_since_last_commit": 28,
+        "latest_release": {
+          "packet": "v2.0.1",
+          "verified": "v2.0.1",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "blockout → structural → form → material → surface → lighting → interaction → optimization",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/img2threejs/img2threejs/blob/main/README.md",
+              "quote": "A staged sculpting pipeline turns the reference image into a spec, then generates and vision-reviews one build pass at a time — `blockout → structural → form → material → surface → lighting → interaction → optimization`"
+            }
+          ],
+          "reason": "README 的 How it works 段落逐字列出同一套八阶段流水线。"
+        },
+        {
+          "claim": "未见区域记为低置信度而不编造",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/img2threejs/img2threejs/blob/main/README.md",
+              "quote": "It records unseen areas as low-confidence rather than inventing hidden detail."
+            }
+          ],
+          "reason": "README 在 multi-view silhouette carving 条目下明确写出该行为。"
+        },
+        {
+          "claim": "img2threejs.io 上全部模型都是生成的代码、浏览器内实时运行，无网格文件、无下载",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/img2threejs/img2threejs/blob/main/README.md",
+              "quote": "Every model in the gallery is generated code, running in your browser. No mesh files, no downloads."
+            }
+          ],
+          "reason": "README 对自家 gallery 的形态给出直接说明；本次仅核对文档表述，未对站点逐页实测。"
+        },
+        {
+          "claim": "22501 星、1907 Fork、v2.0.1、推送至 2026-12-01",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/img2threejs/img2threejs",
+              "url": "https://api.github.com/repos/img2threejs/img2threejs",
+              "quote": "stargazers_count: 22506, forks_count: 1907, pushed_at: 2026-12-01T08:50:34Z"
+            },
+            {
+              "source": "GitHub API /repos/img2threejs/img2threejs/releases/latest",
+              "url": "https://api.github.com/repos/img2threejs/img2threejs/releases/latest",
+              "quote": "tag_name: v2.0.1, published_at: 2026-11-05T05:57:36Z"
+            }
+          ],
+          "reason": "星数误差 5/22506≈0.02%，Fork、tag、推送时间均与 API 一致。"
+        },
+        {
+          "claim": "npx --yes img2threejs@latest install",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/img2threejs/img2threejs/blob/main/README.md",
+              "quote": "npx --yes img2threejs@latest install   # links the skill into every agent it finds"
+            }
+          ],
+          "reason": "README Quick start 第 1 步即该命令，参数与包名一致。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 7,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "把单张参考图变成可动画的 Three.js 代码，确实解决\"要 3D 资产但不想建网格\"的需求；但产出质量取决于宿主模型的视觉判断，且每次重建都烧 token。",
+        "deployment": "npx 一条命令即可装成 agent skill，另有 img2 harness 管插件；但必须先有 Claude Code/Codex/OpenCode/Hermes 之一并配 Node 18+ 与 Python 3.10+，实际门槛在订阅与配额。",
+        "learning": "八阶段分步生成 + detailInventory + 质量门禁 + 插件化域（cs2/character）+ grimoire 文档与脚本分层，是一套可迁移的\"生成-验证-自纠\"agent 工程范式。"
+      },
+      "grade": "B",
+      "grade_reason": "方法论与文档质量确实优秀，但核心能力寄生在第三方付费 agent 上、默认分支已 28 天无提交、重建质量无独立验证，属于有实际价值但门槛明确的项目。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 8,
+          "deployment": 8,
+          "learning": 8
+        },
+        "reported_grade": "A",
+        "assessment": "mixed",
+        "note": "learning 判断一致；usage 与 deployment 各高估 1 分——README 明示必须自备 Claude Code/Codex/OpenCode/Hermes，安装成本不止 npx 一行，实际使用还要持续消耗模型配额；因此独立定级给 B 而非 A。"
+      },
+      "flags": [
+        {
+          "code": "EXTERNAL_AGENT_DEPENDENCY",
+          "severity": "medium",
+          "evidence": "README: \"It runs under Hermes, Claude Code, Codex, or OpenCode\" 与 \"Needs Node.js ≥ 18, Git and Python ≥ 3.10, and one of Claude Code, Codex, OpenCode or Hermes\"；Token 成本另有 docs/TOKEN_COST.md。",
+          "impact": "必须依赖第三方（多为付费）agent 与模型配额才能产出，成本与可用性不受本项目控制。"
+        },
+        {
+          "code": "STALE_DEFAULT_BRANCH_28D",
+          "severity": "low",
+          "evidence": "最近提交 2026-11-05T05:56:55Z（距核查 28 天）；pushed_at 2026-12-01T08:50:34Z 来自非默认分支推送。",
+          "impact": "主分支近一个月无代码更新，功能演进节奏需持续观察。"
+        }
+      ],
+      "note": "仓库真实、元数据精确。需留意数据包\"推送至 2026-12-01\"取自 API pushed_at，而默认分支最后一次提交实为 2026-11-05，两者不是同一指标；宣传性的\"token 高效\"未做量化复核。"
+    },
+    {
+      "repo": "finiteloop/truss",
+      "exists": true,
+      "canonical_repo": "finiteloop/truss",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 611,
+          "verified": 616,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 41,
+          "verified": 41,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-01T16:06:31Z",
+          "verified": "2026-12-03T04:35:28Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-01T16:05:26Z",
+        "days_since_last_commit": 2,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "为\"agent 编写的软件\"而设计的编程语言",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/finiteloop/truss/blob/main/README.md",
+              "quote": "Truss is a programming language optimized for agent-written software."
+            },
+            {
+              "source": "GitHub API /repos/finiteloop/truss",
+              "url": "https://api.github.com/repos/finiteloop/truss",
+              "quote": "description: Truss is a programming language designed for agent-written software"
+            }
+          ],
+          "reason": "README 首段与仓库 description 两处一致表述。"
+        },
+        {
+          "claim": "规定数据结构与函数及其形式化验证的行为",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/finiteloop/truss/blob/main/README.md",
+              "quote": "A **contract** specifies data structures and functions along with their formally verified behaviors, including what they return, what memory they can access, and what state they can change."
+            }
+          ],
+          "reason": "README 的 How Truss Works 段落直接定义 contract 的这三项内容。"
+        },
+        {
+          "claim": "比重新构造证明快一个数量级",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/finiteloop/truss/blob/main/README.md",
+              "quote": "Truss uses the supplied evidence in `package.proof` to independently verify its conformance, a simple validation process that can be an order of magnitude faster than constructing the proof itself."
+            }
+          ],
+          "reason": "README 只有\"can be an order of magnitude faster\"的定性宣传，没有基准数据、测量方法或可复现实验，属性能宣传，不作为已证事实。"
+        },
+        {
+          "claim": "无 release、建库 3 天、README 自述 prototype",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/finiteloop/truss/releases/latest",
+              "url": "https://api.github.com/repos/finiteloop/truss/releases/latest",
+              "quote": "HTTP 404（该仓库无可获取的 latest release）"
+            },
+            {
+              "source": "GitHub API /repos/finiteloop/truss",
+              "url": "https://api.github.com/repos/finiteloop/truss",
+              "quote": "created_at: 2026-11-30T05:06:40Z（距 2026-12-03 为 3 天）"
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/finiteloop/truss/blob/main/README.md",
+              "quote": "Truss is just a prototype, but I was hoping to start a conversation about the platforms we need to design to achieve that vision."
+            }
+          ],
+          "reason": "三项分别由 release 404、created_at 与 README 原文独立证实。"
+        },
+        {
+          "claim": "作者：Bret Taylor",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/finiteloop/truss/blob/main/README.md",
+              "quote": "I ([Bret Taylor](https://backchannel.org/)) think we will probably rewrite most software written before AI"
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/finiteloop/truss/blob/main/README.md",
+              "quote": "Truss is a project from [Bret Taylor](https://backchannel.org/)."
+            }
+          ],
+          "reason": "README 首尾两处以第一人称署名 Bret Taylor；最近 5 次提交均由 GitHub 账号 finiteloop 完成，账号与真人的对应关系仅有项目自述，未做外部身份核验。"
+        }
+      ],
+      "scores": {
+        "usage": 2,
+        "deployment": 2,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "只有源码与语言指南，无 release、无包管理器分发，除语言研究者外基本无法直接产生使用价值。",
+        "deployment": "README 只给\"Install Truss from source\"，需自建 Rust 工具链并自行编译 truss 命令，无二进制与 Docker，属典型研究型门槛。",
+        "learning": "contract/provider/proof 三件套 + 独立验证比重新构造证明便宜的分离编译思路 + 标准库带形式化契约（Sort、SHA-256、HTTP framing、ZIP、CRC-32），是形式化验证工程化的高质量样本。"
+      },
+      "grade": "C",
+      "grade_reason": "建库 3 天、自述 prototype、无任何 release 与分发渠道，思想与文档有学习价值但当前不具备可推荐的实际可用性。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 2,
+          "deployment": 1,
+          "learning": 7
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "usage 与 grade 判断一致；deployment 独立给 2 而非 1，因为从源码构建路径在 README 与 CONTRIBUTING 中有明确说明；learning 给 8，略高于 Muse 的 7，理由是标准库契约覆盖面超出一般原型。"
+      },
+      "flags": [
+        {
+          "code": "PROTOTYPE_SELF_DECLARED",
+          "severity": "medium",
+          "evidence": "README: \"Truss is just a prototype\"；仓库 created_at 2026-11-30，距核查仅 3 天。",
+          "impact": "语言规范、编译器与标准库都可能随时重写，不适合任何实际采用。"
+        },
+        {
+          "code": "NO_RELEASE",
+          "severity": "low",
+          "evidence": "/releases/latest 返回 404，仓库无任何 Release；README 仅提供 install from source。",
+          "impact": "没有版本化产物与预编译二进制，使用者必须自建工具链。"
+        }
+      ],
+      "note": "仓库真实、元数据准确、维护活跃（最近提交为核查前 1.5 天）。定位是语言设计探索而非可用产品，\"快一个数量级\"的性能说法无证据支撑；作者身份仅有项目自述，GitHub 账号为 finiteloop。"
+    },
+    {
+      "repo": "laravel/go",
+      "exists": true,
+      "canonical_repo": "laravel/go",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 741,
+          "verified": 771,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 23,
+          "verified": 25,
+          "status": "mismatch"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Go",
+          "verified": "Go",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-03T01:44:07Z",
+          "verified": "2026-12-03T04:51:14Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-03T01:44:01Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.1.1",
+          "verified": "v0.1.1",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "框架本身在 laravel/go-framework 仓库",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "laravel/go-framework README",
+              "url": "https://github.com/laravel/go-framework/blob/main/README.md",
+              "quote": "A Go web framework that keeps Laravel's conventions and developer experience. This module is the framework. New applications start from the [`laravel/go`](../go) skeleton."
+            },
+            {
+              "source": "go.mod (laravel/go, 分支 0.x)",
+              "url": "https://github.com/laravel/go/blob/0.x/go.mod",
+              "quote": "require go.laravel.com v0.1.1"
+            }
+          ],
+          "reason": "框架仓库 README 明确声明自身即框架、骨架仓库只是应用起点，骨架 go.mod 也以模块方式引入框架。"
+        },
+        {
+          "claim": "构建于 Go 的 net/http 之上",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "laravel/go-framework README",
+              "url": "https://github.com/laravel/go-framework/blob/main/README.md",
+              "quote": "Laravel for Go is built on Go's `net/http` package. Your application is an `http.Handler`, a request embeds the standard `*http.Request`, and standard handlers and middleware from other Go libraries work in it."
+            }
+          ],
+          "reason": "框架 README 直接说明基于 net/http，并给出 http.Handler 与 *http.Request 的兼容方式。"
+        },
+        {
+          "claim": "骨架目前通过 sibling path 依赖框架",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "go.mod (laravel/go, 分支 0.x)",
+              "url": "https://github.com/laravel/go/blob/0.x/go.mod",
+              "quote": "module app\n\ngo 1.27\n\nignore ./node_modules\n\nrequire go.laravel.com v0.1.1"
+            },
+            {
+              "source": "commit 2026-12-03T01:44:01Z",
+              "url": "https://api.github.com/repos/laravel/go/commits?per_page=5",
+              "quote": "\"Require go.laravel.com v0.1.1\"；同日另一提交 \"Require the released framework from go.laravel.com (#42)\""
+            },
+            {
+              "source": "go.work 探测",
+              "url": "https://raw.githubusercontent.com/laravel/go/0.x/go.work",
+              "quote": "HTTP 404：仓库 0.x 分支不存在 go.work"
+            }
+          ],
+          "reason": "go.mod 中既无 replace 指令也无本地相对路径，且不存在 go.work 工作区文件，骨架已改为引用发布模块 go.laravel.com v0.1.1；提交标题也显示已从 sibling path 迁移到正式模块。该断言描述的是迁移前状态。"
+        },
+        {
+          "claim": "默认分支名为 0.x",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/laravel/go",
+              "url": "https://api.github.com/repos/laravel/go",
+              "quote": "default_branch: \"0.x\""
+            }
+          ],
+          "reason": "API 返回的 default_branch 与断言一致，README 也确实从 0.x 分支取得。"
+        },
+        {
+          "claim": "Go 1.27+、Node.js 22.18+",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "go.mod (laravel/go, 分支 0.x)",
+              "url": "https://github.com/laravel/go/blob/0.x/go.mod",
+              "quote": "go 1.27"
+            },
+            {
+              "source": "package.json (laravel/go, 分支 0.x)",
+              "url": "https://github.com/laravel/go/blob/0.x/package.json",
+              "quote": "\"engines\": { \"node\": \"^22.18.0 || ^24.11.0 || >=26.0.0\" }"
+            }
+          ],
+          "reason": "两个版本约束分别由 go.mod 与 package.json 的 engines 字段直接给出。"
+        }
+      ],
+      "scores": {
+        "usage": 5,
+        "deployment": 4,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "路由、校验、ORM、迁移、队列、Inertia、SSR 一应俱全且官网有独立文档站，但 v0.1.1、建库 23 天，生态与线上验证几乎为零。",
+        "deployment": "需要 Go 1.27 与 Node 22.18+ 两套较新工具链，前端还锁在 vite-plus 的 npm 覆盖上，dev 脚本依赖 air 与 vp；按文档能跑通但环境要求偏高。",
+        "learning": "把 Laravel 的约定（路由命名、Request/Response 包装、测试客户端、Inertia 集成）映射到 net/http 与 Go 包结构，是研究\"跨语言移植框架设计\"的好样本。"
+      },
+      "grade": "C",
+      "grade_reason": "官方背书与文档完整度不低，但仓库仅 23 天、版本 v0.1.1、API 与生态均未稳定，现阶段推荐价值受成熟度制约。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 5,
+          "deployment": 3,
+          "learning": 7
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "usage 与 learning 完全一致；deployment 独立给 4 而非 3，因为 dev/build 脚本与文档站已具备，主要成本是 Go 1.27/Node 22.18 的版本要求而非流程缺失。"
+      },
+      "flags": [
+        {
+          "code": "PRE_1_0_EARLY_STAGE",
+          "severity": "medium",
+          "evidence": "v0.1.1（published_at 2026-12-03T01:44:07Z）；created_at 2026-11-10T00:28:49Z，距核查 23 天；默认分支直接叫 0.x。",
+          "impact": "API 与目录结构随时可能破坏性变更，不适合生产采用。"
+        },
+        {
+          "code": "PACKET_CLAIM_STALE",
+          "severity": "low",
+          "evidence": "数据包断言\"骨架目前通过 sibling path 依赖框架\"，实际 go.mod 已为 `require go.laravel.com v0.1.1` 且无 replace/go.work。",
+          "impact": "说明数据包部分描述滞后于仓库当日状态，其余元数据不受影响。"
+        }
+      ],
+      "note": "仓库真实，星数 741→771（3.9%，仍在 5% 内），Fork 23→25 误差 8% 判 mismatch。最大问题是数据包里\"sibling path 依赖\"的断言已被仓库自身改动推翻；此外 open_issues_count 为 10，与 23 天新库的高活跃度相符。"
+    },
+    {
+      "repo": "storytold/pdfcraft",
+      "exists": true,
+      "canonical_repo": "storytold/pdfcraft",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 22404,
+          "verified": 22406,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 7923,
+          "verified": 7923,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-03T04:18:00Z",
+          "verified": "2026-12-03T04:47:23Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-02T21:17:52Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.23.2",
+          "verified": "v0.23.2",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "PdfCraft 是用纯 Rust 从零写的现代 PDF 阅读与编辑器",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/storytold/pdfcraft/blob/main/README.md",
+              "quote": "The PDF workbench; an open-source, modern PDF reader and editor, built in pure Rust. Read, organize, combine, split and secure PDFs in a fast, native app, written in Rust from the ground up."
+            }
+          ],
+          "reason": "README 首屏与 Highlights 两处均声明纯 Rust 自研实现，且仓库主语言为 Rust。"
+        },
+        {
+          "claim": "983 个 pdf.js 测试语料 0 崩溃",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/storytold/pdfcraft/blob/main/README.md",
+              "quote": "Across the 983-file pdf.js test corpus the result is 0 crashes."
+            },
+            {
+              "source": "README（CI 章节）",
+              "url": "https://github.com/storytold/pdfcraft/blob/main/README.md",
+              "quote": "Opening and rendering: of the 983 pdf.js test files, 963 open and render cleanly, with 0 crashes."
+            }
+          ],
+          "reason": "README 两处一致给出 983 文件语料与 0 崩溃，并同时披露 963 个完全正常渲染的限定。属项目自述 CI 结果，本次未独立复跑语料。"
+        },
+        {
+          "claim": "无账号、无遥测、无云端，文档不出本机",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/storytold/pdfcraft/blob/main/README.md",
+              "quote": "No account, no telemetry, no cloud. It works offline and opens instantly."
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/storytold/pdfcraft/blob/main/README.md",
+              "quote": "Documents never leave your machine. There's no account, no telemetry and no cloud processing."
+            }
+          ],
+          "reason": "README 的 Highlights 与 How it's built 两处一致声明，属文档层面的隐私设计声明。"
+        },
+        {
+          "claim": "v0.23.2，2026-12-02 发布",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/storytold/pdfcraft/releases/latest",
+              "url": "https://api.github.com/repos/storytold/pdfcraft/releases/latest",
+              "quote": "tag_name: v0.23.2, name: PdfCraft v0.23.2, published_at: 2026-12-02T11:09:44Z"
+            }
+          ],
+          "reason": "版本号与发布日期与 Release API 完全一致。"
+        },
+        {
+          "claim": "open issues：4245",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/storytold/pdfcraft",
+              "url": "https://api.github.com/repos/storytold/pdfcraft",
+              "quote": "open_issues_count: 4245"
+            }
+          ],
+          "reason": "API 返回的 open_issues_count 与断言数值一致（该字段同时包含未关闭 PR）。"
+        }
+      ],
+      "scores": {
+        "usage": 8,
+        "deployment": 8,
+        "learning": 9
+      },
+      "score_reasons": {
+        "usage": "阅读、批注、页面组织、合并拆分、加密、表单与图层功能面完整，已发布多平台安装包，可直接替代商业阅读器。",
+        "deployment": "macOS/Windows/Linux/FreeBSD 全平台预编译包（dmg、exe、AppImage、Flatpak、deb、rpm、tarball）一装即用，无账号无服务依赖；从源码构建则需完整 Rust 工具链。",
+        "learning": "engine/CLI/app 分层、解析渲染编辑拆成可复用 crate、用 pdf.js 语料做 CI 回归并与 hayro/qpdf 交叉验证，是 Rust 大型桌面应用工程化的优质范本。"
+      },
+      "grade": "A",
+      "grade_reason": "功能完整、分发成熟、工程与测试体系明显超出同类，且当日仍在活跃提交；未达 S 是因为版本仍 0.x、open issues/PR 积压 4245 且仓库仅两个月大。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 8,
+          "deployment": 9,
+          "learning": 9
+        },
+        "reported_grade": "A",
+        "assessment": "reasonable",
+        "note": "usage 与 learning 判断一致；deployment 独立给 8 而非 9，因预编译包虽全但 Linux 侧格式繁多、Flatpak 与 AppImage 需自行处理更新，尚未到零配置。"
+      },
+      "flags": [
+        {
+          "code": "HIGH_OPEN_ISSUES",
+          "severity": "low",
+          "evidence": "open_issues_count 4245（含未关闭 PR，PR 编号已到 #9075），而仓库 created_at 为 2026-09-30。",
+          "impact": "问题与 PR 积压量大，个体反馈的响应速度可能下降。"
+        },
+        {
+          "code": "TRADEMARK_RESTRICTION",
+          "severity": "low",
+          "evidence": "README: \"The ArtCraft name and logos in `docs/brand/` are trademarks of the ArtCraft Team and are not open source... Forks and modified versions must remove them.\"",
+          "impact": "二次分发或分支改名时需移除品牌资源，商用需注意商标边界。"
+        }
+      ],
+      "note": "仓库真实、五项元数据全对。需注意 README 许可证徽章写 MIT OR Apache-2.0，而 GitHub API 的 license.spdx_id 为 Apache-2.0（双许可项目 API 只取其一），数据包与 API 一致故判 match；\"0 崩溃\"为项目自述 CI 结果，未独立复跑。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，本次无学习资料库推荐可核查。"
+  }
+}
