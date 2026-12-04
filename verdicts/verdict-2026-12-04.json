@@ -1,0 +1,779 @@
+{
+  "date": "2026-12-04",
+  "run_id": "ghrec-20261204",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "Significant-Gravitas/AutoGPT",
+      "exists": true,
+      "canonical_repo": "Significant-Gravitas/AutoGPT",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 188274,
+          "verified": 188274,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 45809,
+          "verified": 45808,
+          "status": "match"
+        },
+        "license": {
+          "packet": "NOASSERTION",
+          "verified": "NOASSERTION",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-04T04:06:05Z",
+          "verified": "2026-12-04T04:27:56Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-02T12:04:23Z",
+        "days_since_last_commit": 2,
+        "latest_release": {
+          "packet": "autogpt-platform-beta-v0.12.2",
+          "verified": "autogpt-platform-beta-v0.12.2",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "Otto（Head of AI，跨专家协调并汇总成果）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/master/README.md",
+              "quote": "| **Otto · Head of AI** | Coordinate a job across specialists and bring their work back to you. |"
+            }
+          ],
+          "reason": "README 团队表把 Otto 定义为 Head of AI，职责为跨专家协调并把成果带回给用户。"
+        },
+        {
+          "claim": "成果先审阅、不直接发送或发布",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/master/README.md",
+              "quote": "A 15-second highlight of a real run, edited and sped up. In this example, the team prepares the work for review without sending or publishing it."
+            }
+          ],
+          "reason": "README 明确说明演示中团队只准备待审阅成果，不代为发送或发布；属对演示行为的描述。"
+        },
+        {
+          "claim": "`autogpt_platform/` 是 Polyform Shield",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Significant-Gravitas/AutoGPT/master/README.md",
+              "quote": "| `autogpt_platform/` | [Polyform Shield](https://polyformproject.org/licenses/shield/1.0.0) | Free for personal and internal business use; cannot be sold as a competing hosted service |"
+            }
+          ],
+          "reason": "README 许可证表逐目录列出许可，autogpt_platform/ 为 Polyform Shield；这也解释了 API 的 NOASSERTION。"
+        },
+        {
+          "claim": "188274 星、45809 Fork",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT",
+              "quote": "\"stargazers_count\": 188274, \"forks_count\": 45808"
+            }
+          ],
+          "reason": "星数完全一致；Fork 差 1，误差率约 0.002%，在 5% 容差内。"
+        },
+        {
+          "claim": "autogpt-platform-beta-v0.12.2",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/Significant-Gravitas/AutoGPT/releases/latest",
+              "quote": "\"tag_name\": \"autogpt-platform-beta-v0.12.2\", \"published_at\": \"2026-12-02T14:24:55Z\""
+            }
+          ],
+          "reason": "latest release 标签与数据包完全一致。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "托管平台＋自托管双路径都能解决「用 AI 团队跑内容/研究/销售流程」的真实需求，但托管为付费服务、自托管需自备模型凭据，普通用户体验分中等偏上。",
+        "deployment": "提供单容器 Docker 镜像与 compose 指南，明显低于从源码搭建；但需要 2g shm、自备模型密钥、管理员 bootstrap 与服务更新，投入仍不算低。",
+        "learning": "前后端分层（Python 后端＋Next 前端）、工作流引擎与 MCP/API 抽象成熟，仓库体量大且工程规范，适合作为大型 agent 平台架构参考，但阅读成本高。"
+      },
+      "grade": "A",
+      "grade_reason": "核心能力成熟、维护活跃（最近提交 2 天前）、部署路径清晰，仅许可与运行成本需注意，给 A。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 7,
+          "learning": 8
+        },
+        "reported_grade": "A",
+        "assessment": "reasonable",
+        "note": "usage 与 learning 同分，deployment 我低 1 分（自托管需自备模型凭据与较大 shm/内存配置）；整体差异在合理范围。"
+      },
+      "flags": [
+        {
+          "code": "LICENSING_MIXED",
+          "severity": "medium",
+          "evidence": "README 许可证表：autogpt_platform/ 为 Polyform Shield（不得作为竞品托管服务出售），classic/ 及其余为 MIT；API license.spdx_id 返回 NOASSERTION。",
+          "impact": "核心平台目录并非 OSI 开源许可，商业托管或再分发前必须逐目录确认授权，不能整体当 MIT 使用。"
+        }
+      ],
+      "note": "仓库真实、默认分支为 master、极度活跃。主要注意点是许可分目录（Polyform Shield＋MIT）而非单一开源许可，以及自托管需自备模型凭据、内存与运维成本。"
+    },
+    {
+      "repo": "welcome-to-the-sunny-side/misa77",
+      "exists": true,
+      "canonical_repo": "welcome-to-the-sunny-side/misa77",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 418,
+          "verified": 418,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 15,
+          "verified": 16,
+          "status": "mismatch"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "C++",
+          "verified": "C++",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-04T01:35:06Z",
+          "verified": "2026-12-04T04:01:01Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-04T01:34:50Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.9.0",
+          "verified": "v0.9.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "level 3 解压 5909 MB/s、比率 42.59",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/welcome-to-the-sunny-side/misa77/main/README.md",
+              "quote": "| **misa77 0.9.0 -3** | **71.9 MB/s** | **5909 MB/s** | **42.59** | silesia.tar |"
+            }
+          ],
+          "reason": "数值与 README 表格逐字一致（silesia.tar，i7-14650HX 单线程），但属作者自测宣传性能，本次未独立复现，按规范不得记为 true。"
+        },
+        {
+          "claim": "解压时 1–6 级无需工作内存",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/welcome-to-the-sunny-side/misa77/main/README.md",
+              "quote": "Decompression needs no working memory at levels 1 to 6, and the decoder for levels 11 to 13 allocates 1.4 MB of scratch space per call."
+            }
+          ],
+          "reason": "README 在级别表说明中直接写明 1–6 级解压不需要工作内存，属接口设计层面的可核查陈述。"
+        },
+        {
+          "claim": "格式在 v0.x 阶段可能意外变化",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/welcome-to-the-sunny-side/misa77/main/README.md",
+              "quote": "2. misa77's format may change unexpectedly as it's still v0.x.y."
+            }
+          ],
+          "reason": "README 的 Status 段第 1 条明确声明格式在 v0.x 阶段可能意外变化。"
+        },
+        {
+          "claim": "C++20 编译器（GCC/Clang）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/welcome-to-the-sunny-side/misa77/main/README.md",
+              "quote": "- A C++20 compiler (both GCC and Clang are fine)."
+            }
+          ],
+          "reason": "README Requirements 段明确要求 C++20 编译器并点名 GCC 与 Clang。"
+        },
+        {
+          "claim": "v0.9.0（2026-11-30",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/welcome-to-the-sunny-side/misa77/releases/latest",
+              "quote": "\"tag_name\": \"v0.9.0\", \"published_at\": \"2026-11-30T15:09:40Z\""
+            }
+          ],
+          "reason": "最新 Release 标签与发布日期均与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 6,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "对「写一次、读多次」的解压密集场景（游戏资源、只读归档分发）价值明确，API 很小、接入简单；但仅在特定负载下优于 LZ4/zstd，编码极慢且 v0.x 格式不稳，通用场景价值有限。",
+        "deployment": "CMake ≥3.20 + C++20，可 submodule/FetchContent 直接并入，依赖极少；但需自行编译、CLI 仅支持 POSIX、无包管理器分发，仍属手工集成。",
+        "learning": "代码库小而聚焦，配套 docs/format.md 描述流格式、benchmarks 方法论公开、含手写汇编解码内核，是研究 LZ 族解码优化的好样本。"
+      },
+      "grade": "B",
+      "grade_reason": "技术方向清晰且维护活跃，但格式未稳定、性能仅作者自测、编码慢，适合特定场景而非通用推荐，给 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "deployment 与 learning 同分；usage 我低 1 分，因为其优势只体现在解压密集的窄场景且格式尚未稳定。"
+      },
+      "flags": [
+        {
+          "code": "FORMAT_UNSTABLE_PRE_1_0",
+          "severity": "medium",
+          "evidence": "README Status：\"misa77's format may change unexpectedly as it's still v0.x.y.\"",
+          "impact": "升级可能导致既有压缩数据不可读，落盘格式需谨慎，不适合要求长期稳定格式的生产存储。"
+        },
+        {
+          "code": "SELF_REPORTED_BENCHMARKS",
+          "severity": "low",
+          "evidence": "README 基准数字均为作者单机自测（i7-14650HX、lzbench/TurboBench 可复现但本次未复现）。",
+          "impact": "5909 MB/s 等吞吐数字不能直接当作产品 SLA，需在目标硬件上自测。"
+        },
+        {
+          "code": "METADATA_FORKS_MISMATCH",
+          "severity": "low",
+          "evidence": "数据包 fork 15，实测 16，误差率 6.25%，超过 5% 阈值。",
+          "impact": "Fork 量级极小，绝对差仅 1，对判断影响很小，仅记录元数据偏差。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交均来自单一账号 welcome-to-the-sunny-side，README 亦以单人项目口吻叙述。",
+          "impact": "存在潜在维护者集中风险，长期维护依赖单一主体。"
+        }
+      ],
+      "note": "仓库真实、默认分支 main、当日仍有提交。README 数字与数据包对得上，但性能为自测值；Fork 计数误差 6.25% 超阈值（绝对差 1）。注意 v0.x 格式不稳定、CLI 仅 POSIX、编码速度慢。"
+    },
+    {
+      "repo": "wesleygrimes/nails",
+      "exists": true,
+      "canonical_repo": "wesleygrimes/nails",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 103,
+          "verified": 104,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 3,
+          "verified": 3,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-04T00:35:39Z",
+          "verified": "2026-12-04T04:32:03Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-04T00:35:35Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "建库 3 天、没有任何 release",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/wesleygrimes/nails",
+              "quote": "\"created_at\": \"2026-12-01T15:56:27Z\""
+            },
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/wesleygrimes/nails/releases/latest",
+              "quote": "HTTP 404: Not Found"
+            }
+          ],
+          "reason": "建库时间 2026-12-01，距核查日（2026-12-04）3 天；releases/latest 返回 404，确认没有可获取的 Release。"
+        },
+        {
+          "claim": "先用于 side project、暂不用于生产",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/wesleygrimes/nails/main/README.md",
+              "quote": "Nails is young and built by one person. Use it for side projects, not production yet."
+            }
+          ],
+          "reason": "README 顶部 NOTE 直接给出该定位说明。"
+        },
+        {
+          "claim": "Loco 应用代码是 async，nails 的模型与控制器是同步的",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/wesleygrimes/nails/main/README.md",
+              "quote": "- Loco app code is async. Nails models and controllers are synchronous, like Rails."
+            }
+          ],
+          "reason": "README「How Nails compares」段对 Loco 与 Nails 的同步/异步差异有明确对照表述。"
+        },
+        {
+          "claim": "生成的应用通过 path 依赖该 checkout",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/wesleygrimes/nails/main/README.md",
+              "quote": "Generated apps depend on this checkout by path, so keep it where it is."
+            }
+          ],
+          "reason": "README Quick start 段明确说明生成应用以 path 依赖本地 checkout，并给出 NAILS_PATH 覆盖方式。"
+        },
+        {
+          "claim": "103 星 / 3 Fork",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/wesleygrimes/nails",
+              "quote": "\"stargazers_count\": 104, \"forks_count\": 3"
+            }
+          ],
+          "reason": "实测 104 星，差 1（误差率 0.96%，≤5% 算一致）；Fork 完全一致。"
+        }
+      ],
+      "scores": {
+        "usage": 4,
+        "deployment": 3,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "对熟悉 Rails 的开发者确实能快速产出 CRUD 应用骨架，但缺 Active Storage、Action Cable、MySQL 等能力，作者本人也要求只用于 side project，普通用户难以获得稳定价值。",
+        "deployment": "需 rustup 与 C 构建工具，CLI 只能从 checkout 安装，生成的应用又以 path 依赖该 checkout，等于每台机器每个项目都要维护本地源码副本，手工步骤多。",
+        "learning": "自研 Active Record 层、过程宏模型、axum/minijinja 渲染与含 headless Chrome 的系统测试都有参考价值，但项目仅 3 天、缺少历史与文档沉淀。"
+      },
+      "grade": "C",
+      "grade_reason": "方向有趣但建库仅 3 天、实验状态、单人维护、无 Release 且部署依赖本地 checkout，当前推荐价值弱，给 C。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 4,
+          "deployment": 3,
+          "learning": 8
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "usage 与 deployment 同分；learning 我低 1 分，因项目仅 3 天、尚无稳定架构与文档积累，8 分偏高但差距不大。"
+      },
+      "flags": [
+        {
+          "code": "EXPERIMENTAL_SELF_DECLARED",
+          "severity": "medium",
+          "evidence": "README 徽章 \"Status: experimental\"，并写明 \"Use it for side projects, not production yet.\"",
+          "impact": "明确不适合生产使用，接口与结构预计还会变动。"
+        },
+        {
+          "code": "SINGLE_MAINTAINER",
+          "severity": "low",
+          "evidence": "README 自述 \"built by one person\"；最近 5 次提交中 4 次来自 wesleygrimes。",
+          "impact": "维护与路线图高度依赖单一作者，存在可持续性风险。"
+        },
+        {
+          "code": "NO_RELEASE",
+          "severity": "low",
+          "evidence": "releases/latest 返回 404，仓库无任何 Release，只能从源码安装。",
+          "impact": "没有版本化分发，升级只能跟 main，回滚困难。"
+        },
+        {
+          "code": "RAILS_PARITY_GAPS",
+          "severity": "low",
+          "evidence": "README 列出未实现项：Active Storage、Action Cable、MySQL、Kamal 部署。",
+          "impact": "从 Rails 迁移时会缺少常用能力，实际项目需自行补齐。"
+        }
+      ],
+      "note": "仓库真实、默认分支 main、当天仍有提交，元数据与数据包基本一致（星数差 1）。核心问题是极新（3 天）、实验状态、单人维护、无 Release、path 依赖本地 checkout。"
+    },
+    {
+      "repo": "hyscaler/HyScribe",
+      "exists": true,
+      "canonical_repo": "hyscaler/HyScribe",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 193,
+          "verified": 196,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 7,
+          "verified": 7,
+          "status": "match"
+        },
+        "license": {
+          "packet": "AGPL-3.0",
+          "verified": "AGPL-3.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-04T02:47:56Z",
+          "verified": "2026-12-04T04:49:18Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-03T01:16:59Z",
+        "days_since_last_commit": 1,
+        "latest_release": {
+          "packet": "v0.2.1",
+          "verified": "v0.2.1",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "Not yet production ready",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/hyscaler/HyScribe/main/README.md",
+              "quote": "**Not yet production ready.** HyScribe is an early release in active development: it has had no external security audit, parts of hs-admin and the REST API still answer `501 Not Implemented`"
+            }
+          ],
+          "reason": "README 顶部 WARNING 块逐字给出该表述并列出原因。"
+        },
+        {
+          "claim": "PHP 插件永远不运行（没有 PHP）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/hyscaler/HyScribe/main/README.md",
+              "quote": "| WordPress's PHP plugins | ❌ | They never run: HyScribe has no PHP runtime."
+            }
+          ],
+          "reason": "「Not supported」表明确说明 PHP 插件永不运行，因为没有 PHP 运行时。"
+        },
+        {
+          "claim": "页面与 PHP WordPress 逐字节一致",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/hyscaler/HyScribe/main/README.md",
+              "quote": "| Pages match PHP WordPress | ✅ | On the default install, pages match PHP WordPress byte for byte |"
+            }
+          ],
+          "reason": "README 有此表述，但证据来自项目自建的 PHP 对照测试（docs/ACCEPTANCE.md），属自证兼容性，本次未独立复现，按规范不记为 true。"
+        },
+        {
+          "claim": "数据库仍可被 PHP WordPress 读取",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/hyscaler/HyScribe/main/README.md",
+              "quote": "| **A way back** | PHP WordPress can read everything HyScribe wrote. A test suite proves it on every release |"
+            }
+          ],
+          "reason": "README 声明可回切且由自带测试套件验证，但无第三方或本次独立验证证据，只能标 unverifiable。"
+        },
+        {
+          "claim": "v0.2.1（2026-12-03",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/hyscaler/HyScribe/releases/latest",
+              "quote": "\"tag_name\": \"v0.2.1\", \"published_at\": \"2026-12-03T02:38:37Z\""
+            }
+          ],
+          "reason": "最新 Release 标签与发布日期与断言一致（README 正文仍写 v0.1.0 为当前版本，属文档滞后）。"
+        }
+      ],
+      "scores": {
+        "usage": 4,
+        "deployment": 6,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "「同一数据库、无迁移、可回切」的思路对 WordPress 运维很有吸引力，但目前无插件生态（无热门插件已移植）、hs-admin 与 REST 部分返回 501，只能试跑副本，实际可用价值有限。",
+        "deployment": "单静态二进制＋浏览器 setup wizard，另有 docker compose 与 MariaDB 配套，部署门槛不高；但要求已存在 WordPress 7.0/7.1 站点数据库与 wp-content，且需配置 SMTP 等外部依赖。",
+        "learning": "Rust 重写 WordPress 运行时是少见的高难度工程样本：文档含 ADR、安全模型、兼容性契约，测试覆盖门槛 100% 并有变异测试与 fuzz，架构与工程实践参考价值高。"
+      },
+      "grade": "C",
+      "grade_reason": "构想与工程质量值得关注，但明确未生产可用、无外部安全审计、插件生态空缺、仓库仅 9 天，当前只适合实验，给 C。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 4,
+          "deployment": 5,
+          "learning": 8
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "usage 与 learning 同分；deployment 我高 1 分，因为单二进制＋compose 已相当省事，只是要求既有 WP 数据库。"
+      },
+      "flags": [
+        {
+          "code": "NOT_PRODUCTION_READY",
+          "severity": "medium",
+          "evidence": "README WARNING：无外部安全审计，hs-admin 与 REST API 部分返回 501，行为可能随版本变化，建议只在站点副本上试。",
+          "impact": "不能用于线上站点，替换 WordPress 运行时属于高风险变更。"
+        },
+        {
+          "code": "PLUGIN_ECOSYSTEM_GAP",
+          "severity": "medium",
+          "evidence": "README：PHP 插件永不运行，\"no popular plugin is ported yet\"，扩展运行时 SDK 仍为 0.5。",
+          "impact": "依赖插件的站点几乎没有可迁移路径，drop-in 承诺当前只覆盖默认安装。"
+        },
+        {
+          "code": "YOUNG_REPO",
+          "severity": "low",
+          "evidence": "created_at 2026-11-25T04:28:31Z，核查日仅 9 天；首个 MVP 里程碑 2026-11-20 达成。",
+          "impact": "缺少长期运行与升级验证，行为与兼容性仍可能大幅变动。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交全部来自 devadattas 单一账号。",
+          "impact": "存在潜在维护者集中风险，如此规模的替换工程对单人依赖较大。"
+        }
+      ],
+      "note": "仓库真实、默认分支 main、当日有更新，Release 与元数据基本一致（星数 196 对 193，误差 1.5%）。README 正文仍称 v0.1.0 为当前版本，与 v0.2.1 不符，属文档滞后。核心风险是未生产可用、插件生态空白、仓库极新。"
+    },
+    {
+      "repo": "cheaper-inference/OmniRoute",
+      "exists": true,
+      "canonical_repo": "cheaper-inference/OmniRoute",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 92095,
+          "verified": 92099,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 14459,
+          "verified": 14460,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "TypeScript",
+          "verified": "TypeScript",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-04T04:06:55Z",
+          "verified": "2026-12-04T04:44:33Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-04T02:54:32Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v3.8.54",
+          "verified": "v3.8.54",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "375 个 provider、1400+ 模型",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/release/v3.8.55/README.md",
+              "quote": "What each number counts. 395 registered providers. 140+ flagged with a free offer. 54 with free access"
+            },
+            {
+              "source": "GitHub API /repos（description）",
+              "url": "https://api.github.com/repos/cheaper-inference/OmniRoute",
+              "quote": "\"description\": \"...one OpenAI-compatible endpoint for 375 providers and 1,400+ models...\""
+            }
+          ],
+          "reason": "README 当前计数为 395 个注册 provider 并已直接在页首标注，断言中的 375 与现值不符；README 全文亦无「1400+ 模型」这一总量，仅有 219 个免费模型等分项，该数字只出现在仓库 description（自身已过期）。"
+        },
+        {
+          "claim": "无 key 可用性不保证",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/release/v3.8.55/README.md",
+              "quote": "keyless availability is not guaranteed, and providers marked `tos: avoid` are excluded from `auto` by default."
+            }
+          ],
+          "reason": "README 在选择 provider 的提示中明确写明 keyless 可用性不保证。"
+        },
+        {
+          "claim": "默认 `OMNIROUTE_MEMORY_MB=1024`",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/release/v3.8.55/README.md",
+              "quote": "The image pins **`OMNIROUTE_MEMORY_MB=1024`**."
+            }
+          ],
+          "reason": "README Docker 段明确写明镜像默认堆上限为 1024，并给出编码 agent 需 8192+ 的对照表。"
+        },
+        {
+          "claim": "open issues 1095",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/cheaper-inference/OmniRoute",
+              "quote": "\"open_issues_count\": 1098"
+            }
+          ],
+          "reason": "实测 1098，与 1095 相差 3（0.27%），属正常变动，量级一致。"
+        },
+        {
+          "claim": "92095 / 14459",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/cheaper-inference/OmniRoute",
+              "quote": "\"stargazers_count\": 92099, \"forks_count\": 14460"
+            }
+          ],
+          "reason": "星数与 Fork 分别差 4 / 1，误差率远低于 5% 阈值。"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 6,
+        "learning": 6
+      },
+      "score_reasons": {
+        "usage": "一个端点聚合多 provider 并做配额回退，对同时用 Claude Code/Codex/Cursor 的人是真实需求；但收益建立在第三方免费额度上，keyless 可用性不保证、provider 可能拒绝第三方客户端，稳定性不由本项目掌握。",
+        "deployment": "官方镜像＋compose 一行可起，配置成本低；但编码 agent 场景要把堆调到 8192–12288 并配 10–16g 容器，还要自备各 provider 凭据，运维仍需持续跟进额度变化。",
+        "learning": "路由策略、配额回退、缓存与压缩的分层设计有参考价值，但仓库约 4GB、含大量生成文档与产物，且本次未实地审阅源码结构，学习收益被体量稀释。"
+      },
+      "grade": "B",
+      "grade_reason": "实用价值明确、部署容易、维护极活跃，但价值依赖第三方免费额度与 ToS 边界，且宣传口径与实际计数有偏差，给 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "too_high",
+        "note": "deployment 同分；usage 低 1 分（免费额度可控性差、keyless 不保证），learning 低 2 分（4GB 体量与生成内容占比高，门数多不等于可读性好），整体偏高。"
+      },
+      "flags": [
+        {
+          "code": "THIRD_PARTY_FREE_TIER_DEPENDENCE",
+          "severity": "medium",
+          "evidence": "README：免费额度来自第三方 free tier，\"keyless availability is not guaranteed\"，标记 `tos: avoid` 的 provider 默认排除，部分 provider 可能拒绝第三方客户端。",
+          "impact": "核心价值随他人配额与条款变化，可能随时失效；商用前需自行评估各 provider 条款。"
+        },
+        {
+          "code": "OPEN_ISSUES_BACKLOG",
+          "severity": "low",
+          "evidence": "/repos 返回 open_issues_count 1098，PR 号已到 22000+ 量级。",
+          "impact": "问题积压规模大，个体 issue 响应速度难保证。"
+        },
+        {
+          "code": "METADATA_STALE_COUNT",
+          "severity": "low",
+          "evidence": "断言 375 provider 与 README 现值 395 不符；仓库 description 仍保留 375 与 \"1,400+ models\"。",
+          "impact": "对外数字口径不一致，引用规模数据时需以 README 当前计数为准。"
+        },
+        {
+          "code": "MARKETING_HEAVY_CLAIMS",
+          "severity": "low",
+          "evidence": "README 页首主推 \"~11.4B free tokens/month\"、\"up to 95% token savings\" 等未经独立验证的规模与效果表述（文内自陈为目录求和口径）。",
+          "impact": "宣传数字易被误读为可用额度，实际每账号口径约 ~117M/月。"
+        }
+      ],
+      "note": "仓库真实、默认分支为 release/v3.8.55（非 main）、当日有提交，元数据与数据包高度一致。主要问题：provider/模型计数口径过期（375 vs 当前 395，1400+ 模型仅见于 description）；价值高度依赖第三方免费额度与条款。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，本次无学习资料库推荐可核查。"
+  }
+}
