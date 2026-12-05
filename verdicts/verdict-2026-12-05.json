@@ -1,0 +1,785 @@
+{
+  "date": "2026-12-05",
+  "run_id": "ghrec-20261205",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "exists": true,
+      "canonical_repo": "Shubhamsaboo/awesome-llm-apps",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 146901,
+          "verified": 146904,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 21686,
+          "verified": 21686,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-04T07:23:31Z",
+          "verified": "2026-12-05T04:43:10Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-02T06:49:22Z",
+        "days_since_last_commit": 3,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "100+ 个 AI agent、agent skills 与 RAG 应用",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/README.md",
+              "quote": "**100+ open-source AI agents, agent skills, and RAG apps. Hand-built, tested end-to-end, Apache-2.0.**"
+            }
+          ],
+          "reason": "README 首段直接写明 100+ 个 agent/skill/RAG 应用；仓库树中二级目录 95 个、Python 文件 570 个，量级与描述一致。"
+        },
+        {
+          "claim": "Clone it, ship it, sell it",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/README.md",
+              "quote": "Clone it, ship it, sell it - 100% free and open-source"
+            },
+            {
+              "source": "LICENSE（Apache-2.0）",
+              "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/LICENSE",
+              "quote": "Apache License Version 2.0, January 2004"
+            }
+          ],
+          "reason": "README 原文存在该表述，且仓库 LICENSE 确为 Apache-2.0（允许商用与再分发），文字与许可不矛盾。注意这是宣传语，不代表各子项目依赖的模型/数据许可都允许商用。"
+        },
+        {
+          "claim": "Claude Fable 5.1",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/README.md",
+              "quote": "Meta Loop with Claude Fable 5.1 as advisor, GPT-6 Astra as orchestrator, and Gemini 3.8 Flash as worker"
+            }
+          ],
+          "reason": "README 的 Advisor Orchestrator Worker 条目明确列出 Claude Fable 5.1，属于仓库自身内容，可直接核对。"
+        },
+        {
+          "claim": "无 release、无版本锁定",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/Shubhamsaboo/awesome-llm-apps/releases/latest",
+              "quote": "HTTP 404（仓库本身正常返回 200）"
+            },
+            {
+              "source": "requirements.txt（抽样 3 个）",
+              "url": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/starter_ai_agents/ai_travel_agent/requirements.txt",
+              "quote": "streamlit \nagno>=2.2.10\nopenai\nollama\ngoogle-search-results\nicalendar"
+            }
+          ],
+          "reason": "无 Release 由 404 直接证明；版本锁定方面，抽样的 3 个 requirements.txt（含 rag-as-a-service、ai_fraud_investigation_agent）全部没有 == 精确钉版本，最多只有 >= 下限，与“无版本锁定”一致。仓库共 165 个 requirements.txt，未逐一检查。"
+        },
+        {
+          "claim": "146901 / 21686",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/Shubhamsaboo/awesome-llm-apps",
+              "quote": "stargazers_count: 146904, forks_count: 21686"
+            }
+          ],
+          "reason": "实测 stars 146904（误差 0.002%）、forks 21686（误差 0%），均在 5% 容差内。"
+        }
+      ],
+      "scores": {
+        "usage": 8,
+        "deployment": 4,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "模板覆盖面很广（agent skills、RAG、语音、MCP、多智能体），多数示例 clone 后即可跑通，能直接解决“找一个能改的起点”这个痛点；但每个模板质量与完成度不一，属于起点而非成品。",
+        "deployment": "没有统一安装方式：每个子项目各自 requirements.txt、各自 API Key，无 Release、无版本钉定，165 个依赖清单彼此独立，跨模板复用需要反复重建环境。",
+        "learning": "按场景分类的 570 个 Python 文件与 297 篇文档，适合横向对比不同 agent/RAG 写法；但单项目深度有限，架构不成体系，属于广度型素材库。"
+      },
+      "grade": "A",
+      "grade_reason": "覆盖广、维护活跃（3 天前仍有合并提交）、Apache-2.0 清晰，作为模板起点价值明确；扣分在部署碎片化与单模板深度不足。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 8,
+          "deployment": 4,
+          "learning": 9
+        },
+        "reported_grade": "A",
+        "assessment": "reasonable",
+        "note": "usage 与 deployment 完全一致；learning 我给 8 而非 9，原因是单项目深度有限、多数模板只到“能演示”级别，广度不等于工程示范价值，分差 1 分属可接受范围。"
+      },
+      "flags": [
+        {
+          "code": "DEPENDENCY_UNPINNED",
+          "severity": "low",
+          "evidence": "抽样的 requirements.txt（ai_travel_agent、rag-as-a-service、ai_fraud_investigation_agent）均未使用 == 钉版本，如 streamlit、openai、ollama 无版本约束。",
+          "impact": "依赖漂移会让旧模板随时间失效，复现历史示例需要自行锁定版本。"
+        },
+        {
+          "code": "NO_RELEASE",
+          "severity": "low",
+          "evidence": "/releases/latest 返回 404，仓库无任何 tag 化发布。",
+          "impact": "没有稳定快照，只能跟随 main 分支，无法按版本回溯可用状态。"
+        }
+      ],
+      "note": "仓库真实、活跃、许可清晰，是可信的模板集合。主要短板是部署碎片化与无版本化发布；README 的 “sell it” 属宣传语，实际商用还需逐个检查各模板依赖的模型与数据许可。数据包 updated_at 取的是 pushed_at（2026-12-04T07:23:31Z），API 实际 updated_at 为 2026-12-05T04:43:10Z，属正常时间差；真实最近代码提交为 2026-12-02T06:49:22Z。"
+    },
+    {
+      "repo": "weavon/weavon",
+      "exists": true,
+      "canonical_repo": "weavon/weavon",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 313,
+          "verified": 330,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 7,
+          "verified": 7,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-05T03:06:49Z",
+          "verified": "2026-12-05T04:46:21Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-05T03:06:46Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.2.0",
+          "verified": "v0.2.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "99.93% 的测试一致性",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/weavon/weavon/blob/main/README.md",
+              "quote": "Weavon matches 65,891 of 65,937 baseline test units (99.93%). The [known differences](#differences-from-pandoc) list the limits."
+            },
+            {
+              "source": "spec/baseline.json",
+              "url": "https://github.com/weavon/weavon/blob/main/spec/baseline.json",
+              "quote": "{\"passing\": [ ... 65891 条 ... ]}"
+            }
+          ],
+          "reason": "通过数与百分比均为项目自建 harness 的自证结果：仓库内 spec/baseline.json 只有 passing 列表（实测 65,891 条），分母 65,937 与“unit 相等”的判定标准（输出/告警/退出码）无法从仓库独立复核，也无第三方复现。按规范不得把自证兼容性写成 true。"
+        },
+        {
+          "claim": "9.26 MB 单二进制",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/weavon/weavon/blob/main/README.md",
+              "quote": "The stripped ARM64 `dist` binary is 9,256,784 bytes (9.26 MB, 8.83 MiB)."
+            }
+          ],
+          "reason": "README 明确给出字节数 9,256,784（= 9.26 MB / 8.83 MiB），换算自洽；Release v0.2.0 的 aarch64-apple-darwin 压缩包 5.96 MB，量级一致。"
+        },
+        {
+          "claim": "65,891 / 65,937",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "spec/baseline.json",
+              "url": "https://github.com/weavon/weavon/blob/main/spec/baseline.json",
+              "quote": "{\"passing\": [...]} —— 本机 JSON.parse 后 passing 数组长度 = 65891"
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/weavon/weavon/blob/main/README.md",
+              "quote": "| Conformance harness (Weavon test cases with Pandoc results) | 65,891 of 65,937 units pass (99.93%, 65,776 byte-identical). 46 units differ on purpose. |"
+            }
+          ],
+          "reason": "分子 65,891 已由仓库内 spec/baseline.json 的实际条目数复核一致；但分母 65,937 与“unit 相等”的判定口径仅见于 README 与徽章，仓库未提供全量 unit 清单或 Pandoc 对照结果，无法独立复现该比率，故按兼容性自证处理为 unverifiable。"
+        },
+        {
+          "claim": "MIT 或 Apache-2.0 二选一",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/weavon/weavon/blob/main/README.md",
+              "quote": "Weavon is available under the [MIT licence](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option."
+            },
+            {
+              "source": "LICENSE-MIT / LICENSE-APACHE",
+              "url": "https://github.com/weavon/weavon/blob/main/LICENSE-MIT",
+              "quote": "MIT License / Apache License Version 2.0（两个文件均实际存在且内容为对应许可证全文）"
+            }
+          ],
+          "reason": "双许可在 README 与两个许可证文件中均有实证。GitHub API 的 license.spdx_id 只报 Apache-2.0（单值检测），与数据包一致，但不能反映 MIT 选项，已在 note 说明。"
+        },
+        {
+          "claim": "v0.2.0（2026-12-04",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/weavon/weavon/releases/latest",
+              "quote": "tag_name: v0.2.0, published_at: 2026-12-04T16:01:25Z"
+            }
+          ],
+          "reason": "最新 Release 版本号与日期均与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "作为 Pandoc 3.13 的 drop-in 替代，兼容模式覆盖 CLI/过滤器/服务端，能真实减少大型文档转换耗时；但仍是 v0.2.0，已知差异 46 个 unit，生产替换需先跑自己的文档回归。",
+        "deployment": "单二进制 + 一行安装脚本，另有 PyPI/npm/WASM 与 Windows/macOS/Linux 多平台 Release 产物，依赖极少；扣分在于需自行下载对应平台包且尚无包管理器分发。",
+        "learning": "Rust 实现 + spec/capabilities.json、baseline.json 这类以数据驱动的兼容性工程做法很有参考价值；但仓库仅 26 天、以单人提交为主，架构文档与测试体系尚未稳定，不能给到 9–10。"
+      },
+      "grade": "B",
+      "grade_reason": "能力与工程做法都亮眼，但项目仅创建 26 天、v0.2.0、近期提交高度集中于单一作者，兼容性数据为自证，作为生产替换建议先观望。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 8,
+          "learning": 9
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "usage/deployment 一致；learning 我给 8，因为项目太新、架构与测试体系尚未定型，9 分更接近“成熟工程范本”。等级同为 B，判断一致。"
+      },
+      "flags": [
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交作者均为 dvgyl（2026-12-05 当日 5 次提交全部同一账号）。",
+          "impact": "仅能说明近期提交集中，存在潜在维护者集中风险，不代表项目只有一名维护者。"
+        },
+        {
+          "code": "SELF_REPORTED_BENCHMARK",
+          "severity": "low",
+          "evidence": "99.93% 一致性、26.8x–49.7x 加速比、9.26 MB 体积均来自项目自建 harness 与作者本机 Apple Silicon 测量，无第三方复现。",
+          "impact": "实际替换收益需在目标文档集上自行验证，不宜直接采信宣传数字。"
+        },
+        {
+          "code": "NEW_PROJECT_LOW_MATURITY",
+          "severity": "low",
+          "evidence": "created_at 2026-11-09，最新 Release 为 v0.2.0（2026-12-04）。",
+          "impact": "API 与行为仍可能变动，长期维护承诺尚未被时间验证。"
+        }
+      ],
+      "note": "真实且工程完成度高的 Pandoc 替代品，双许可（MIT/Apache-2.0）与单二进制部署是明确优势。注意两点：GitHub API 只检测到 Apache-2.0，MIT 选项需看 LICENSE-MIT；stars 数据包 313 对实测 330，偏差 5.15% 略超容差，属一天内正常增长。"
+    },
+    {
+      "repo": "kleinicke/fastforks",
+      "exists": true,
+      "canonical_repo": "kleinicke/fastforks",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 44,
+          "verified": 44,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 2,
+          "verified": 2,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-05T03:15:38Z",
+          "verified": "2026-12-04T12:13:22Z",
+          "status": "mismatch"
+        },
+        "latest_commit_at": "2026-12-03T02:44:02Z",
+        "days_since_last_commit": 2,
+        "latest_release": {
+          "packet": "v0.4.0",
+          "verified": "v0.4.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "19 个家族另有 Apple Metal 内核",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/kleinicke/fastforks/blob/main/README.md",
+              "quote": "**kernels**: the same network with our CUDA kernels (NVIDIA sm_80 or newer, Linux or Windows x86-64) and, for 19 families, Metal kernels on Apple silicon."
+            }
+          ],
+          "reason": "README 原文明确写出 19 个模型家族具备 Apple silicon 上的 Metal 内核。"
+        },
+        {
+          "claim": "RTX 5060 Ti",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/kleinicke/fastforks/blob/main/README.md",
+              "quote": "So far it is tested only on an RTX 5060 Ti: `fastforks env` shows what your GPU would use"
+            }
+          ],
+          "reason": "README 在 Requirements 与 ComfyUI 两处均以 RTX 5060 Ti 为实测平台，与断言一致（同时也是硬件覆盖面的限制）。"
+        },
+        {
+          "claim": "44 / 2",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/kleinicke/fastforks",
+              "quote": "stargazers_count: 44, forks_count: 2"
+            }
+          ],
+          "reason": "实测 stars 44、forks 2，与数据包完全一致。"
+        },
+        {
+          "claim": "v0.4.0（2026-12-02",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/kleinicke/fastforks/releases/latest",
+              "quote": "tag_name: v0.4.0, name: Fastforks 0.4.0, published_at: 2026-12-02T17:30:19Z"
+            }
+          ],
+          "reason": "版本号与发布日期均与断言一致。"
+        },
+        {
+          "claim": "自研 CUDA",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/kleinicke/fastforks/blob/main/README.md",
+              "quote": "The fastforks core, the wrappers and our kernels are Apache-2.0 (LICENSE)."
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/kleinicke/fastforks/blob/main/README.md",
+              "quote": "**kernels**: the same network with our CUDA kernels (NVIDIA sm_80 or newer, Linux or Windows x86-64)"
+            }
+          ],
+          "reason": "README 多处以 “our CUDA kernels / our kernels” 指称自有内核，并单独声明其许可；断言成立，但加速幅度仍属自测数据。"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 6,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "把 20 余类视觉模型统一到一个 load/infer API，能省去逐仓库适配；但加速仅在 sm_80+ NVIDIA 或 Apple silicon 上生效，且多模型权重为非商用许可，实际可用范围被明显压缩。",
+        "deployment": "pip 安装简单，但需 Python>=3.11、PyTorch>=2.8 且要与 CUDA/CPU 构建匹配，内核二进制首次使用时下载，Gated 权重还需 HF 登录，踩坑点较多。",
+        "learning": "自写 CUDA/Metal 内核 + portable 双后端 + 与原作者代码对齐的验证思路，对推理加速工程有参考价值；但仓库仅一个月、单一作者，测试与文档体系尚薄。"
+      },
+      "grade": "B",
+      "grade_reason": "API 设计与双后端思路有实用价值，但硬件门槛高、权重许可受限、项目极新，属于“有条件可用”而非普适推荐。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 7,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "三个维度各低 1 分：主要因为 CUDA 内核实测仅在 RTX 5060 Ti 上验证、多模型为非商用权重，实际受益面比描述窄。等级判断一致。"
+      },
+      "flags": [
+        {
+          "code": "HARDWARE_LIMITED",
+          "severity": "medium",
+          "evidence": "README：CUDA 内核需 compute capability 8.0+、驱动 >= 570，且“So far it is tested only on an RTX 5060 Ti”。",
+          "impact": "多数用户无法复现宣称的 1.6x–29x 加速，部署后可能自动回落到 portable 后端。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交作者均为 kleinicke（2026-11-17 至 2026-12-03）。",
+          "impact": "潜在维护者集中风险；仅凭 5 次提交不能断言单人维护。"
+        },
+        {
+          "code": "NEW_PROJECT_LOW_MATURITY",
+          "severity": "low",
+          "evidence": "created_at 2026-11-03，一个月内发布到 v0.4.0。",
+          "impact": "接口与模型清单可能快速变动，长期支持未经验证。"
+        }
+      ],
+      "note": "真实项目，双后端（portable/kernels）设计与统一 API 有价值，v0.4.0 与元数据均可核实。需要提醒的是数据包里的 updated_at 取的是 pushed_at（2026-12-05T03:15:38Z），API 实际 updated_at 为 2026-12-04T12:13:22Z；另外不少模型权重为非商用许可。"
+    },
+    {
+      "repo": "HimitsuShell/HimitsuObfuscator",
+      "exists": true,
+      "canonical_repo": "HimitsuShell/HimitsuObfuscator",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 29,
+          "verified": 29,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 5,
+          "verified": 5,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "C",
+          "verified": "C",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-02T15:37:31Z",
+          "verified": "2026-12-04T19:53:19Z",
+          "status": "mismatch"
+        },
+        "latest_commit_at": "2026-12-02T15:37:31Z",
+        "days_since_last_commit": 3,
+        "latest_release": {
+          "packet": "v2.1.0",
+          "verified": "v2.1.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "仓库只提供预编译二进制",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/HimitsuShell/HimitsuObfuscator/blob/main/README.md",
+              "quote": "this repository provides prebuilt binaries, not the source code for the obfuscation passes."
+            },
+            {
+              "source": "GitHub API /contents",
+              "url": "https://api.github.com/repos/HimitsuShell/HimitsuObfuscator/contents/",
+              "quote": "bin/ lib/ include/ libexec/ third_party_licenses/ + LICENSE/README/checksums.txt，无 src 目录"
+            }
+          ],
+          "reason": "README 明示，且仓库根目录只有二进制与头文件目录，没有 obfuscation pass 的源码目录，两者互相印证。"
+        },
+        {
+          "claim": "LLVM 17.0.6",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/HimitsuShell/HimitsuObfuscator/blob/main/README.md",
+              "quote": "- **llvm:** 17.0.6"
+            }
+          ],
+          "reason": "README Specifications 段落明确写明 LLVM 17.0.6。"
+        },
+        {
+          "claim": "v2.1.0（2026-09-22",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/HimitsuShell/HimitsuObfuscator/releases/latest",
+              "quote": "tag_name: v2.1.0, published_at: 2026-09-22T17:25:07Z"
+            }
+          ],
+          "reason": "版本号与发布日期与断言一致；注意此后只有 README 更新，无新版本。"
+        },
+        {
+          "claim": "29 / 5",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/HimitsuShell/HimitsuObfuscator",
+              "quote": "stargazers_count: 29, forks_count: 5"
+            }
+          ],
+          "reason": "实测 stars 29、forks 5，与数据包一致。"
+        },
+        {
+          "claim": "16GB 内存",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/HimitsuShell/HimitsuObfuscator/blob/main/README.md",
+              "quote": "- **requirements:** ubuntu 24.04, x86_64 cpu (6c/12t rec.), 16gb ram, 10gb ssd"
+            }
+          ],
+          "reason": "README 的硬件要求段落明确写 16GB RAM，与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 4,
+        "deployment": 5,
+        "learning": 1
+      },
+      "score_reasons": {
+        "usage": "whitelist 驱动的 OLLVM 风格混淆确实能产出可用产物，但仅支持 linux x86_64/aarch64、需自带 clang 工具链替换，且无法审计混淆实现，适用面窄。",
+        "deployment": "解压 tar 即用，无需编译；但要求 ubuntu 24.04、6c/12t、16GB 内存、10GB 磁盘，且只能在 linux 目标上使用，Windows/armv7/riscv64 仍是 planned。",
+        "learning": "仓库不含混淆 pass 源码，只有预编译二进制与 README，源码层面几乎没有可学习内容。"
+      },
+      "grade": "C",
+      "grade_reason": "闭源二进制分发 + 平台受限 + 无源码可审计，实际推荐价值弱；作为“直接可用的混淆工具”仍有其用途，但不适合作为开源项目推荐。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 5,
+          "deployment": 5,
+          "learning": 2
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "deployment 一致；usage 我给 4（平台与审计限制更重）、learning 给 1（连 pass 源码都没有，2 分偏宽）。等级同为 C。"
+      },
+      "flags": [
+        {
+          "code": "CLOSED_SOURCE",
+          "severity": "medium",
+          "evidence": "README：“this repository provides prebuilt binaries, not the source code for the obfuscation passes.”；仓库根目录无 src，仅 bin/lib/include/libexec。",
+          "impact": "无法审计、无法从源码重建，供应链与合规审查受阻，学习价值近乎为零。"
+        },
+        {
+          "code": "PLATFORM_LIMITED",
+          "severity": "low",
+          "evidence": "README：platforms: linux (x86_64, aarch64) | planned: armv7, riscv64, win11。",
+          "impact": "Windows 与嵌入式目标暂不可用，跨平台项目需额外方案。"
+        },
+        {
+          "code": "VENDOR_COMMERCIAL",
+          "severity": "low",
+          "evidence": "README：“For business inquiries, please contact us at hjyun@mushsw.com. We can provide information about pricing, setup, and commit history upon request.”",
+          "impact": "商业公司主导、定价与提交历史需询价获取，社区协作与透明度受限。"
+        }
+      ],
+      "note": "仓库真实、MIT 许可、Release 与元数据均可核实。核心问题是闭源：混淆 pass 只给二进制，加上仅 linux 两架构、需 16GB 内存，作为开源推荐价值有限。数据包 updated_at 同样取的是 pushed_at（2026-12-02T15:37:31Z），实际 updated_at 为 2026-12-04T19:53:19Z；自 2026-09-22 发布 v2.1.0 后，仓库只出现 README 更新（2026-11-26、2026-12-02），无新版本与源码改动。"
+    },
+    {
+      "repo": "parterburn/even-more-gestures",
+      "exists": true,
+      "canonical_repo": "parterburn/even-more-gestures",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 55,
+          "verified": 56,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 3,
+          "verified": 3,
+          "status": "match"
+        },
+        "license": {
+          "packet": "AGPL-3.0",
+          "verified": "AGPL-3.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Swift",
+          "verified": "Swift",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-04T22:32:46Z",
+          "verified": "2026-12-05T04:21:58Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-04T22:32:44Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v1.0.3",
+          "verified": "v1.0.3",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "60+ 个 Mac 应用",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "docs/defaults/stable.json",
+              "url": "https://github.com/parterburn/even-more-gestures/blob/main/docs/defaults/stable.json",
+              "quote": "\"presets\": [ ... ] —— 实测 66 条预设（Safari、Chrome、Vivaldi、Figma、Final Cut Pro 等）"
+            },
+            {
+              "source": "README",
+              "url": "https://github.com/parterburn/even-more-gestures/blob/main/README.md",
+              "quote": "The app starts with thoughtful defaults for the apps already on your Mac."
+            }
+          ],
+          "reason": "仓库内的默认配置源实际含 66 个应用预设，≥60，断言成立且可用数据文件复核。"
+        },
+        {
+          "claim": "BetterTouchTool",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/parterburn/even-more-gestures/blob/main/README.md",
+              "quote": "Even More Gestures exists because of [BetterTouchTool](https://folivora.ai) by Andreas Hegenberg. BetterTouchTool does all of this and far more, but my setup took hours to build app by app."
+            }
+          ],
+          "reason": "README 明确提及 BetterTouchTool 作为灵感来源与能力更强的对照，与断言一致。"
+        },
+        {
+          "claim": "v1.0.3（2026-12-04",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/parterburn/even-more-gestures/releases/latest",
+              "quote": "tag_name: v1.0.3, name: Even More Gestures 1.0.3, published_at: 2026-12-04T22:32:36Z"
+            }
+          ],
+          "reason": "版本号与发布日期与断言一致。"
+        },
+        {
+          "claim": "55 / 3",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/parterburn/even-more-gestures",
+              "quote": "stargazers_count: 56, forks_count: 3"
+            }
+          ],
+          "reason": "实测 stars 56（误差 1.8%）、forks 3（0%），在 5% 容差内。"
+        },
+        {
+          "claim": "macOS 专属",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/parterburn/even-more-gestures/blob/main/README.md",
+              "quote": "This is a direct-download app, not a Mac App Store app: it uses macOS Accessibility APIs and a private multitouch framework to receive trackpad contacts."
+            }
+          ],
+          "reason": "README 明确要求 macOS 14+、Xcode、Swift 5.9，并依赖 macOS Accessibility API 与私有多点触控框架，仅 macOS 可用。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 6
+      },
+      "score_reasons": {
+        "usage": "解决了“手势工具要逐个应用手工配置”的实际痛点，66 个应用开箱预设、免费无激活，日常可用性高；但功能面窄于 BetterTouchTool，仅覆盖标签页/侧边栏/中键几类动作。",
+        "deployment": "DMG 拖入 Applications + 一次辅助功能授权即可用，Sparkle 自动更新；扣分在于必须手动授予 Accessibility 权限，且未上架 App Store。",
+        "learning": "Swift 菜单栏应用、私有 MultitouchSupport ABI 封装、Sparkle 签名更新与 defaults feed 设计都有参考价值，仓库含 Tests 与 Scripts；但体量小、深度有限。"
+      },
+      "grade": "B",
+      "grade_reason": "小而完整、开箱即用、维护活跃的 macOS 工具，实用价值明确；受限于平台单一与私有 API 依赖，属于“好用但有边界”的推荐。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 8,
+          "learning": 7
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "usage 与 deployment 一致；learning 我给 6，因为项目规模小、可迁移的工程实践有限，7 分略高但不影响等级判断。"
+      },
+      "flags": [
+        {
+          "code": "PRIVATE_API_DEPENDENCY",
+          "severity": "medium",
+          "evidence": "README：“it uses macOS Accessibility APIs and a private multitouch framework to receive trackpad contacts”，并引用 Calf Trail 的 MultitouchSupport 头文件。",
+          "impact": "依赖私有 ABI，macOS 大版本升级可能直接破坏手势识别，需跟随修复。"
+        },
+        {
+          "code": "PLATFORM_SINGLE",
+          "severity": "low",
+          "evidence": "README：Requires macOS 14 or later；分发为直装 DMG，非 App Store。",
+          "impact": "仅 macOS 用户可用，Windows/Linux 无对应方案。"
+        }
+      ],
+      "note": "真实项目，AGPL-3.0、Swift、v1.0.3 当日发布，维护活跃。默认预设源实测 66 个应用，与“60+”一致。主要风险是私有多点触控框架带来的系统升级兼容性；另外数据包 updated_at 取的是 pushed_at，API 实际 updated_at 为 2026-12-05T04:21:58Z，属正常时间差。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，本次没有学习资料库推荐，按规范 learning_pick_checked=false。"
+  }
+}
