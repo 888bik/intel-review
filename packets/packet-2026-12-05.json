@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-05",
+  "run_id": "ghrec-20261205",
+  "projects": [
+    {
+      "repo": "Shubhamsaboo/awesome-llm-apps",
+      "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+      "deep_report": "projects/ai-agent/awesome-llm-apps.md",
+      "packet_metadata": {
+        "stars": 146901,
+        "forks": 21686,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "updated_at": "2026-12-04T07:23:31Z",
+        "latest_release": null
+      },
+      "claims": [
+        "100+ 个 AI agent、agent skills 与 RAG 应用",
+        "Clone it, ship it, sell it",
+        "Claude Fable 5.1",
+        "无 release、无版本锁定",
+        "146901 / 21686"
+      ],
+      "proposed_scores": {
+        "usage": 8,
+        "deployment": 4,
+        "learning": 9
+      },
+      "proposed_grade": "A",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "weavon/weavon",
+      "description": "Drop-in Pandoc 3.13 replacement in safe Rust. 129 formats, Lua 5.4, citeproc, embedded PDF 1.7, RAG chunker, semantic diff, lint, and WebAssembly.",
+      "deep_report": "projects/ai-agent/weavon.md",
+      "packet_metadata": {
+        "stars": 313,
+        "forks": 7,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-12-05T03:06:49Z",
+        "latest_release": "v0.2.0"
+      },
+      "claims": [
+        "99.93% 的测试一致性",
+        "9.26 MB 单二进制",
+        "65,891 / 65,937",
+        "MIT 或 Apache-2.0 二选一",
+        "v0.2.0（2026-12-04"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 9
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "kleinicke/fastforks",
+      "description": "Faster versions of published vision models behind one API: stereo matching, monocular and multi-view depth, image classification, semantic and promptable segmentation (SAM), object detection and feature backbones (DINOv2, DINOv3).",
+      "deep_report": "projects/ai-agent/fastforks.md",
+      "packet_metadata": {
+        "stars": 44,
+        "forks": 2,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "updated_at": "2026-12-05T03:15:38Z",
+        "latest_release": "v0.4.0"
+      },
+      "claims": [
+        "19 个家族另有 Apple Metal 内核",
+        "RTX 5060 Ti",
+        "44 / 2",
+        "v0.4.0（2026-12-02",
+        "自研 CUDA"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 7,
+        "learning": 8
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "HimitsuShell/HimitsuObfuscator",
+      "description": "a gpl-free, whitelist-driven c/c++ obfuscator with llvm 17 (anti-reversing, binary hardening)",
+      "deep_report": "projects/developer-tools/HimitsuObfuscator.md",
+      "packet_metadata": {
+        "stars": 29,
+        "forks": 5,
+        "license": "MIT",
+        "language": "C",
+        "updated_at": "2026-12-02T15:37:31Z",
+        "latest_release": "v2.1.0"
+      },
+      "claims": [
+        "仓库只提供预编译二进制",
+        "LLVM 17.0.6",
+        "v2.1.0（2026-09-22",
+        "29 / 5",
+        "16GB 内存"
+      ],
+      "proposed_scores": {
+        "usage": 5,
+        "deployment": 5,
+        "learning": 2
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "parterburn/even-more-gestures",
+      "description": "The missing tab in macOS Trackpad settings. Twist to switch tabs, pinch to close them, swipe for sidebars. Preset for 60+ Mac apps. Free and open source.",
+      "deep_report": "projects/developer-tools/even-more-gestures.md",
+      "packet_metadata": {
+        "stars": 55,
+        "forks": 3,
+        "license": "AGPL-3.0",
+        "language": "Swift",
+        "updated_at": "2026-12-04T22:32:46Z",
+        "latest_release": "v1.0.3"
+      },
+      "claims": [
+        "60+ 个 Mac 应用",
+        "BetterTouchTool",
+        "v1.0.3（2026-12-04",
+        "55 / 3",
+        "macOS 专属"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 7
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    }
+  ],
+  "learning_pick": null
+}
