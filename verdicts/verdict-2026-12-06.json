@@ -1,0 +1,804 @@
+{
+  "date": "2026-12-06",
+  "run_id": "ghrec-20261206",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "openssh/openssh-portable",
+      "exists": true,
+      "canonical_repo": "openssh/openssh-portable",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 4168,
+          "verified": 4169,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 2244,
+          "verified": 2244,
+          "status": "match"
+        },
+        "license": {
+          "packet": "NOASSERTION",
+          "verified": "NOASSERTION",
+          "status": "match"
+        },
+        "language": {
+          "packet": "C",
+          "verified": "C",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-06T03:32:22Z",
+          "verified": "2026-12-06T06:12:06Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-06T01:24:14Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "4168 / 2244",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/openssh/openssh-portable",
+              "url": "https://api.github.com/repos/openssh/openssh-portable",
+              "quote": "stargazers_count=4169, forks_count=2244"
+            }
+          ],
+          "reason": "实测 4169 stars（误差 0.02%）、2244 forks（误差 0%）均在 5% 容差内。"
+        },
+        {
+          "claim": "无任何 GitHub release",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest 与 /releases?per_page=5",
+              "url": "https://api.github.com/repos/openssh/openssh-portable/releases?per_page=5",
+              "quote": "latest 返回 HTTP 404；releases 列表返回 []（仓库本身 /repos 返回 200）"
+            }
+          ],
+          "reason": "两处接口一致：仓库正常存在但确实没有发布任何 GitHub Release，正式版走 openssh.com 的 tarball。"
+        },
+        {
+          "claim": "GitHub Issues 功能已关闭",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos 字段 has_issues",
+              "url": "https://api.github.com/repos/openssh/openssh-portable",
+              "quote": "\"has_issues\": false"
+            }
+          ],
+          "reason": "API 明确返回 has_issues=false，即该仓库 Issues 标签页已关闭。"
+        },
+        {
+          "claim": "LibreSSL / OpenSSL / AWS-LC / BoringSSL",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（master）",
+              "url": "https://github.com/openssh/openssh-portable/blob/master/README.md",
+              "quote": "``libcrypto`` from one of [LibreSSL](https://www.libressl.org/), [OpenSSL](https://www.openssl.org), [AWS-LC](https://github.com/aws/aws-lc) or [BoringSSL](https://github.com/google/boringssl) may also be used."
+            }
+          ],
+          "reason": "README 构建依赖段原文列出这四个 crypto 后端，与断言完全一致。"
+        },
+        {
+          "claim": "补齐 OpenBSD 上有、别处没有的 API",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（master）",
+              "url": "https://github.com/openssh/openssh-portable/blob/master/README.md",
+              "quote": "Portable OpenSSH polyfills OpenBSD APIs that are not available elsewhere, adds sshd sandboxing for more operating systems and includes support for OS-native authentication and auditing (e.g. using PAM)."
+            }
+          ],
+          "reason": "README 首段用 polyfills 明确描述该职责，属于项目自述的定位而非性能宣传。"
+        }
+      ],
+      "scores": {
+        "usage": 9,
+        "deployment": 7,
+        "learning": 9
+      },
+      "score_reasons": {
+        "usage": "SSH 协议事实标准实现，Linux/macOS/Cygwin 通用，几乎每个运维与开发场景都在用，直接解决远程登录、传输、密钥管理痛点。",
+        "deployment": "autoconf + make 构建，需自备 C 工具链与 libcrypto 后端（可选 LibreSSL/OpenSSL/AWS-LC/BoringSSL），发行版包管理已覆盖，但源码编译仍需人工处理依赖与平台分支。",
+        "learning": "成熟 C 工程范例：完整回归测试、fuzzing/CI、可插拔 crypto 后端与多平台 polyfill 层，源码与文档都值得深读。"
+      },
+      "grade": "A",
+      "grade_reason": "使用价值与工程质量都处于顶级，仅因本仓库是 OpenBSD 上游的可移植镜像（无 Release、Issues 关闭、贡献需走上游）而不给 S。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 9,
+          "deployment": 7,
+          "learning": 9
+        },
+        "reported_grade": "A",
+        "assessment": "reasonable",
+        "note": "三维评分与我的独立判断完全一致，A 级合理；唯一需提醒的是 Muse 报告未提及该仓库 Issues 关闭、不接受本仓库 Issue 这一协作限制。"
+      },
+      "flags": [
+        {
+          "code": "UPSTREAM_MIRROR_REPO",
+          "severity": "low",
+          "evidence": "has_issues=false，无任何 GitHub Release，README 指向 openssh.com 的 stable tarball 与 man page 文档",
+          "impact": "本仓库不是主要协作/分发入口，问题反馈与版本获取需转到上游渠道，按仓库页判断活跃度会失真。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 条提交作者均为 djmdjm（均为 upstream: 前缀的同步提交）",
+          "impact": "仅反映近期同步者集中，属于潜在维护者集中风险，不能据此断言单人维护。"
+        }
+      ],
+      "note": "真实、活跃、元数据全部对得上。注意这是 OpenBSD OpenSSH 的可移植镜像仓库：没有 Release、Issues 关闭，正式版本从 openssh.com 取。"
+    },
+    {
+      "repo": "ActionRetro/nugget-linux",
+      "exists": true,
+      "canonical_repo": "ActionRetro/nugget-linux",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 146,
+          "verified": 155,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 12,
+          "verified": 12,
+          "status": "match"
+        },
+        "license": {
+          "packet": "GPL-2.0",
+          "verified": "GPL-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "C",
+          "verified": "C",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-06T04:05:16Z",
+          "verified": "2026-12-06T07:09:28Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-30T22:11:22Z",
+        "days_since_last_commit": 6,
+        "latest_release": {
+          "packet": "v0.5",
+          "verified": "v0.5",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "68000 @ 7.83 MHz",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（master）",
+              "url": "https://github.com/ActionRetro/nugget-linux/blob/master/README.md",
+              "quote": "Mainline Linux on a stock Macintosh Plus: a 68000 at 7.83 MHz with no MMU,"
+            }
+          ],
+          "reason": "README 首段原文写明 68000 @ 7.83 MHz，与断言一致。"
+        },
+        {
+          "claim": "4 MB 内存",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（master）",
+              "url": "https://github.com/ActionRetro/nugget-linux/blob/master/README.md",
+              "quote": "4 MB of RAM, booting from 800K floppies."
+            }
+          ],
+          "reason": "README 与 \"What you need\" 段均要求 4 MB 内存，且说明少于 4 MB 会停机提示。"
+        },
+        {
+          "claim": "FrogSurf 浏览器",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（master）",
+              "url": "https://github.com/ActionRetro/nugget-linux/blob/master/README.md",
+              "quote": "The released two-disk set also includes FrogSurf, a web browser that uses FrogFind. FrogSurf's source isn't in this repository; a build from this source has Landmine in its place."
+            }
+          ],
+          "reason": "发布的两盘套装确实带 FrogSurf 浏览器；但 README 同时声明其源码不在本仓库，从源码自行构建得到的是 Landmine，此点需在推荐时说明。"
+        },
+        {
+          "claim": "v0.5（2026-11-30",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://github.com/ActionRetro/nugget-linux/releases/tag/v0.5",
+              "quote": "tag_name=v0.5, published_at=2026-11-30T21:37:33Z"
+            }
+          ],
+          "reason": "最新 Release 为 v0.5，发布于 2026-11-30（UTC），与断言日期一致。"
+        },
+        {
+          "claim": "146 / 12",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/ActionRetro/nugget-linux",
+              "url": "https://api.github.com/repos/ActionRetro/nugget-linux",
+              "quote": "stargazers_count=155, forks_count=12"
+            }
+          ],
+          "reason": "forks 一致，但实测 stars 为 155，与数据包的 146 相差 9（误差 5.8% > 5%），已超出容差；数字为数据包生成后继续增长所致。"
+        }
+      ],
+      "scores": {
+        "usage": 4,
+        "deployment": 3,
+        "learning": 9
+      },
+      "score_reasons": {
+        "usage": "在真实 4 MB Macintosh Plus 上跑 mainline Linux 并带 shell/网络/桌面，技术成就极高，但受众限于复古硬件玩家，普通用户无法获得实际价值。",
+        "deployment": "必须真机（Mac Plus + 800K 软驱，或 Floppy Emu），构建需 Docker 内 crosstool-ng 交叉工具链、按固定 commit 拉取三个第三方源码树并打补丁，macOS 还需大小写敏感卷。",
+        "learning": "m68k Mac Plus 平台移植补丁、IWM 软驱/SCSI 网卡/帧缓冲驱动、HFS 读写、Nano-X 轻量桌面与自研窗口管理器，是一个完整可读的极限资源系统工程样本。"
+      },
+      "grade": "B",
+      "grade_reason": "学习价值突出但使用面极窄（需 1986 年真机）、部署成本高且仓库仅 7 天历史，按规范不足以进入 A 级。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 5,
+          "learning": 9
+        },
+        "reported_grade": "B",
+        "assessment": "too_high",
+        "note": "learning 一致；usage 我给 4（Muse 6）、deployment 我给 3（Muse 5），均差 2 分：真机 + 交叉工具链 + 固定 commit 补丁链的部署成本被低估，且\"能在旧 Mac 上跑\"与\"对普通用户有用\"是两件事。等级 B 仍成立。"
+      },
+      "flags": [
+        {
+          "code": "NARROW_HARDWARE",
+          "severity": "medium",
+          "evidence": "README 要求 Macintosh Plus 真机、4 MB 内存、800K 软驱（或 Floppy Emu），不足 4 MB 直接停机",
+          "impact": "绝大多数用户无法运行，使用价值受硬件门槛严格限制。"
+        },
+        {
+          "code": "STARS_MISMATCH",
+          "severity": "low",
+          "evidence": "数据包 146 stars，实测 155（误差 5.8%）",
+          "impact": "数据包元数据已略微过期，属增长导致的正常偏差，不影响结论。"
+        },
+        {
+          "code": "PARTIAL_SOURCE_AVAILABILITY",
+          "severity": "low",
+          "evidence": "README: FrogSurf's source isn't in this repository; a build from this source has Landmine in its place.",
+          "impact": "发布镜像中的浏览器组件源码不公开，按源码复现无法得到完全相同的系统。"
+        },
+        {
+          "code": "YOUNG_REPO",
+          "severity": "low",
+          "evidence": "created_at=2026-11-29，首次提交至今约 7 天，共 5 次提交",
+          "impact": "项目极新，长期维护与兼容性尚无历史可依据。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交作者均为 ActionRetro",
+          "impact": "潜在维护者集中风险；仅凭 5 次提交不能断言单人维护。"
+        }
+      ],
+      "note": "断言基本属实，v0.5 与 GPL-2.0 都对得上；唯一不符是 stars（146→155）。真正限制它的是必须拥有 4 MB Mac Plus 真机，以及 FrogSurf 源码不在仓库内。"
+    },
+    {
+      "repo": "nichochar/ari",
+      "exists": true,
+      "canonical_repo": "nichochar/ari",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 386,
+          "verified": 387,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 28,
+          "verified": 28,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "TypeScript",
+          "verified": "TypeScript",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-06T04:00:02Z",
+          "verified": "2026-12-06T04:51:10Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-20T17:35:14Z",
+        "days_since_last_commit": 16,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "386 / 28",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/nichochar/ari",
+              "url": "https://api.github.com/repos/nichochar/ari",
+              "quote": "stargazers_count=387, forks_count=28"
+            }
+          ],
+          "reason": "实测 387 stars（误差 0.26%）、28 forks（误差 0%），均在容差内。"
+        },
+        {
+          "claim": "GPT-6 Astra",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（main）",
+              "url": "https://github.com/nichochar/ari/blob/main/README.md",
+              "quote": "Choose a model and reasoning effort in **Settings → Ari's model**. The default is **GPT-6 Astra, High**."
+            }
+          ],
+          "reason": "README 明确写默认模型为 GPT-6 Astra（High），属仓库自身配置说明。"
+        },
+        {
+          "claim": "本地 Codex 登录与订阅额度，不用 API key",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（main）",
+              "url": "https://github.com/nichochar/ari/blob/main/README.md",
+              "quote": "Ari uses that local Codex login and your subscription's allowance, no API key needed."
+            }
+          ],
+          "reason": "README 的 Run locally 段落给出 codex login 步骤并明确说明复用本地 Codex 登录与订阅额度、不需要 API key。"
+        },
+        {
+          "claim": "无 GitHub release",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases?per_page=5",
+              "url": "https://api.github.com/repos/nichochar/ari/releases?per_page=5",
+              "quote": "返回 []；/releases/latest 返回 HTTP 404，仓库 /repos 返回 200"
+            }
+          ],
+          "reason": "两个接口一致确认没有任何 Release，属于本地运行型应用不打版本包。"
+        },
+        {
+          "claim": "ari-plot",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（main）",
+              "url": "https://github.com/nichochar/ari/blob/main/README.md",
+              "quote": "The plotting is its own package, [ari-plot](packages/plot), published on npm."
+            }
+          ],
+          "reason": "README 说明绘图能力被抽成 packages/plot 下的 ari-plot 包并发布到 npm，与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 5,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "把纸笔演算 + 摄像头 + AI 导师闭环做得完整（课程生成、实时看图答疑、批改），对目标学习方式有效，但面向单人自用、以作者个人工作流为中心，通用性未验证。",
+        "deployment": "需 Node.js 24+、git、ffmpeg、全局安装指定版本 @openai/codex 并完成 ChatGPT 订阅登录，再 cp .env、build、start；有清晰步骤但依赖外部订阅与固定 CLI 版本，内置摄像头桥仅 macOS。",
+        "learning": "TypeScript 全栈单体 + 独立绘图包 + 前端模块图与设计规则文档、npm test，工程组织值得参考；但仅 1 个多月历史、单作者，深度有限。"
+      },
+      "grade": "B",
+      "grade_reason": "核心体验完整、方向明确，但依赖第三方订阅额度、单作者、无 Release、历史仅 7 周，属于有实际价值但门槛与不确定性都明显的 B 级。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 4,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "mixed",
+        "note": "usage 一致；deployment 我给 5（Muse 4）：步骤虽多但文档线性可照抄，比\"高环境要求\"略好一档；learning 我给 7（Muse 8）：代码组织不错，但项目太新、单作者、无外部评审，尚未达到 8 分的工程示范程度。"
+      },
+      "flags": [
+        {
+          "code": "THIRD_PARTY_SUBSCRIPTION_DEPENDENCY",
+          "severity": "medium",
+          "evidence": "README: Ari uses that local Codex login and your subscription's allowance, no API key needed.；并要求 npm install -g @openai/codex@0.163.0",
+          "impact": "可用性绑定第三方订阅额度与特定 CLI 版本，条款或版本变动会直接影响使用，属于非官方客户端用法。"
+        },
+        {
+          "code": "SINGLE_MAINTAINER",
+          "severity": "low",
+          "evidence": "created_at=2026-10-18，最近 5 次提交作者均为 nichochar（含其自身分支的合并）",
+          "impact": "维护与后续演进高度依赖单作者，属潜在集中风险。"
+        },
+        {
+          "code": "EARLY_STAGE",
+          "severity": "low",
+          "evidence": "仓库创建于 2026-10-18，无任何 Release，最近提交 2026-11-20",
+          "impact": "接口与数据格式仍可能变动，缺少版本化发布。"
+        },
+        {
+          "code": "PLATFORM_LIMITED",
+          "severity": "low",
+          "evidence": "README: The built-in camera bridge is Mac-only, while browser cameras and photo uploads do not need it.",
+          "impact": "非 macOS 用户需改用浏览器摄像头或上传照片，体验有差异。"
+        }
+      ],
+      "note": "断言全部可验证且属实（含 GPT-6 Astra 默认模型、复用 Codex 订阅、无 Release、ari-plot 独立包）。风险集中在\"依赖第三方订阅 + 单作者 + 极新\"，且为单用户本地应用，不宜当多人服务部署。"
+    },
+    {
+      "repo": "microtun/microtun-boot",
+      "exists": true,
+      "canonical_repo": "microtun/microtun-boot",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 55,
+          "verified": 57,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 1,
+          "verified": 2,
+          "status": "mismatch"
+        },
+        "license": {
+          "packet": "NOASSERTION",
+          "verified": "NOASSERTION",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-06T02:27:17Z",
+          "verified": "2026-12-06T05:04:54Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-05T20:19:19Z",
+        "days_since_last_commit": 1,
+        "latest_release": {
+          "packet": "v0.7.0",
+          "verified": "v0.7.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "FN-DSA-512 over SHA-256",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（main）",
+              "url": "https://github.com/microtun/microtun-boot/blob/main/README.md",
+              "quote": "**Signatures:** FN-DSA-512 over SHA-256 only, using microtun-signer's experimental `fn-dsa-512-exp` profile (pre-standard FIPS 206 draft)."
+            }
+          ],
+          "reason": "README 明确写签名算法为 FN-DSA-512 over SHA-256，并说明基于 pre-standard FIPS 206 draft 的实验性 profile。"
+        },
+        {
+          "claim": "PolyForm Noncommercial License 1.0.0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "LICENSE",
+              "url": "https://github.com/microtun/microtun-boot/blob/main/LICENSE",
+              "quote": "# PolyForm Noncommercial License 1.0.0\n\n<https://polyformproject.org/licenses/noncommercial/1.0.0>"
+            }
+          ],
+          "reason": "仓库根 LICENSE 文件首行即该许可名称与官方链接，README License 段也指向同一文件。"
+        },
+        {
+          "claim": "不是开源许可证",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（main）",
+              "url": "https://github.com/microtun/microtun-boot/blob/main/README.md",
+              "quote": "This is a source-available license, **not an open-source license**."
+            }
+          ],
+          "reason": "README 自行声明 PolyForm Noncommercial 为 source-available 而非开源许可，商用需另签协议。"
+        },
+        {
+          "claim": "v0.7.0（2026-12-05",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://github.com/microtun/microtun-boot/releases/tag/v0.7.0",
+              "quote": "tag_name=v0.7.0, published_at=2026-12-05T14:53:35Z，含 8 个固件资产"
+            }
+          ],
+          "reason": "最新 Release 为 v0.7.0，发布于 2026-12-05（UTC），与断言一致。"
+        },
+        {
+          "claim": "55 / 1",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/microtun/microtun-boot",
+              "url": "https://api.github.com/repos/microtun/microtun-boot",
+              "quote": "stargazers_count=57, forks_count=2"
+            }
+          ],
+          "reason": "stars 57（误差 3.5%）仍在容差内，但实测 forks 为 2，与断言的 1 不符（误差 50%）；绝对差仅 1 个 fork，属早期小仓库的正常增长。"
+        }
+      ],
+      "scores": {
+        "usage": 4,
+        "deployment": 3,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "为 ESP32-C3/C5/C6、RP2350 提供带后量子签名的 MCUboot 兼容安全启动，功能真实但仅覆盖少数开发板、明确自述为实验原型，实际可用的产品场景很窄。",
+        "deployment": "需 Rust 1.95+、imgtool、外部 microtun-signer CLI 0.16+，按板级目录交叉编译并烧写，且贡献需签 CLA；无 Docker/一键路径。",
+        "learning": "Rust workspace 分层清晰（core/esp/rp/qemu/build/chips/boards），带 HIL 与 QEMU 测试、SECURITY.md 与 THREAT-MODEL.md，是嵌入式安全启动的良好阅读样本。"
+      },
+      "grade": "B",
+      "grade_reason": "技术含量与文档质量高、发布活跃，但非商业许可 + 实验原型 + 特定开发板，使用面与商用可行性受限，定 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 5,
+          "deployment": 4,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "learning 一致；usage 我给 4（Muse 5）、deployment 我给 3（Muse 4），各差 1 分：README 自述 experimental prototype、签名 profile 为 pre-standard 草案，且部署需外部 signer CLI 与真板烧写，实际可用性比原始分更低一档。"
+      },
+      "flags": [
+        {
+          "code": "NONCOMMERCIAL_LICENSE",
+          "severity": "medium",
+          "evidence": "LICENSE 为 PolyForm Noncommercial 1.0.0，README: This is a source-available license, not an open-source license；商用需单独书面协议",
+          "impact": "任何商业产品集成都需另购许可，不能按开源项目直接采用。"
+        },
+        {
+          "code": "EXPERIMENTAL_SELF_DECLARED",
+          "severity": "medium",
+          "evidence": "README: microtun boot is an experimental prototype and an independent project, not affiliated with MCUboot.",
+          "impact": "项目自述为实验原型，不建议直接用于产品，需先读 SECURITY.md/THREAT-MODEL.md 自评。"
+        },
+        {
+          "code": "PRE_STANDARD_CRYPTO",
+          "severity": "low",
+          "evidence": "README: using microtun-signer's experimental `fn-dsa-512-exp` profile (pre-standard FIPS 206 draft)",
+          "impact": "签名方案基于未定稿标准草案，格式存在变更风险。"
+        },
+        {
+          "code": "NARROW_HARDWARE",
+          "severity": "low",
+          "evidence": "支持板卡仅 ESP32-C3/C5/C6、RP2350 Pico 2/Pico 2 W 与 QEMU（测试用）",
+          "impact": "适用面窄，其他平台需自行移植。"
+        },
+        {
+          "code": "YOUNG_REPO",
+          "severity": "low",
+          "evidence": "created_at=2026-11-23，首版 v0.7.0 于 2026-12-05 发布，约 13 天历史",
+          "impact": "版本迭代极快（多日连发 bump version），接口与工具链尚未稳定。"
+        },
+        {
+          "code": "CONTRIBUTION_RESTRICTED",
+          "severity": "low",
+          "evidence": "README Contributing 段要求贡献者先完成 Individual/Entity CLA",
+          "impact": "外部贡献门槛较高，影响社区参与度。"
+        },
+        {
+          "code": "METADATA_FORKS_MISMATCH",
+          "severity": "low",
+          "evidence": "数据包 forks=1，实测 2",
+          "impact": "仅 1 个 fork 的差异，属早期正常波动。"
+        }
+      ],
+      "note": "断言除 forks（1→2）外全部属实，许可与\"非开源\"表述都能在 LICENSE/README 中找到原文。核心限制是 PolyForm 非商业许可 + 自述实验原型 + 仅少数开发板。"
+    },
+    {
+      "repo": "oxydizer/rediwm",
+      "exists": true,
+      "canonical_repo": "oxydizer/rediwm",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 262,
+          "verified": 262,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 14,
+          "verified": 14,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Zig",
+          "verified": "Zig",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-05T06:28:56Z",
+          "verified": "2026-12-05T06:28:56Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-06T06:35:45Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.3.0",
+          "verified": "v0.3.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "262 / 14",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos/oxydizer/rediwm",
+              "url": "https://api.github.com/repos/oxydizer/rediwm",
+              "quote": "stargazers_count=262, forks_count=14"
+            }
+          ],
+          "reason": "stars 与 forks 均与数据包完全一致（误差 0%）。"
+        },
+        {
+          "claim": "v0.3.0（2026-12-03",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://github.com/oxydizer/rediwm/releases/tag/v0.3.0",
+              "quote": "tag_name=v0.3.0, published_at=2026-12-03T06:13:52Z，资产含 arch/debian/fedora/ubuntu x86_64 包与 SHA256SUMS"
+            }
+          ],
+          "reason": "最新 Release 为 v0.3.0，发布于 2026-12-03（UTC），与断言一致。"
+        },
+        {
+          "claim": "MIT 或 Apache-2.0 二选一",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（master）",
+              "url": "https://github.com/oxydizer/rediwm/blob/master/README.md",
+              "quote": "RediWM's original code is available under your choice of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE)."
+            },
+            {
+              "source": "LICENSE-MIT / LICENSE-APACHE",
+              "url": "https://github.com/oxydizer/rediwm/blob/master/LICENSE-MIT",
+              "quote": "LICENSE-MIT（1065 字节）与 LICENSE-APACHE（11358 字节）均存在且可读取"
+            }
+          ],
+          "reason": "README 明确双许可，两个 LICENSE 文件都在仓库根目录；API 只报 Apache-2.0 是 SPDX 单值字段所致，不构成矛盾。"
+        },
+        {
+          "claim": "1–2 秒启动",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README（master）",
+              "url": "https://github.com/oxydizer/rediwm/blob/master/README.md",
+              "quote": "<h3>1–2s</h3><b>From start to desktop</b>"
+            }
+          ],
+          "reason": "README 存在该数字，但属于项目自述的宣传性性能指标，无第三方测量、无基准脚本，按规范不得判为 true。"
+        },
+        {
+          "claim": "zig build run -- foot",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README（master）",
+              "url": "https://github.com/oxydizer/rediwm/blob/master/README.md",
+              "quote": "# Try it nested inside your current Wayland session (with foot installed)\nzig build run -- foot"
+            }
+          ],
+          "reason": "README 构建段给出该命令原文，用于在当前 Wayland 会话内嵌套运行。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 7,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "单进程内含合成器、桌面外壳与常用应用（终端、文件、编辑器、视频），装完即是可用桌面，省去拼装 bar/launcher/通知守护的麻烦；但 v0.3.0 仅两个月历史，稳定性未经验证。",
+        "deployment": "发布四种发行版 x86_64 预编译包 + install.sh + Nix flake，明显低于源码构建成本；源码构建需 Zig 0.17、wlroots 0.20 与一长串系统库。",
+        "learning": "Zig + wlroots 的 Wayland 合成器与桌面外壳一体化实现，配 IPC、配置与文档章节，是少见的可读桌面栈样本。"
+      },
+      "grade": "B",
+      "grade_reason": "功能完整度与分发成熟度都不错，但仅两个月、v0.3.0 且以自述性能为主，尚未积累稳定性证据，定 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "usage/learning 一致；deployment 我给 7（Muse 6）：已有四个发行版预编译包、install.sh 与 Nix flake，明显好于\"需自行编译\"，差 1 分不改变等级判断。"
+      },
+      "flags": [
+        {
+          "code": "YOUNG_REPO",
+          "severity": "low",
+          "evidence": "created_at=2026-10-03，最新 Release 为 v0.3.0（2026-12-03）",
+          "impact": "桌面级软件仅两个月历史，长期稳定性与硬件兼容性缺乏验证。"
+        },
+        {
+          "code": "SELF_REPORTED_PERFORMANCE",
+          "severity": "low",
+          "evidence": "README 表格自述 \"1–2s From start to desktop\"、\"< 200 MB Idle RAM usage\"，无第三方测量",
+          "impact": "性能数字不可作为选型依据，需自行实测。"
+        },
+        {
+          "code": "PRE_1_0",
+          "severity": "low",
+          "evidence": "版本号 v0.3.0，README 称 actively developed",
+          "impact": "配置与 IPC 接口仍可能变动，不建议作为生产环境唯一桌面。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交作者均为 Mel34",
+          "impact": "潜在维护者集中风险；不能据此断言单人维护。"
+        }
+      ],
+      "note": "元数据与 Release 完全对得上，双许可（MIT OR Apache-2.0）有 README 与两个 LICENSE 文件双重证据。唯一不能证实的是\"1–2 秒启动\"这类自述性能，已标 unverifiable。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，本次没有学习资料库推荐，按规范 learning_pick_checked=false，各字段填 null / not_applicable。"
+  }
+}
