@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-07",
+  "run_id": "ghrec-20261207",
+  "projects": [
+    {
+      "repo": "matu6968/open-mt7601u-fw",
+      "description": "The firmware for MediaTek MT7601U USB NICs",
+      "deep_report": "projects/productivity/open-mt7601u-fw.md",
+      "packet_metadata": {
+        "stars": 53,
+        "forks": 4,
+        "license": "GPL-2.0",
+        "language": "C",
+        "updated_at": "2026-12-07T03:59:59Z",
+        "latest_release": "v1.1.0"
+      },
+      "claims": [
+        "53 / 4",
+        "v1.1.0（2026-11-30",
+        "LTO 下 32,808 字节",
+        "不下载任何东西",
+        "WEP40、WEP104、TKIP/MIC 有 Linux 硬件密钥路径，待端到端验证"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 6,
+        "learning": 8
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "qaml-ai/run",
+      "description": "Open-source runtime for durable AI agents, built entirely on Cloudflare Workers. Claude Managed Agents compatible, any model, on Cloudflare or self-hosted. Hosted version: run.camelai.com",
+      "deep_report": "projects/ai-agent/run.md",
+      "packet_metadata": {
+        "stars": 22,
+        "forks": 0,
+        "license": "AGPL-3.0",
+        "language": "TypeScript",
+        "updated_at": "2026-12-07T03:29:10Z",
+        "latest_release": null
+      },
+      "claims": [
+        "22 / 0",
+        "AGPL-3.0",
+        "open issues：37",
+        "Durable Objects",
+        "空闲时休眠，有任务时唤醒并从断点续跑"
+      ],
+      "proposed_scores": {
+        "usage": 5,
+        "deployment": 3,
+        "learning": 7
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "boutell/tinydvd",
+      "description": "Shrink DVDs by 75% without giving up DVD menus",
+      "deep_report": "projects/developer-tools/tinydvd.md",
+      "packet_metadata": {
+        "stars": 42,
+        "forks": 1,
+        "license": "MIT",
+        "language": "Python",
+        "updated_at": "2026-12-07T03:22:01Z",
+        "latest_release": null
+      },
+      "claims": [
+        "42 / 1",
+        "TinyDVD shrinks DVDs to roughly 2GB",
+        "Handbrake",
+        "VIDEO_TS",
+        "mpv"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 7
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "Xopoko/mcpmount",
+      "description": "Mount MCP servers as a folder: every tool becomes a command you can run, pipe and script. Windows (WinFsp), macOS (built-in NFS) and Linux (FUSE).",
+      "deep_report": "projects/ai-agent/mcpmount.md",
+      "packet_metadata": {
+        "stars": 1,
+        "forks": 0,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-12-07T03:24:01Z",
+        "latest_release": "v0.3.0"
+      },
+      "claims": [
+        "1 / 0",
+        "v0.3.0（2026-12-07",
+        "Apache-2.0",
+        "WinFsp",
+        "openai/mcpfs"
+      ],
+      "proposed_scores": {
+        "usage": 4,
+        "deployment": 3,
+        "learning": 7
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "tksuns12/maac",
+      "description": "MaaC (Music as a Code): a Rust library and CLI that compiles text scores to WAV audio.",
+      "deep_report": "projects/media-creative/maac.md",
+      "packet_metadata": {
+        "stars": 8,
+        "forks": 1,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-12-07T03:41:41Z",
+        "latest_release": "v0.7.7"
+      },
+      "claims": [
+        "8 / 1",
+        "v0.7.7（2026-12-04",
+        "Apache-2.0",
+        "状态：experimental",
+        "maac analyze"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 6,
+        "learning": 7
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    }
+  ],
+  "learning_pick": null
+}
