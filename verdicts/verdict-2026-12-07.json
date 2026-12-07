@@ -1,0 +1,750 @@
+{
+  "date": "2026-12-07",
+  "run_id": "ghrec-20261207",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "matu6968/open-mt7601u-fw",
+      "exists": true,
+      "canonical_repo": "matu6968/open-mt7601u-fw",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 53,
+          "verified": 56,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 4,
+          "verified": 4,
+          "status": "match"
+        },
+        "license": {
+          "packet": "GPL-2.0",
+          "verified": "GPL-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "C",
+          "verified": "C",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-07T03:59:59Z",
+          "verified": "2026-12-07T04:37:55Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-11-28T20:47:43Z",
+        "days_since_last_commit": 8,
+        "latest_release": {
+          "packet": "v1.1.0",
+          "verified": "1.1.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "53 / 4",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/matu6968/open-mt7601u-fw",
+              "quote": "stargazers_count=56, forks_count=4（/repos 实测）"
+            }
+          ],
+          "reason": "forks 与数据包一致（误差 0%），但 stars 实测 56 对数据包 53，误差率 5.36%，超过 5% 容差，故整条按 false 记。"
+        },
+        {
+          "claim": "v1.1.0（2026-11-30",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/matu6968/open-mt7601u-fw",
+              "quote": "\"tag_name\": \"1.1.0\", \"published_at\": \"2026-11-30T20:40:47Z\""
+            }
+          ],
+          "reason": "版本与日期均与断言一致；仅 tag 本身写作 1.1.0，没有 v 前缀，属写法差异。"
+        },
+        {
+          "claim": "LTO 下 32,808 字节",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/matu6968/open-mt7601u-fw/blob/main/README.md",
+              "quote": "The quiet image is 32,808 bytes with LTO and 35,360 bytes without (`make LTOFLAGS=`), against 52,968 bytes for the previous layout."
+            }
+          ],
+          "reason": "README 构建段原文给出 LTO 下 32,808 字节，与断言数字完全一致。"
+        },
+        {
+          "claim": "不下载任何东西",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/matu6968/open-mt7601u-fw/blob/main/README.md",
+              "quote": "Nothing is downloaded."
+            }
+          ],
+          "reason": "README 在交叉编译器自举段落明确写\"Nothing is downloaded\"，与\"不下载任何东西\"一致。"
+        },
+        {
+          "claim": "WEP40、WEP104、TKIP/MIC 有 Linux 硬件密钥路径，待端到端验证",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/matu6968/open-mt7601u-fw/blob/main/README.md",
+              "quote": "WEP40, WEP104, and TKIP/MIC have Linux hardware-key paths and await end-to-end validation."
+            }
+          ],
+          "reason": "README 支持与证据段原文完全对应：硬件密钥路径存在但待端到端验证。"
+        }
+      ],
+      "scores": {
+        "usage": 5,
+        "deployment": 6,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "给 MT7601U 这类只有闭源固件的 USB 网卡提供了可自行编译的 RAM 固件，但适用面仅限单一芯片 + Linux 站模式，普通用户拿到的直接价值有限。",
+        "deployment": "有 Release 二进制，落地只是把 .bin 放进 /lib/firmware/updates/ 后重插设备；但要从源码自举还得先编译 GCC 16 + binutils 2.47 的 nds32be-elf 交叉工具链，成本不低。",
+        "learning": "NDS32 固件工程完整度少见：混合 16/32 位指令编码、LTO 体积优化、固定地址布局、可复现构建与 make check 测试，都是可迁移的嵌入式实践。"
+      },
+      "grade": "B",
+      "grade_reason": "技术含量与文档质量明显高于同规模项目，但受众被单一网卡型号锁死，部署门槛偏高，且项目仅两周、单人维护，不足以给 A。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "usage 6→5、deployment 6→6、learning 8→8，分差不超过 1 分，定级同为 B，原始评分基本合理。"
+      },
+      "flags": [
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交全部由 matu6968 一人完成（2026-11-22 至 2026-11-28）",
+          "impact": "存在潜在维护者集中风险，单人停更即项目停摆。"
+        },
+        {
+          "code": "BINARY_SIZE_MISMATCH",
+          "severity": "low",
+          "evidence": "README 称 quiet image 在 LTO 下为 32,808 字节、无 LTO 为 35,360 字节，而 Release v1.1.0 的 mt7601u.bin 资产实际为 35,288 字节（差 72 字节），与 LTO 数字差 2,480 字节",
+          "impact": "发布产物与文档数字对不上，说明发布用的构建配置或文档未同步，使用者核对体积时会困惑。"
+        }
+      ],
+      "note": "仓库 2026-11-21 新建，两周内已有一个带 4 个资产的 Release，文档（QUALIFICATION/LOGGING/linux 子目录）齐全，工程质量可信。主要问题是受众极窄、单人维护、以及发布二进制体积与 README 声明不一致。"
+    },
+    {
+      "repo": "qaml-ai/run",
+      "exists": true,
+      "canonical_repo": "qaml-ai/run",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 22,
+          "verified": 22,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "AGPL-3.0",
+          "verified": "AGPL-3.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "TypeScript",
+          "verified": "TypeScript",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-07T03:29:10Z",
+          "verified": "2026-12-07T03:29:10Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-07T04:50:54Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "22 / 0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/qaml-ai/run",
+              "quote": "stargazers_count=22, forks_count=0"
+            }
+          ],
+          "reason": "stars 与 forks 均与数据包一致，误差 0%。"
+        },
+        {
+          "claim": "AGPL-3.0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/qaml-ai/run",
+              "quote": "\"spdx_id\": \"AGPL-3.0\""
+            }
+          ],
+          "reason": "API 返回的 SPDX 标识为 AGPL-3.0，与断言一致。"
+        },
+        {
+          "claim": "open issues：37",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos + /search/issues",
+              "url": "https://api.github.com/repos/qaml-ai/run",
+              "quote": "\"open_issues_count\": 37（/repos）；search/issues type:issue state:open 的 total_count=29"
+            },
+            {
+              "source": "GitHub API /search/issues",
+              "url": "https://api.github.com/search/issues?q=repo%3Aqaml-ai%2Frun+type%3Aissue+state%3Aopen",
+              "quote": "total_count=29"
+            }
+          ],
+          "reason": "仓库 API 的 open_issues_count 确为 37，与断言一致；该字段含 PR，纯 issue 为 29 条，断言用的是 GitHub 界面口径。"
+        },
+        {
+          "claim": "Durable Objects",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/qaml-ai/run/blob/next/README.md",
+              "quote": "camelRun is built entirely on Cloudflare: Workers, SQLite Durable Objects, R2, Queues and Containers"
+            }
+          ],
+          "reason": "README \"Under the hood\" 段原文列出 Durable Objects，与断言一致。"
+        },
+        {
+          "claim": "空闲时休眠，有任务时唤醒并从断点续跑",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/qaml-ai/run/blob/next/README.md",
+              "quote": "Agents sleep when idle, cost nothing while they wait, and wake on a message, a schedule or a webhook, exactly where they left off."
+            }
+          ],
+          "reason": "README 开头即描述空闲休眠、消息/定时/webhook 唤醒并原地续跑，与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 5,
+        "deployment": 3,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "把 Claude Managed Agents 的 API 语义复刻成可自托管的 durable agent 运行时，确实解决\"agent 长任务不丢状态\"的痛点，但兼容性 81% 是项目自测口径，实际迁移仍需改代码。",
+        "deployment": "整套跑在 Cloudflare Workers + Durable Objects + R2 + Queues + Containers 上，自托管只有 workerd + Docker 的 experimental 路径，等于要先有一个 Cloudflare 账号和一串付费绑定。",
+        "learning": "以 Durable Object 作为 agent 持久化单元、按 session 拆分 Worker 脚本、codemode 作为默认执行路径，这套架构对做 agent 平台的人有参考价值，但代码量大、平台耦合深。"
+      },
+      "grade": "B",
+      "grade_reason": "有真实产品形态和每日提交的活跃度，架构值得看；但部署强绑定 Cloudflare、自托管未成熟、无任何 Release，属于\"有实际价值但有明显门槛\"。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 5,
+          "deployment": 3,
+          "learning": 7
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "usage 5→5、deployment 3→3、learning 7→7，定级同为 B，原始评分与独立判断一致。"
+      },
+      "flags": [
+        {
+          "code": "EXTERNAL_SERVICE_DEPENDENCY",
+          "severity": "medium",
+          "evidence": "README：camelRun is built entirely on Cloudflare: Workers, SQLite Durable Objects, R2, Queues and Containers",
+          "impact": "离开 Cloudflare 账号与付费绑定难以运行，自托管路径仍标注 experimental。"
+        },
+        {
+          "code": "EXPERIMENTAL_SELFHOST",
+          "severity": "medium",
+          "evidence": "README：self-host on your own machines with workerd and Docker (experimental)；celld runs the API today; the sandbox there is still in progress",
+          "impact": "自托管能力尚不完整，去平台化部署存在返工风险。"
+        },
+        {
+          "code": "NO_RELEASE",
+          "severity": "low",
+          "evidence": "/releases/latest 返回 404，/releases?per_page=5 返回空数组，仓库本身正常",
+          "impact": "没有任何版本化发布产物，只能跟默认分支（next）走源码部署。"
+        }
+      ],
+      "note": "默认分支是 next 而非 main，取 README 时必须按 default_branch 走，否则会拿到旧内容。项目 2026-09-23 创建，日更、PR 编号已到 1698，活跃度真实；但 22 stars、无 Release、强 Cloudflare 耦合，适合研究而非直接落地。"
+    },
+    {
+      "repo": "boutell/tinydvd",
+      "exists": true,
+      "canonical_repo": "boutell/tinydvd",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 42,
+          "verified": 49,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 1,
+          "verified": 1,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-07T03:22:01Z",
+          "verified": "2026-12-07T04:45:08Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-06T13:35:54Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "42 / 1",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/boutell/tinydvd",
+              "quote": "stargazers_count=49, forks_count=1（/repos 实测）"
+            }
+          ],
+          "reason": "forks 一致（误差 0%），但 stars 实测 49 对数据包 42，误差率 14.29%，超过 5% 容差，故整条按 false 记。"
+        },
+        {
+          "claim": "TinyDVD shrinks DVDs to roughly 2GB",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/boutell/tinydvd/blob/main/README.md",
+              "quote": "**TinyDVD shrinks DVDs to roughly 2GB, preserving quality without losing the original menus, special features and director commentaries.**"
+            }
+          ],
+          "reason": "README 首段加粗句与断言逐字一致（2GB 为项目自述的目标体积）。"
+        },
+        {
+          "claim": "Handbrake",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/boutell/tinydvd/blob/main/README.md",
+              "quote": "So I blew the dust off Handbrake and started ripping the DVDs we legally own. / The creators of Handbrake and similar rippers saw this mess and said: that's a mess."
+            }
+          ],
+          "reason": "README 在动机段落反复以 Handbrake 作为对照工具，断言有直接原文依据。"
+        },
+        {
+          "claim": "VIDEO_TS",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/boutell/tinydvd/blob/main/README.md",
+              "quote": "So a `tdvd` file is just an uncompressed `zip` file laid out like a DVD's `VIDEO_TS` folder, except with `mvob` rather than `VOB` files"
+            }
+          ],
+          "reason": "README 明确以 VIDEO_TS 目录结构描述容器格式，与断言一致。"
+        },
+        {
+          "claim": "mpv",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/boutell/tinydvd/blob/main/README.md",
+              "quote": "The desktop player (mpv) plays the video file with its audio files as tracks; the web player streams the very same files as HLS."
+            }
+          ],
+          "reason": "README 说明桌面播放器基于 mpv/libmpv，安装依赖里也列了 mpv 与 libmpv-dev。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "真正补上了 HandBrake 类工具留下的空白：保留 DVD 虚拟机菜单、特别收录与评论音轨，把整盘压到约 2GB，目标用户拿到就是可用成品。",
+        "deployment": "有 ./install 一键脚本和 systemd 服务封装，但只支持 macOS 与 Linux，依赖 brew/apt 装 mpv、ffmpeg 等一串包，且没有 Release 产物，需要本地构建或跑安装脚本。",
+        "learning": "把 DVD 当虚拟机来解释并自行设计 mvob 元 VOB + 分片 MP4 + 不落盘的 tdvd 容器，再叠加 libmpv 帧合成字幕与菜单高亮，这套实现对多媒体逆向很有参考价值。"
+      },
+      "grade": "A",
+      "grade_reason": "核心能力扎实且确实解决了一个长期没人做好的问题，文档与测试（含合成测试盘）到位；不足是没有发布产物、不支持 Windows，属于可接受的范围。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 6,
+          "learning": 7
+        },
+        "reported_grade": "B",
+        "assessment": "too_low",
+        "note": "三维分差都在 1 分以内（learning 7→8），分歧主要在定级：Muse 给 B，我按\"核心能力扎实、推荐价值高\"给 A。"
+      },
+      "flags": [
+        {
+          "code": "NO_RELEASE",
+          "severity": "low",
+          "evidence": "/releases/latest 返回 404，/releases?per_page=5 返回空数组",
+          "impact": "没有版本化二进制，用户需自行构建或运行 install 脚本，升级靠 git pull。"
+        },
+        {
+          "code": "PLATFORM_SUPPORT_LIMITED",
+          "severity": "low",
+          "evidence": "README：**MacOS or Linux.** The Linux install script was tested on Debian and should also work on Ubuntu. There is untested support for other distributions as well.",
+          "impact": "Windows 用户完全无法使用，Linux 侧仅 Debian/Ubuntu 实测过。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交全部由 boutell 一人完成（2026-12-06）",
+          "impact": "单人项目，存在潜在维护者集中风险。"
+        }
+      ],
+      "note": "2026-11-09 创建、一个月内做到这个完成度，README 近 3 万字且诚实标注了 Web 播放器不支持 HTTPS、--allow-web-import 的风险。注意它只在 macOS/Linux 上工作，且需要光驱与本地构建环境。"
+    },
+    {
+      "repo": "Xopoko/mcpmount",
+      "exists": true,
+      "canonical_repo": "Xopoko/mcpmount",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 1,
+          "verified": 2,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-07T03:24:01Z",
+          "verified": "2026-12-07T04:08:16Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-07T03:53:08Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.3.0",
+          "verified": "v0.3.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "1 / 0",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/Xopoko/mcpmount",
+              "quote": "stargazers_count=2, forks_count=0（/repos 实测）"
+            }
+          ],
+          "reason": "forks 一致，但 stars 实测 2 对数据包 1，误差率 50%，远超 5% 容差；绝对差仅 1 星，属超新仓库的基数问题。"
+        },
+        {
+          "claim": "v0.3.0（2026-12-07",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/Xopoko/mcpmount",
+              "quote": "\"tag_name\": \"v0.3.0\", \"published_at\": \"2026-12-07T03:58:46Z\""
+            }
+          ],
+          "reason": "版本号与发布日期均与断言一致（核查当日发布的 0.3.0）。"
+        },
+        {
+          "claim": "Apache-2.0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/Xopoko/mcpmount",
+              "quote": "\"spdx_id\": \"Apache-2.0\""
+            }
+          ],
+          "reason": "API 返回 SPDX 标识 Apache-2.0，与断言一致。"
+        },
+        {
+          "claim": "WinFsp",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Xopoko/mcpmount/blob/main/README.md",
+              "quote": "On Windows it mounts natively through [WinFsp](https://winfsp.dev/), and tools are `.exe` files that run from PowerShell, cmd.exe and Git Bash."
+            }
+          ],
+          "reason": "README 首段与 Windows 安装段都写明依赖 WinFsp 2.x 运行时，与断言一致。"
+        },
+        {
+          "claim": "openai/mcpfs",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/Xopoko/mcpmount/blob/main/README.md",
+              "quote": "mcpmount started as a Windows port of [openai/mcpfs](https://github.com/openai/mcpfs) and keeps its Linux adapters, invocation ABI and crate names."
+            }
+          ],
+          "reason": "README 明确声明源自 openai/mcpfs 的 Windows 移植，与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 4,
+        "deployment": 5,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "把 MCP 工具挂成只读目录、每个工具一个可执行命令，确实能让 agent 按需读取结果而不是把整个 catalog 塞进上下文，思路实用；但只适合可信 MCP server，普通用户短期难有稳定收益。",
+        "deployment": "Release 直接给了 Windows x64 与 macOS arm64 的 zip（带 .sha256），解包即用；但 Windows 要装 WinFsp 2.x、macOS 要求 26+、Linux 只能源码构建且没有 Linux 二进制。",
+        "learning": "同时实现 WinFsp、macOS 内置 NFS、FUSE 与 virtio-fs 四种挂载后端并保留上游调用 ABI，对写文件系统适配层和 MCP 客户端的人是难得样本。"
+      },
+      "grade": "B",
+      "grade_reason": "工程完成度与文档远超 2 天新仓库的平均水平，且已有跨平台发布产物；但明确自称 not production ready、受众窄，不足以给 A。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 4,
+          "deployment": 3,
+          "learning": 7
+        },
+        "reported_grade": "C",
+        "assessment": "too_low",
+        "note": "usage 4→4、learning 7→7 一致，deployment 3→5（有现成 zip 与校验和，实际落地比\"源码构建\"轻），定级 C→B，Muse 在部署成本与定级上偏保守。"
+      },
+      "flags": [
+        {
+          "code": "EXPERIMENTAL_NOT_PRODUCTION",
+          "severity": "medium",
+          "evidence": "README：**mcpmount is early software and not production ready. Only use it with MCP servers you trust.**",
+          "impact": "只读卷上的工具仍可改服务端数据，生产环境使用需自行加策略限制。"
+        },
+        {
+          "code": "NEW_REPO",
+          "severity": "low",
+          "evidence": "created_at=2026-12-05T22:22:44Z，核查日仅创建 2 天",
+          "impact": "项目极新，接口与目录结构仍可能大幅变动。"
+        },
+        {
+          "code": "PLATFORM_BINARY_GAP",
+          "severity": "low",
+          "evidence": "v0.3.0 资产仅有 aarch64-apple-darwin、x86_64-pc-windows-msvc 与 source.zip，没有 Linux 二进制",
+          "impact": "README 大篇幅描述 Linux/FUSE 用法，但 Linux 用户只能自行构建。"
+        }
+      ],
+      "note": "2 天、2 stars 的超新仓库，但 README 4 万字、Release 带 SHA-256、明确标注上游来源与 not production ready，透明度高。默认分支 main，语言 Rust 与数据包一致。"
+    },
+    {
+      "repo": "tksuns12/maac",
+      "exists": true,
+      "canonical_repo": "tksuns12/maac",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 8,
+          "verified": 9,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 1,
+          "verified": 1,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-07T03:41:41Z",
+          "verified": "2026-12-07T04:25:02Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-06T08:51:18Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.7.7",
+          "verified": "v0.7.7",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "8 / 1",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/tksuns12/maac",
+              "quote": "stargazers_count=9, forks_count=1（/repos 实测）"
+            }
+          ],
+          "reason": "forks 一致，但 stars 实测 9 对数据包 8，误差率 11.11%，超过 5% 容差，故整条按 false 记。"
+        },
+        {
+          "claim": "v0.7.7（2026-12-04",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/tksuns12/maac",
+              "quote": "\"tag_name\": \"v0.7.7\", \"published_at\": \"2026-12-04T02:20:54Z\""
+            }
+          ],
+          "reason": "版本号与发布日期均与断言一致。"
+        },
+        {
+          "claim": "Apache-2.0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/tksuns12/maac",
+              "quote": "\"spdx_id\": \"Apache-2.0\""
+            }
+          ],
+          "reason": "API 返回 SPDX 标识 Apache-2.0，与断言一致。"
+        },
+        {
+          "claim": "状态：experimental",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/tksuns12/maac/blob/main/README.md",
+              "quote": "**Status:** experimental, version 0.7.7."
+            }
+          ],
+          "reason": "README 状态行原文即 experimental，与断言一致。"
+        },
+        {
+          "claim": "maac analyze",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://github.com/tksuns12/maac/blob/main/README.md",
+              "quote": "`maac analyze` reports what a render sounds like in numbers: loudness per section, peaks, octave bands, buried or mistuned notes."
+            }
+          ],
+          "reason": "README 多处描述 maac analyze 的量化输出，断言有直接原文依据。"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 7,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "把乐谱写成文本再渲染成 WAV，内置合成器可完全离线，配合 maac analyze 给出响度/峰值/频段等可量化指标，对\"让 AI 参与作曲\"这条链路是真能跑通的。",
+        "deployment": "三平台预编译包 + crates.io 发布 + cargo install 三条路，CLI 不联网、无外部服务依赖，装完即可出音。",
+        "learning": "Cranelift JIT、同机同构建下 bit-identical 渲染、插件冻结回 .maac、自更新器纯 Rust 实现 SHA-256 校验，工程点密集，适合读源码。"
+      },
+      "grade": "B",
+      "grade_reason": "发布节奏、跨平台产物与文档都成熟得不像 9 stars 的项目，但作者自标 experimental、单人维护、0.7.x 仍在快速变动，给 B 更稳。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 6,
+          "learning": 7
+        },
+        "reported_grade": "C",
+        "assessment": "too_low",
+        "note": "usage 6→6、learning 7→7 一致，deployment 6→7（三平台预编译包齐全），定级 C→B；Muse 的 C 与其自身 6/6/7 的分数并不匹配。"
+      },
+      "flags": [
+        {
+          "code": "EXPERIMENTAL",
+          "severity": "medium",
+          "evidence": "README：**Status:** experimental, version 0.7.7.",
+          "impact": "接口与文件格式仍可能变动，长期项目依赖需锁定版本。"
+        },
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交全部由 tksuns12 一人完成（2026-12-04 至 2026-12-06）",
+          "impact": "单人维护，存在潜在维护者集中风险。"
+        }
+      ],
+      "note": "v0.7.7 带 14 个资产（CLI 与 Studio 各平台 + .sha256），crates.io 有发布，CI 徽章指向真实 workflow。注意 Linux 二进制要求 glibc 2.35+，Intel Mac 未测试。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包中 learning_pick 为 null，本次无学习资料库推荐，按 learning_pick_checked=false 处理，各字段填 null，stars/license 状态记 not_applicable。"
+  }
+}
