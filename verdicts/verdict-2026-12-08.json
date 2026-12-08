@@ -1,0 +1,739 @@
+{
+  "date": "2026-12-08",
+  "run_id": "ghrec-20261208",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "gitkb/meta",
+      "exists": true,
+      "canonical_repo": "gitkb/meta",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 2286,
+          "verified": 2290,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 107,
+          "verified": 107,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-08T03:51:16Z",
+          "verified": "2026-12-08T04:26:50Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-07T23:27:06Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.4.1",
+          "verified": "v0.4.1",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "2286 / 107",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /repos/gitkb/meta",
+              "url": "https://api.github.com/repos/gitkb/meta",
+              "quote": "\"stargazers_count\": 2290, \"forks_count\": 107"
+            }
+          ],
+          "reason": "实测 stars 2290、forks 107，stars 误差率 0.17%、forks 误差率 0%，均在 5% 以内。"
+        },
+        {
+          "claim": "v0.4.1（2026-12-03",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /releases/latest",
+              "url": "https://api.github.com/repos/gitkb/meta/releases/latest",
+              "quote": "\"tag_name\": \"v0.4.1\", \"published_at\": \"2026-12-03T04:23:38Z\""
+            }
+          ],
+          "reason": "最新 Release 为 v0.4.1，发布时间 2026-12-03T04:23:38Z，与断言版本和日期一致。"
+        },
+        {
+          "claim": "插件只返回执行计划",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/gitkb/meta#how-it-works",
+              "quote": "They don't *execute* — they *plan*. A plugin receives a request and returns an execution plan (a list of directory/command pairs). The loop engine does the actual work."
+            }
+          ],
+          "reason": "README 明确说明插件是纯计划生成器，实际执行由 loop engine 完成。"
+        },
+        {
+          "claim": "参数不经 shell",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/gitkb/meta#filtering",
+              "quote": "Meta runs every command as a program with its arguments, never through a shell. Each argument meta receives reaches the program unchanged, so quotes, spaces, `$()`, `;`, globs and `%` stay literal"
+            }
+          ],
+          "reason": "README 明确说明命令以 argv 形式直接执行，不经过 shell 解析。"
+        },
+        {
+          "claim": "open issues：4",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /repos/gitkb/meta",
+              "url": "https://api.github.com/repos/gitkb/meta",
+              "quote": "\"open_issues_count\": 4"
+            }
+          ],
+          "reason": "API 返回 open_issues_count=4，与断言一致。"
+        }
+      ],
+      "scores": {
+        "usage": 8,
+        "deployment": 7,
+        "learning": 9
+      },
+      "score_reasons": {
+        "usage": "面向多仓库工作区的批量执行与状态查询，命令路由加插件计划模型能直接解决多仓协作的实际痛点，AI 集成与 JSON 输出让 agent 场景可用。",
+        "deployment": "提供 install.sh/install.ps1 与 Homebrew，但推荐路径是从源码 make install，需要 rustup、C 编译器与 make，且 Release 明显落后 main，落地仍需手工配置。",
+        "learning": "三层架构（loop engine / CLI / 插件协议）划分清晰，插件以 JSON 请求响应解耦、语言无关，README 与 docs 对 JSON envelope、错误码说明详尽，工程实践可迁移。"
+      },
+      "grade": "A",
+      "grade_reason": "核心能力扎实、架构与文档质量高，仅有源码构建与 Release 滞后带来的少量部署成本，属于值得推荐的优秀项目。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 8,
+          "deployment": 8,
+          "learning": 9
+        },
+        "reported_grade": "A",
+        "assessment": "reasonable",
+        "note": "使用价值与学习价值与 Muse 一致；部署我给 7 分（Muse 8 分），差 1 分，因为官方推荐从源码构建且 Release 落后 main，仍属合理区间。"
+      },
+      "flags": [
+        {
+          "code": "MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交中 4 次作者为 mateodelnorte，另 1 次为 gitkb-dependency-updates[bot]。",
+          "impact": "近期提交作者高度集中，存在潜在维护者集中风险，不影响当前可用性。"
+        },
+        {
+          "code": "RELEASE_LAGS_MAIN",
+          "severity": "low",
+          "evidence": "README 自述 release builds \"lag main\"，最新 Release v0.4.1（2026-12-03）之后 main 仍有功能与文档提交。",
+          "impact": "使用发布版可能缺少新命令与修复，需从源码构建才能获得最新能力。"
+        }
+      ],
+      "note": "仓库真实、元数据与断言全部可核实，最近提交 2026-12-07，维护活跃。主要成本在源码构建与发布版滞后，不影响推荐。"
+    },
+    {
+      "repo": "speakrail/speakrail",
+      "exists": true,
+      "canonical_repo": "speakrail/speakrail",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 253,
+          "verified": 253,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 33,
+          "verified": 33,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-08T02:12:41Z",
+          "verified": "2026-12-08T02:12:41Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-07T18:18:41Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "253 / 33",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /repos/speakrail/speakrail",
+              "url": "https://api.github.com/repos/speakrail/speakrail",
+              "quote": "\"stargazers_count\": 253, \"forks_count\": 33"
+            }
+          ],
+          "reason": "实测 stars 253、forks 33，与数据包完全一致。"
+        },
+        {
+          "claim": "24GB 配置：0.74 秒",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/speakrail/speakrail#results",
+              "quote": "Latency on real recorded conversations, from your last word to the reply reaching your ear (median): 0.74 s on the 24 GB setup (6 recordings, 66 replies)"
+            }
+          ],
+          "reason": "README 自述的端到端延迟中位数，样本仅 6 段录音，GitHub 官方数据源无法独立复现该性能数字。"
+        },
+        {
+          "claim": "16GB 配置：0.54 秒",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/speakrail/speakrail#results",
+              "quote": "and 0.54 s on the 16 GB setup (2 recordings, 12 replies), both on an RTX 4090"
+            }
+          ],
+          "reason": "同上，仅 2 段录音的自述测量，缺乏可独立验证的复现证据。"
+        },
+        {
+          "claim": "Breeze TTS 2 权重与生成音频仅限研究与非商业使用",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/speakrail/speakrail#license",
+              "quote": "**Breeze TTS 2** (BreezeBlue): code Apache 2.0; model weights and the audio they generate are for research and non-commercial use only."
+            }
+          ],
+          "reason": "README 许可章节明确写出该限制，属直接证据。"
+        },
+        {
+          "claim": "23.1GB 显存与约 52GB 内存",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/speakrail/speakrail#coding-agent-experimental",
+              "quote": "On an RTX 4090 with a Ryzen 9 5950X and 128 GB of RAM, everything together uses 23.1 GB of VRAM and about 52 GB of RAM"
+            }
+          ],
+          "reason": "项目自述的单机实测资源占用，属于性能类数字，GitHub 官方数据源无法独立验证。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 5,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "全双工本地语音助手确实解决低延迟打断式对话的需求，但受限于英文、单会话、需 12GB 以上 NVIDIA GPU 或 Apple Silicon，实际适用面偏窄。",
+        "deployment": "一键 install.sh 加 Docker 镜像降低了编译门槛，但要装 15-25GB 模型与 35-50GB 镜像，还需 Docker + NVIDIA Container Toolkit，WSL2 未测试，配置与磁盘成本都高。",
+        "learning": "turn-taking head + LLM 决策 + TTS 的多引擎流水线、GPT-Live 协议网关与可插拔 setup 设计有较高参考价值，但以容器化黑盒引擎为主，核心推理代码不在本仓库。"
+      },
+      "grade": "B",
+      "grade_reason": "功能有真实价值且工程组织清晰，但硬件与磁盘门槛高、英文单会话限制明确、语音模型存在非商用限制，综合只能给 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 8,
+          "deployment": 6,
+          "learning": 9
+        },
+        "reported_grade": "A",
+        "assessment": "too_high",
+        "note": "Muse 给 usage 8 / deployment 6 / learning 9、A 级；我三项各低 1 分（7/5/8）并定为 B。理由是使用面受英文与单会话限制、部署需数十 GB 模型与镜像、学习价值主要在集成层而非模型实现，整体偏高。"
+      },
+      "flags": [
+        {
+          "code": "LICENSE_RESTRICTION",
+          "severity": "medium",
+          "evidence": "README 许可章节：Breeze TTS 2 权重及其生成音频仅限研究与非商业使用，24GB 默认 setup 即使用该 TTS。",
+          "impact": "商业使用必须替换 TTS 引擎，否则默认配置不可商用，属于落地前的硬约束。"
+        },
+        {
+          "code": "YOUNG_PROJECT",
+          "severity": "low",
+          "evidence": "仓库创建于 2026-10-04，距今约 2 个月，最新 Release 为空（releases/latest 返回 404）。",
+          "impact": "项目极新且无版本化发布，接口与安装脚本仍可能频繁变动。"
+        },
+        {
+          "code": "HARDWARE_REQUIREMENT",
+          "severity": "medium",
+          "evidence": "README 前置条件：需 12GB 以上 NVIDIA GPU（x86_64 Linux 或 WSL2）或 16GB 以上 Apple Silicon，磁盘 15-25GB 模型加约 35-50GB 容器镜像。",
+          "impact": "普通用户难以在现有设备上直接运行，限制了推荐广度。"
+        }
+      ],
+      "note": "仓库真实，元数据与许可断言可核实；性能数字均为项目自述，样本很小，未独立复现。维护活跃（最近提交 2026-12-07），但项目仅两个月、无 Release，且默认语音模型有非商用限制。"
+    },
+    {
+      "repo": "samyfodil/musql",
+      "exists": true,
+      "canonical_repo": "samyfodil/musql",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 161,
+          "verified": 161,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 19,
+          "verified": 19,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Go",
+          "verified": "Go",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-08T02:27:43Z",
+          "verified": "2026-12-08T02:27:43Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-08T02:43:09Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.9.0",
+          "verified": "v0.9.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "161 / 19",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /repos/samyfodil/musql",
+              "url": "https://api.github.com/repos/samyfodil/musql",
+              "quote": "\"stargazers_count\": 161, \"forks_count\": 19"
+            }
+          ],
+          "reason": "实测 stars 161、forks 19，与数据包完全一致。"
+        },
+        {
+          "claim": "v0.9.0（2026-11-28",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /releases/latest",
+              "url": "https://api.github.com/repos/samyfodil/musql/releases/latest",
+              "quote": "\"tag_name\": \"v0.9.0\", \"published_at\": \"2026-11-28T19:12:29Z\""
+            }
+          ],
+          "reason": "最新 Release 为 v0.9.0，发布时间 2026-11-28T19:12:29Z，与断言一致。"
+        },
+        {
+          "claim": "比 SQLite 快 3400 倍",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/samyfodil/musql#performance",
+              "quote": "| `min`/`max` whole table | 25 µs | 86.2 ms | **3,400× faster** | 175× faster |"
+            }
+          ],
+          "reason": "3,400× 出现在项目自建基准表中（100 万行 min/max 单条查询），GitHub 官方数据源无法独立复现，且仅覆盖极窄查询形态，不能作为通用加速结论。"
+        },
+        {
+          "claim": "TPC-H 21/22",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/samyfodil/musql#tpc-h-and-tpc-ds",
+              "quote": "**TPC-H: musql beats C SQLite on 21 of the 22 queries,**"
+            }
+          ],
+          "reason": "README 自述的 TPC-H 对比结果，引用的是本项目自己的 PR/issue 数据，属未独立复现的性能声明。"
+        },
+        {
+          "claim": "DOOM 38→96fps",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/samyfodil/musql#yes-it-runs-doom",
+              "quote": "Measured **about 38 fps without JIT and 96 fps with JIT on an Intel i9**."
+            }
+          ],
+          "reason": "项目自述的示例程序帧率，属性能类自证数字，无法用 GitHub 官方接口独立验证。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 9
+      },
+      "score_reasons": {
+        "usage": "以 SQLite 兼容协议 + JIT 提供读密集查询加速，Go 程序可通过 database/sql 直接替换驱动，实际价值明确，但项目仅 5 个月、写入侧优势有限，长期稳定性未验证。",
+        "deployment": "纯 Go 无 CGo，单个 5MB scratch 镜像即可起 musqld，或直接 go get 驱动，依赖少、配置简单，落地成本低。",
+        "learning": "列式存储格式 + VDBE JIT 编译 + SQLite 兼容层是少见且有深度的工程实现，docs/benchmarks 与 compat-harness 测试体系完整，源码学习价值高。"
+      },
+      "grade": "B",
+      "grade_reason": "部署与学习价值突出、核心能力真实，但项目年轻、基准结论由项目自证且写入性能一般，作为生产数据库仍需观察，综合 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 7,
+          "learning": 9
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "Muse 给 7/7/9、B；我给 7/8/9、B。部署我高 1 分，因纯 Go + 5MB scratch 镜像 + 免 CGo 明显低于常规数据库部署成本，其余一致。"
+      },
+      "flags": [
+        {
+          "code": "SELF_REPORTED_BENCHMARK",
+          "severity": "medium",
+          "evidence": "README 的 3,400×/1,000× 与 TPC-H 21/22 等结论均来自仓库内自建基准与自家 PR/issue，未引用第三方复现。",
+          "impact": "性能宣传不可直接采信为通用结论，选型需自行压测。"
+        },
+        {
+          "code": "YOUNG_PROJECT",
+          "severity": "low",
+          "evidence": "仓库创建于 2026-07-17，约 5 个月，open_issues_count=21。",
+          "impact": "成熟度与长期维护仍待观察，生产环境需评估迁移与回退方案。"
+        }
+      ],
+      "note": "仓库真实、元数据与 Release 断言可核实，维护非常活跃（最近提交 2026-12-08）。性能类断言均为项目自证，未独立复现，评估时按 unverifiable 处理。"
+    },
+    {
+      "repo": "brennoo/rtl51",
+      "exists": true,
+      "canonical_repo": "brennoo/rtl51",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 6,
+          "verified": 6,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 6,
+          "verified": 6,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Go",
+          "verified": "Go",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-07T19:08:50Z",
+          "verified": "2026-12-07T19:08:50Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-07T18:58:48Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.1.2",
+          "verified": "v0.1.2",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "6 / 6",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /repos/brennoo/rtl51",
+              "url": "https://api.github.com/repos/brennoo/rtl51",
+              "quote": "\"stargazers_count\": 6, \"forks_count\": 6"
+            }
+          ],
+          "reason": "实测 stars 6、forks 6，与数据包一致。"
+        },
+        {
+          "claim": "v0.1.2（2026-12-06",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /releases/latest",
+              "url": "https://api.github.com/repos/brennoo/rtl51/releases/latest",
+              "quote": "\"tag_name\": \"v0.1.2\", \"published_at\": \"2026-12-06T20:40:47Z\""
+            }
+          ],
+          "reason": "最新 Release 为 v0.1.2，发布时间 2026-12-06T20:40:47Z，与断言一致。"
+        },
+        {
+          "claim": "RTL8372、RTL8372N、RTL8373",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/brennoo/rtl51",
+              "quote": "built around a Realtek **RTL8372 / RTL8372N / RTL8373** switch ASIC controlled by an on-die **8051** microcontroller"
+            }
+          ],
+          "reason": "README 首段明确列出支持的三个 ASIC 型号。"
+        },
+        {
+          "claim": "127.0.0.1:8080",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/brennoo/rtl51#quick-start",
+              "quote": "**Web UI** is forwarded to `http://127.0.0.1:8080` (vendor default credentials: `admin` / `admin`; `RTLPlayground` has no login)."
+            }
+          ],
+          "reason": "README 明确写出 Web UI 转发地址为 127.0.0.1:8080。"
+        },
+        {
+          "claim": "admin/admin",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/brennoo/rtl51#quick-start",
+              "quote": "vendor default credentials: `admin` / `admin`"
+            }
+          ],
+          "reason": "README 明确写出厂商固件默认凭据为 admin/admin。"
+        }
+      ],
+      "scores": {
+        "usage": 6,
+        "deployment": 7,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "能在无硬件、无 root 的情况下启动真实交换机固件并跑 Web UI 与 L2 协议，对固件逆向与网络实验室是实用工具，但受众仅限 RTL837x 系列设备研究者。",
+        "deployment": "go install 或预编译二进制即可，单文件、无需 root/TAP；但需自行准备固件镜像，且默认以只读方式启动，写回配置要显式加 -write-flash。",
+        "learning": "DW8051 核心、RTL837x 交换核心建模、gVisor netstack 桥接与 pcapng 抓包分层清晰，docs/reference 有寄存器与计时器文档，是嵌入式仿真与固件分析的优质样本。"
+      },
+      "grade": "B",
+      "grade_reason": "功能真实、实现质量与文档超出同类小项目，但生态极窄、项目仅十天、用户基数极小，属于有价值但门槛明确的工具，定 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 6,
+          "learning": 8
+        },
+        "reported_grade": "C",
+        "assessment": "too_low",
+        "note": "Muse 给 6/6/8、C；我给 6/7/8、B。部署我高 1 分（单二进制、免 root、免 TAP），等级我认为 C 偏保守：核心功能可用、CI 与集成测试完整，应属\"有实际价值但门槛明确\"的 B。"
+      },
+      "flags": [
+        {
+          "code": "EARLY_STAGE",
+          "severity": "medium",
+          "evidence": "仓库创建于 2026-11-28，距今约 10 天；stars 6、forks 6，最新 Release v0.1.2（2026-12-06）。",
+          "impact": "项目极新、用户基数极小，接口与仿真精度可能持续变动，长期维护不确定。"
+        },
+        {
+          "code": "EXTERNAL_FIRMWARE_REQUIRED",
+          "severity": "low",
+          "evidence": "README：仓库不携带厂商固件，firmwares/firmwares.txt 仅列出下载地址与 sha256，测试在缺少镜像时会 skip。",
+          "impact": "开箱无法直接运行，需要自行获取合法固件镜像，测试覆盖依赖外部资源。"
+        }
+      ],
+      "note": "仓库真实，元数据、Release 与全部断言可核实。最近提交 2026-12-07，短期内多人提交（AyushPaul26、brennoo、s1reyash、NginxL），协作迹象正常。主要风险是项目过新与固件需外部获取。"
+    },
+    {
+      "repo": "gfire-sigs/gvx",
+      "exists": true,
+      "canonical_repo": "gfire-sigs/gvx",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 207,
+          "verified": 207,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 18,
+          "verified": 18,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Go",
+          "verified": "Go",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-08T03:59:13Z",
+          "verified": "2026-12-08T04:07:23Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-07T09:57:54Z",
+        "days_since_last_commit": 1,
+        "latest_release": {
+          "packet": "v0.36.10002026113000",
+          "verified": "v0.36.10002026113000",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "207 / 18",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /repos/gfire-sigs/gvx",
+              "url": "https://api.github.com/repos/gfire-sigs/gvx",
+              "quote": "\"stargazers_count\": 207, \"forks_count\": 18"
+            }
+          ],
+          "reason": "实测 stars 207、forks 18，与数据包完全一致。"
+        },
+        {
+          "claim": "v0.36.10002026113000（2026-12-07",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub REST API /releases/latest",
+              "url": "https://api.github.com/repos/gfire-sigs/gvx/releases/latest",
+              "quote": "\"tag_name\": \"v0.36.10002026113000\", \"published_at\": \"2026-12-07T10:12:05Z\""
+            }
+          ],
+          "reason": "最新 Release tag 与日期（2026-12-07T10:12:05Z）均与断言一致。"
+        },
+        {
+          "claim": "不启动常驻 VM",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/gfire-sigs/gvx",
+              "quote": "Unlike Docker Desktop, Lima, or WSL2, it boots no persistent Linux virtual machine, installs no kernel driver, and runs no background daemon."
+            }
+          ],
+          "reason": "README 首段明确声明不启动常驻 VM、不装内核驱动、不起后台守护进程。"
+        },
+        {
+          "claim": "eBPF、io_uring、nftables 不支持",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/gfire-sigs/gvx#known-limits-and-benchmarks",
+              "quote": "**Omitted kernel interfaces**: Loadable kernel modules (`insmod`), eBPF, `io_uring`, and `nftables` are unsupported (use `IPTABLES_MODE=legacy`)."
+            }
+          ],
+          "reason": "README 限制章节逐项列出 eBPF、io_uring、nftables 不支持。"
+        },
+        {
+          "claim": "Sigstore 证明",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README.md",
+              "url": "https://github.com/gfire-sigs/gvx#install",
+              "quote": "Each release publishes nine archives, `SHA256SUMS`, and a Sigstore attestation bundle (`rungvx-<VERSION>.sigstore.json`)"
+            }
+          ],
+          "reason": "README 说明每个 release 附带 SHA256SUMS 与 Sigstore attestation bundle，并给出 gh attestation verify 命令。"
+        }
+      ],
+      "scores": {
+        "usage": 8,
+        "deployment": 7,
+        "learning": 9
+      },
+      "score_reasons": {
+        "usage": "在 macOS/Windows 上无需常驻 VM 与 root 就能跑 OCI 容器、docker:dind 与 k3s，直接解决\"本地容器化但不想装 Docker Desktop/WSL2\"的痛点，实用性强。",
+        "deployment": "预编译二进制与 go install 都可用，免 root 免驱动；但 macOS 需 codesign 加 entitlements、Windows 需开启 WHP 并重启、仅同架构运行，仍需若干手工步骤。",
+        "learning": "基于 gVisor 的 Go 内核 + 四种执行后端（hvf/whpx/kvm/systrap）+ 预执行 lockdown，架构与文档（architecture.md、compatibility.md）质量高，是系统编程的优秀学习样本。"
+      },
+      "grade": "A",
+      "grade_reason": "核心能力扎实、跨平台覆盖广、文档与可验证发布流程完整，仅有同架构限制与部分内核接口缺失等可接受不足，定 A。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 7,
+          "learning": 9
+        },
+        "reported_grade": "A",
+        "assessment": "reasonable",
+        "note": "Muse 给 7/7/9、A；我给 8/7/9、A。使用价值我高 1 分，因为免 VM、免 root 的容器运行在 macOS/Windows 上替代性强；部署与学习一致，整体合理。"
+      },
+      "flags": [
+        {
+          "code": "YOUNG_PROJECT",
+          "severity": "low",
+          "evidence": "仓库创建于 2026-10-20，约 7 周；open_issues_count=24。",
+          "impact": "项目较新、issue 积压偏多，接口与兼容性矩阵仍在快速演进。"
+        },
+        {
+          "code": "DOCUMENTED_FUNCTIONAL_LIMITS",
+          "severity": "medium",
+          "evidence": "README 限制章节：仅同架构运行、eBPF/io_uring/nftables/insmod 不支持、Windows systrap 仅限可信负载、关系型数据库缺 CI 覆盖。",
+          "impact": "依赖这些内核能力的负载无法直接迁移，选型前需对照兼容性矩阵。"
+        },
+        {
+          "code": "UPSTREAM_DERIVED",
+          "severity": "low",
+          "evidence": "README 自述派生自 google/gvisor 并按周同步，audited diff 声称低于 5.0%，该比例为本项目自述。",
+          "impact": "与上游的同步质量依赖维护者持续投入，差异比例未经第三方审计。"
+        }
+      ],
+      "note": "仓库真实，元数据、Release 与全部断言可核实。维护活跃（最近提交 2026-12-07，多作者），发布流程带 Sigstore 证明。主要注意点是同架构限制与部分内核接口缺失。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，本日未提供学习资料库推荐，故未核查，各字段留空。"
+  }
+}
