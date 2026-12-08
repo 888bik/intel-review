@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-08",
+  "run_id": "ghrec-20261208",
+  "projects": [
+    {
+      "repo": "gitkb/meta",
+      "description": "Meta makes multi-repo architectures feel like monorepos — without the downsides of monorepos.",
+      "deep_report": "projects/ai-agent/meta.md",
+      "packet_metadata": {
+        "stars": 2286,
+        "forks": 107,
+        "license": "MIT",
+        "language": "Rust",
+        "updated_at": "2026-12-08T03:51:16Z",
+        "latest_release": "v0.4.1"
+      },
+      "claims": [
+        "2286 / 107",
+        "v0.4.1（2026-12-03",
+        "插件只返回执行计划",
+        "参数不经 shell",
+        "open issues：4"
+      ],
+      "proposed_scores": {
+        "usage": 8,
+        "deployment": 8,
+        "learning": 9
+      },
+      "proposed_grade": "A",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "speakrail/speakrail",
+      "description": "Speakrail - a low-latency fully-local voice assistant",
+      "deep_report": "projects/ai-agent/speakrail.md",
+      "packet_metadata": {
+        "stars": 253,
+        "forks": 33,
+        "license": "Apache-2.0",
+        "language": "Python",
+        "updated_at": "2026-12-08T02:12:41Z",
+        "latest_release": null
+      },
+      "claims": [
+        "253 / 33",
+        "对话响应中位数 0.74 秒",
+        "最优配置 0.54 秒",
+        "Breeze TTS 2 是闭源且非商业使用受限的模型",
+        "23.1GB 显存 + 约 52GB 内存"
+      ],
+      "proposed_scores": {
+        "usage": 8,
+        "deployment": 6,
+        "learning": 9
+      },
+      "proposed_grade": "A",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "samyfodil/musql",
+      "description": "SQLite-compatible database with a JIT; 300× C SQLite, 1000× Turso.",
+      "deep_report": "projects/developer-tools/musql.md",
+      "packet_metadata": {
+        "stars": 161,
+        "forks": 19,
+        "license": "Apache-2.0",
+        "language": "Go",
+        "updated_at": "2026-12-08T02:27:43Z",
+        "latest_release": "v0.9.0"
+      },
+      "claims": [
+        "161 / 19",
+        "v0.9.0（2026-11-28",
+        "比 SQLite 快 3400 倍",
+        "TPC-H 21/22",
+        "DOOM 38→96fps"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 7,
+        "learning": 9
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "brennoo/rtl51",
+      "description": "Pure-Go emulator for Realtek RTL83XX 2.5GbE/10GbE switches (DW8051). Boots unmodified SPI flash dumps and web-upgrade firmwares.",
+      "deep_report": "projects/developer-tools/rtl51.md",
+      "packet_metadata": {
+        "stars": 6,
+        "forks": 6,
+        "license": "MIT",
+        "language": "Go",
+        "updated_at": "2026-12-07T19:08:50Z",
+        "latest_release": "v0.1.2"
+      },
+      "claims": [
+        "6 / 6",
+        "v0.1.2（2026-12-06",
+        "RTL8372、RTL8372N、RTL8373",
+        "127.0.0.1:8080",
+        "admin/admin"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 6,
+        "learning": 8
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "gfire-sigs/gvx",
+      "description": "gVisor Everywhere!",
+      "deep_report": "projects/developer-tools/gvx.md",
+      "packet_metadata": {
+        "stars": 207,
+        "forks": 18,
+        "license": "Apache-2.0",
+        "language": "Go",
+        "updated_at": "2026-12-08T03:59:13Z",
+        "latest_release": "v0.36.10002026113000"
+      },
+      "claims": [
+        "207 / 18",
+        "v0.36.10002026113000（2026-12-07",
+        "不启动常驻 VM",
+        "eBPF、io_uring、nftables 不支持",
+        "Sigstore 证明"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 7,
+        "learning": 9
+      },
+      "proposed_grade": "A",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    }
+  ],
+  "learning_pick": null
+}
