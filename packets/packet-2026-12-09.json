@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-09",
+  "run_id": "ghrec-20261209",
+  "projects": [
+    {
+      "repo": "google/anneal",
+      "description": "Formal verification for Rust programs in Lean 4",
+      "deep_report": "projects/developer-tools/anneal.md",
+      "packet_metadata": {
+        "stars": 965,
+        "forks": 31,
+        "license": "Apache-2.0",
+        "language": "Lean",
+        "updated_at": "2026-12-09T04:01:00Z",
+        "latest_release": null
+      },
+      "claims": [
+        "965 / 31",
+        "没有任何 GitHub release",
+        "cargo anneal verify",
+        "Profile v1 仅无指针标量",
+        "open issues：531"
+      ],
+      "proposed_scores": {
+        "usage": 5,
+        "deployment": 3,
+        "learning": 9
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "RyderAsKing/PiChamber",
+      "description": "A Pi-native workspace for coding sessions on desktop. Run agent work. Keep control. Ship from anywhere.",
+      "deep_report": "projects/ai-agent/pichamber.md",
+      "packet_metadata": {
+        "stars": 188,
+        "forks": 22,
+        "license": "MIT",
+        "language": "TypeScript",
+        "updated_at": "2026-12-09T00:21:26Z",
+        "latest_release": "v1.1.2"
+      },
+      "claims": [
+        "188 / 22",
+        "v1.1.2（2026-12-07",
+        "桌面、浏览器与手机",
+        "扩展、技能与凭证留在本机",
+        "globalThis.pichamber"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 7,
+        "learning": 7
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "bureaucatorg/bureaucat",
+      "description": "Open-source Jira, Linear, Monday, ClickUp, Plane alternative. BureauCat is a modern AI native project management platform that ships as a single binary. Run it on a laptop, a server or a fully air-gapped network. Kanban boards, approval workflows, a tamper-evident audit log, an AI assistant and an MCP server, all free under AGPL-3.0.",
+      "deep_report": "projects/ai-agent/bureaucat.md",
+      "packet_metadata": {
+        "stars": 105,
+        "forks": 8,
+        "license": "AGPL-3.0",
+        "language": "Go",
+        "updated_at": "2026-12-07T08:26:59Z",
+        "latest_release": "v0.20.0"
+      },
+      "claims": [
+        "105 / 8",
+        "v0.20.0（2026-12-07",
+        "append-only、每条 SHA-256 哈希链、一键验证",
+        "无遥测、无更新检查",
+        "1341"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 6,
+        "learning": 8
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "olegantonyan/discfw",
+      "description": "Open-source firmware for the FiiO Snowsky Disc music player, with better performance and a longer battery life.",
+      "deep_report": "projects/productivity/discfw.md",
+      "packet_metadata": {
+        "stars": 32,
+        "forks": 4,
+        "license": "GPL-3.0",
+        "language": "C",
+        "updated_at": "2026-12-08T08:30:14Z",
+        "latest_release": "1.0.0"
+      },
+      "claims": [
+        "32 / 4",
+        "1.0.0（2026-12-08",
+        "播放时电流比原厂低 11%",
+        "Linux 4.4 内核",
+        "mask-ROM 模式"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 5,
+        "learning": 8
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "1broseidon/hotline",
+      "description": "Open-source, self-hosted room for AI agent teams. Any model, Claude Code & Codex over ACP, its own computer in a container. Desktop + phone.",
+      "deep_report": "projects/ai-agent/hotline.md",
+      "packet_metadata": {
+        "stars": 28,
+        "forks": 7,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-12-08T14:25:55Z",
+        "latest_release": "desktop-v0.51.2"
+      },
+      "claims": [
+        "28 / 7",
+        "desktop-v0.51.2（2026-12-07",
+        "无账号、无中间云",
+        "一台完整的 Linux 桌面容器",
+        "Linked desks"
+      ],
+      "proposed_scores": {
+        "usage": 5,
+        "deployment": 6,
+        "learning": 7
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    }
+  ],
+  "learning_pick": null
+}
