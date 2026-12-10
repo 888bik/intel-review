@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-10",
+  "run_id": "ghrec-20261210",
+  "projects": [
+    {
+      "repo": "tanin47/programmable-tooltip",
+      "description": "Free, open-source programmable macOS tooltip: select text in any app, press a shortcut, and get actions you program.",
+      "deep_report": "projects/productivity/programmable-tooltip.md",
+      "packet_metadata": {
+        "stars": 945,
+        "forks": 28,
+        "license": "MIT",
+        "language": "Swift",
+        "updated_at": "2026-12-09T13:07:59Z",
+        "latest_release": "v5.0.0"
+      },
+      "claims": [
+        "945 / 28",
+        "不索要 Accessibility 权限",
+        "macOS 15 或更新",
+        "原样放进命令执行",
+        "v5.0.0"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 7,
+        "learning": 8
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "facebookresearch/universal-brain",
+      "description": "Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS",
+      "deep_report": "projects/ai-agent/universal-brain.md",
+      "packet_metadata": {
+        "stars": 477,
+        "forks": 55,
+        "license": "MIT",
+        "language": "Jupyter Notebook",
+        "updated_at": "2026-12-09T14:21:23Z",
+        "latest_release": "v0.1.1"
+      },
+      "claims": [
+        "477 / 55",
+        "113k 小时",
+        "CC BY-NC 4.0",
+        "NeuralBench（74 个任务、60 个模型）",
+        "large 308M 标注 coming soon"
+      ],
+      "proposed_scores": {
+        "usage": 6,
+        "deployment": 4,
+        "learning": 8
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "Shimku/OSoniPodNano",
+      "description": "Android 1.6-4.4, Sailfish OS, Linux and an on-device chatbot on the iPod nano 7G",
+      "deep_report": "projects/ai-agent/osonipodnano.md",
+      "packet_metadata": {
+        "stars": 38,
+        "forks": 2,
+        "license": "MIT",
+        "language": "Python",
+        "updated_at": "2026-12-07T20:26:35Z",
+        "latest_release": "v1.0"
+      },
+      "claims": [
+        "38 / 2",
+        "64MB 内存",
+        "2–3 token/s",
+        "按住 Home 2 秒",
+        "v1.0"
+      ],
+      "proposed_scores": {
+        "usage": 4,
+        "deployment": 3,
+        "learning": 8
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "second-moment-ai/shmem",
+      "description": "Portable, human-readable long-term memory for LLM agents",
+      "deep_report": "projects/ai-agent/shmem.md",
+      "packet_metadata": {
+        "stars": 15,
+        "forks": 0,
+        "license": "Apache-2.0",
+        "language": "Go",
+        "updated_at": "2026-12-09T23:56:02Z",
+        "latest_release": "v0.3.48"
+      },
+      "claims": [
+        "15 / 0",
+        "97.4%",
+        "无向量数据库",
+        "v0.3.48",
+        "open issues：64"
+      ],
+      "proposed_scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 8
+      },
+      "proposed_grade": "B",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    },
+    {
+      "repo": "FrankerRewool/franker-compiler",
+      "description": "Franker Compiler (frcc) — an independent, open-source C11 compiler infrastructure",
+      "deep_report": "projects/developer-tools/franker-compiler.md",
+      "packet_metadata": {
+        "stars": 2,
+        "forks": 0,
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "updated_at": "2026-12-08T04:39:54Z",
+        "latest_release": null
+      },
+      "claims": [
+        "2 / 0",
+        "无任何 GitHub release",
+        "19 个 crate",
+        "franker-native",
+        "仅 Linux x86-64"
+      ],
+      "proposed_scores": {
+        "usage": 3,
+        "deployment": 2,
+        "learning": 8
+      },
+      "proposed_grade": "C",
+      "kind": "regular",
+      "backfill": false,
+      "is_new": true
+    }
+  ],
+  "learning_pick": null
+}
