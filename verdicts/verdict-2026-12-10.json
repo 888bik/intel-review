@@ -1,0 +1,773 @@
+{
+  "date": "2026-12-10",
+  "run_id": "ghrec-20261210",
+  "overall": {
+    "status": "complete",
+    "expected_projects": 5,
+    "checked_projects": 5,
+    "learning_pick_checked": false,
+    "failures": []
+  },
+  "verdicts": [
+    {
+      "repo": "tanin47/programmable-tooltip",
+      "exists": true,
+      "canonical_repo": "tanin47/programmable-tooltip",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 945,
+          "verified": 946,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 28,
+          "verified": 28,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Swift",
+          "verified": "Swift",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-09T13:07:59Z",
+          "verified": "2026-12-10T04:15:48Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-09T13:07:34Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v5.0.0",
+          "verified": "v5.0.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "945 / 28",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/tanin47/programmable-tooltip",
+              "quote": "\"stargazers_count\": 946, \"forks_count\": 28"
+            }
+          ],
+          "reason": "实测 946 stars / 28 forks，与数据包 945 / 28 的误差为 0.11%（stars）与 0%（forks），均在 5% 容差内，属正常增长漂移。"
+        },
+        {
+          "claim": "不索要 Accessibility 权限",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/tanin47/programmable-tooltip/main/README.md",
+              "quote": "It's also more private: Tip runs in Apple's App Sandbox and never asks for the Accessibility permission, so it only ever sees the text you select."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/tanin47/programmable-tooltip/main/README.md",
+              "quote": "Tip runs in the App Sandbox without asking for extra permissions."
+            }
+          ],
+          "reason": "README 两处明确声明不申请 Accessibility 权限，直接支持该断言。"
+        },
+        {
+          "claim": "macOS 15 或更新",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/tanin47/programmable-tooltip/main/README.md",
+              "quote": "Requires macOS 15 or later · Download the latest release"
+            }
+          ],
+          "reason": "README 正文与徽章（macOS 15+）一致写明最低系统版本。"
+        },
+        {
+          "claim": "原样放进命令执行",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/tanin47/programmable-tooltip/main/README.md",
+              "quote": "Execute bash puts the selected text into the command exactly as it is, and bash runs the result. If the selection contains shell syntax, for example `; rm -rf ~`, bash runs that too."
+            }
+          ],
+          "reason": "README 的 WARNING 段明确说明选中文本原样拼入命令并由 bash 执行。"
+        },
+        {
+          "claim": "v5.0.0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/tanin47/programmable-tooltip/releases/latest",
+              "quote": "\"tag_name\": \"v5.0.0\", \"published_at\": \"2026-12-09T13:08:00Z\""
+            }
+          ],
+          "reason": "最新 release tag 与数据包一致。"
+        }
+      ],
+      "scores": {
+        "usage": 8,
+        "deployment": 8,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "选词即出动作的能力在 macOS 上真实可用，内置 tip + URL 模板 + 多语言 provider 脚本覆盖日常转换/检索场景，且自 2020 年持续迭代到 5.0.0，成熟度高；受限于仅 macOS 15+ 且只对走 Services 的应用生效。",
+        "deployment": "brew install programmabletooltip 或下载 .app 后自更新，无需服务端、无数据库、无付费 API，仅需在系统设置里开一次 Services 快捷键，属于低成本部署。",
+        "learning": "Swift/SwiftUI 单机 app，工程规模中等；App Sandbox + NSServices + NSUserUnixTask 的隐私架构和 provider 脚本 JSON 协议有参考价值，但整体是应用层实现，缺少复杂系统设计可学。"
+      },
+      "grade": "A",
+      "grade_reason": "功能成熟、部署极轻、许可干净（MIT）、维护活跃，是可放心推荐的效率工具；扣分项是平台锁定 macOS 15+ 与 Services 覆盖不全。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 7,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "mixed",
+        "note": "Muse 的 usage/deployment 各低 1 分：本项目零服务端依赖且 brew 一条命令可装，部署成本被低估；learning 高 1 分：源码是常规 SwiftUI 应用，缺少可迁移的复杂工程实践。等级从 B 上调到 A 的原因是元数据、许可、Release 全部核对一致且无任何维护风险信号。"
+      },
+      "flags": [
+        {
+          "code": "SHELL_INJECTION_BY_DESIGN",
+          "severity": "low",
+          "evidence": "README WARNING：选中文本原样拼入命令并交给 bash 执行，\"If the selection contains shell syntax, for example `; rm -rf ~`, bash runs that too\"。",
+          "impact": "使用 Execute bash 类 tip 时，选中恶意文本即触发任意命令执行；需要用户自行用 match rule 收窄触发条件，属设计取舍而非缺陷。"
+        }
+      ],
+      "note": "仓库自 Universal Tip 更名而来（README 徽章仍指向 tanin47/tip 的 CI 与 license 链接），API full_name 与数据包一致，无需按改名处理。五项断言全部有 README/API 直接证据。唯一需要注意的安全点是 Execute bash 的原文拼接行为。"
+    },
+    {
+      "repo": "facebookresearch/universal-brain",
+      "exists": true,
+      "canonical_repo": "facebookresearch/universal-brain",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 477,
+          "verified": 511,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 55,
+          "verified": 58,
+          "status": "mismatch"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Jupyter Notebook",
+          "verified": "Jupyter Notebook",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-09T14:21:23Z",
+          "verified": "2026-12-10T04:47:08Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-09T14:07:26Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.1.1",
+          "verified": "v0.1.1",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "477 / 55",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/facebookresearch/universal-brain",
+              "quote": "\"stargazers_count\": 511, \"forks_count\": 58"
+            }
+          ],
+          "reason": "实测 511 stars / 58 forks，误差率分别为 6.65% 与 5.17%，均超过 5% 容差，数据包数字已过期（仓库 2026-12-09 创建，一天内 star 快速增长）。"
+        },
+        {
+          "claim": "113k 小时",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/facebookresearch/universal-brain/main/README.md",
+              "quote": "**Pretrained on 113k hours** of recordings, by reconstructing masked brain signals and predicting the stimuli (text, speech, images, video)."
+            }
+          ],
+          "reason": "README Highlights 明确写出 113k 小时预训练数据量。"
+        },
+        {
+          "claim": "CC BY-NC 4.0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/facebookresearch/universal-brain/main/README.md",
+              "quote": "Code: [MIT](.../LICENSE). Weights: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (non-commercial use)."
+            }
+          ],
+          "reason": "README 明确区分代码 MIT 与权重 CC BY-NC 4.0；注意该许可只覆盖模型权重，仓库本身的 SPDX 许可为 MIT，与数据包 packet_metadata.license=MIT 不冲突。"
+        },
+        {
+          "claim": "NeuralBench（74 个任务、60 个模型）",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/facebookresearch/universal-brain/main/README.md",
+              "quote": "**First on every device** of [NeuralBench](https://facebookresearch.github.io/neuroai/stable/neuralbench) (74 tasks, 60 models)"
+            }
+          ],
+          "reason": "README 明确写出 NeuralBench 的 74 个任务、60 个模型规模；同句中的 \"First on every device\" 属宣传性排名，未单独采信。"
+        },
+        {
+          "claim": "large 308M 标注 coming soon",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/facebookresearch/universal-brain/main/README.md",
+              "quote": "| universal-brain-large (coming soon) | 24 layers, width 1024 | **308M** | 354M |"
+            }
+          ],
+          "reason": "README 模型表列出 large 版本 308M 参数并标注 coming soon。"
+        }
+      ],
+      "scores": {
+        "usage": 5,
+        "deployment": 5,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "统一架构覆盖 EEG/MEG/iEEG/fMRI/fNIRS 五类信号，对脑机接口与神经科学研究有实际价值，且提供 CPU 可跑的教程；但已发布 checkpoint 只用了部分预训练数据，权重 CC BY-NC 4.0 禁止商用，落到工程使用还有距离。",
+        "deployment": "pip install universal-brain 后权重从 Hugging Face 自动下载、无需登录，教程可在 CPU 上几分钟跑完，部署本身不难；但要求 Python 3.12+，真正做预训练还需要 Slurm 集群与 W&B，超出普通用户能力。",
+        "learning": "代码分包清晰（processor/encoder/configs/launch），配论文 PDF、五份 notebook 与 NeuralBench 评测脚本，是学习多模态生理信号建模的良好样本；但仓库刚建立、只有一个初始提交，测试与工程沉淀尚浅。"
+      },
+      "grade": "B",
+      "grade_reason": "Meta 官方研究发布，架构与文档质量高、可复现性好，适合研究与学习；但 v0.1 权重仅覆盖部分数据、权重非商用许可、且仓库创建仅一天，作为生产推荐只能给 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 6,
+          "deployment": 4,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "mixed",
+        "note": "usage 低 1 分：非商用权重与子集 checkpoint 限制了实际落地；deployment 高 1 分：pip 安装 + 权重自动下载 + CPU 教程，实际部署成本低于 4 分所暗示的水平（重成本在预训练而非使用）；learning 低 1 分：仅一个初始提交，缺少测试与工程实践沉淀。"
+      },
+      "flags": [
+        {
+          "code": "LICENSE_SCOPE_RESTRICTED",
+          "severity": "medium",
+          "evidence": "README：Code MIT，Weights CC BY-NC 4.0 (non-commercial use)；模型权重为使用主体，却带非商用限制。",
+          "impact": "任何商业化或企业内部生产使用都会落在权重许可限制内，与仓库 MIT 徽章给人的印象不同，推荐时必须显式说明。"
+        },
+        {
+          "code": "EARLY_STAGE_REPO",
+          "severity": "low",
+          "evidence": "created_at 2026-12-09T09:17:43Z，commits 仅 1 条（sdascoli \"Initial commit\"，2026-12-09T14:07:26Z）；README 注明 \"the released checkpoints (v0.1) were trained on a subset of the pretraining studies. Updated checkpoints and the large model are coming soon.\"",
+          "impact": "代码与权重均处 v0.1 早期状态，接口和结果可能变动，长期维护与 issue 响应尚无法评估。"
+        }
+      ],
+      "note": "元数据 stars/forks 已超 5% 容差（实测 511/58 对数据包 477/55），属 24 小时内快速增长导致的数据包滞后。代码 MIT 与权重 CC BY-NC 4.0 的双许可结构是本次最需要向下游强调的点。README 的 \"First on every device\" 排名与 113k 小时数据均为项目自述，未做独立验证。"
+    },
+    {
+      "repo": "Shimku/OSoniPodNano",
+      "exists": true,
+      "canonical_repo": "Shimku/OSoniPodNano",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 38,
+          "verified": 38,
+          "status": "match"
+        },
+        "forks": {
+          "packet": 2,
+          "verified": 2,
+          "status": "match"
+        },
+        "license": {
+          "packet": "MIT",
+          "verified": "MIT",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Python",
+          "verified": "Python",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-07T20:26:35Z",
+          "verified": "2026-12-09T21:49:07Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-07T19:35:02Z",
+        "days_since_last_commit": 2,
+        "latest_release": {
+          "packet": "v1.0",
+          "verified": "v1.0",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "38 / 2",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/Shimku/OSoniPodNano",
+              "quote": "\"stargazers_count\": 38, \"forks_count\": 2"
+            }
+          ],
+          "reason": "实测值与数据包完全一致。"
+        },
+        {
+          "claim": "64MB 内存",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Shimku/OSoniPodNano/main/README.md",
+              "quote": "World's smallest Android device? It weighs 31 grams and has 64 MB of RAM and a 240 x 432 screen."
+            }
+          ],
+          "reason": "README 开篇明确写出 64 MB RAM。"
+        },
+        {
+          "claim": "2–3 token/s",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Shimku/OSoniPodNano/main/README.md",
+              "quote": "| Chat | a few seconds | 2 to 3 tokens a second |"
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Shimku/OSoniPodNano/main/README.md",
+              "quote": "**Chat** runs TinyTalk 2 by TheREZOR, a 19.7 MB language model, on the iPod's own CPU at 2 to 3 tokens a second."
+            }
+          ],
+          "reason": "README 的实测表格与 Chat 段落两处一致给出 2–3 token/s。"
+        },
+        {
+          "claim": "按住 Home 2 秒",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Shimku/OSoniPodNano/main/README.md",
+              "quote": "How elegant! Hold Home for 2 seconds and you're back to your music on the usual iPod OS."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/Shimku/OSoniPodNano/main/README.md",
+              "quote": "**Everywhere:** hold Home for 2 seconds to go back to the iPod."
+            }
+          ],
+          "reason": "README 两处写明按住 Home 2 秒返回 iPod 原系统。"
+        },
+        {
+          "claim": "v1.0",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/Shimku/OSoniPodNano/releases/latest",
+              "quote": "\"tag_name\": \"v1.0\", \"name\": \"OSoniPodNano 1.0\", \"published_at\": \"2026-12-07T16:01:11Z\""
+            }
+          ],
+          "reason": "最新 release tag 与数据包一致。"
+        }
+      ],
+      "scores": {
+        "usage": 3,
+        "deployment": 2,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "把六版 Android、Sailfish OS 1.1.6、BusyBox Linux 和本地小模型塞进 iPod nano 7G，技术上很惊人，但适用人群被硬件死死限制在持有 nano 7G 的极客，且无 GPU、无网络、重启不保存，日常可用性很弱。",
+        "deployment": "必须自备 iPod nano 7G（且已装 NanoApps）+ Mac，下载 tar 包后全程命令行，镜像要在本机从 Google/Jolla 的包重新构建，Linux 路径作者自己标注 untested，门槛远高于常规项目。",
+        "learning": "在 64MB RAM、无 GPU 驱动的设备上做 Android 镜像裁剪、内核移植、内存受限的 LLM 推理，技术密度高；README 与 BUILDING.md 记录了取舍与失败原因，是难得的嵌入式/复古计算样本，但工程规范（测试、CI）几乎没有。"
+      },
+      "grade": "C",
+      "grade_reason": "技术含量与学习价值突出，但硬件绑定到单一机型、部署链路长且仅在一台 iPod 上验证、无持久化存储，作为通用推荐价值弱，按第 5 节只能给 C。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 4,
+          "deployment": 3,
+          "learning": 8
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "三个维度各低 1 分：usage 受单机型限制、deployment 需要 Mac 且镜像需自行构建（Linux 未验证）、learning 缺测试与 CI。等级判断与 Muse 一致。"
+      },
+      "flags": [
+        {
+          "code": "SINGLE_DEVICE_VERIFIED",
+          "severity": "medium",
+          "evidence": "README：\"This is a hobby project tested on one iPod.\"，且注明 \"I tested on one Mid-2015 model that also has iOSOniPodNano\"；Linux 支持标注 untested。",
+          "impact": "仅在一台 Mid-2015 nano 7G 上验证，其他批次与系统组合的行为未知，存在刷坏设备后需靠 ./start unbrick 恢复的风险。"
+        },
+        {
+          "code": "POTENTIAL_MAINTAINER_CONCENTRATION",
+          "severity": "low",
+          "evidence": "最近 5 次提交（2026-12-07）全部由 Shimku 一人提交。",
+          "impact": "仅能观察到近期提交作者集中，属潜在维护者集中风险，不能据此断言单人维护；项目创建于 2026-12-06，长期维护能力待观察。"
+        },
+        {
+          "code": "LICENSE_MIXED_PER_FILE",
+          "severity": "low",
+          "evidence": "README：\"Each source file names its licence on an SPDX-License-Identifier line: MIT (LICENSE) or GPL-2.0 (the kernel drivers and everything else built into the Linux kernel or derived from GPL programs).\"",
+          "impact": "GitHub API 只报 MIT，实际为 MIT + GPL-2.0 混合，二次分发或商用需逐文件确认，不能按纯 MIT 处理。"
+        }
+      ],
+      "note": "仓库创建于 2026-12-06，两天内已有 v1.0 release 与 5 次提交，活跃度高但历史极短。五项断言全部由 README/API 直接支持。主要风险是单机型验证与 MIT/GPL-2.0 混合许可。"
+    },
+    {
+      "repo": "second-moment-ai/shmem",
+      "exists": true,
+      "canonical_repo": "second-moment-ai/shmem",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 15,
+          "verified": 16,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Go",
+          "verified": "Go",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-09T23:56:02Z",
+          "verified": "2026-12-10T04:15:55Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-09T23:25:16Z",
+        "days_since_last_commit": 0,
+        "latest_release": {
+          "packet": "v0.3.48",
+          "verified": "v0.3.48",
+          "status": "match"
+        }
+      },
+      "claims": [
+        {
+          "claim": "15 / 0",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/second-moment-ai/shmem",
+              "quote": "\"stargazers_count\": 16, \"forks_count\": 0"
+            }
+          ],
+          "reason": "forks 一致（0），但 stars 实测 16 对数据包 15，误差率 6.25% 超过 5% 容差；绝对差仅 1 star，属小基数下的漂移，仍按规则判 false。"
+        },
+        {
+          "claim": "97.4%",
+          "result": "unverifiable",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/second-moment-ai/shmem/main/README.md",
+              "quote": "shmem answers **97.4%** correctly with Claude Fable 5.2, **94.8%** with Claude Sonnet 5.5, and **91.6%** with Claude Haiku 5.5, judged by Claude Sonnet 5 (as of 2026-12-01)."
+            }
+          ],
+          "reason": "README 确有 97.4% 的表述，但该数字来自项目自己的 benchmarks 页面、由模型自评判，属自报性能数据；GitHub 官方源无法独立复现，按第 3 节特别注意事项不判 true。"
+        },
+        {
+          "claim": "无向量数据库",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/second-moment-ai/shmem/main/README.md",
+              "quote": "**No vector database.** Retrieval fuses keyword search (FTS5/BM25), recency, and a small embedding model that runs in-process with no API key."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/second-moment-ai/shmem/main/README.md",
+              "quote": "Facts live in a single SQLite database."
+            }
+          ],
+          "reason": "README 明确声明不使用向量数据库，检索由 FTS5/BM25、recency 与进程内静态嵌入模型融合，存储为单个 SQLite 文件。"
+        },
+        {
+          "claim": "v0.3.48",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/second-moment-ai/shmem/releases/latest",
+              "quote": "\"tag_name\": \"v0.3.48\", \"published_at\": \"2026-12-09T16:18:00Z\""
+            }
+          ],
+          "reason": "最新 release tag 与数据包一致。"
+        },
+        {
+          "claim": "open issues：64",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/second-moment-ai/shmem",
+              "quote": "\"open_issues_count\": 64"
+            }
+          ],
+          "reason": "API 的 open_issues_count 恰为 64，与数据包一致。"
+        }
+      ],
+      "scores": {
+        "usage": 7,
+        "deployment": 8,
+        "learning": 7
+      },
+      "score_reasons": {
+        "usage": "给 Claude Code/Codex 等 agent 提供可引用原文的长期记忆，本地 SQLite + 单二进制 + MCP/CLI 双入口，切中真实痛点；但仍是 0.3.x、64 个 open issue，默认安装会改写多个 agent 的 hooks，落地需谨慎。",
+        "deployment": "一条 install.sh 自动装二进制、接入 agent 并导入历史，单二进制无运行时依赖、无账号、无外部服务，本地 embedding 模型自动后台下载，部署成本极低；代价是需要 C 编译器才能从源码构建（cgo/SQLite）。",
+        "learning": "Go + cgo SQLite 的工程组织清晰，FTS5/BM25 + recency + POTION 静态嵌入的融合检索与问题分类式检索预算设计有参考价值，文档分站成体系；但核心算法复杂度有限，测试与架构文档多在站点而非仓库内。"
+      },
+      "grade": "B",
+      "grade_reason": "解决真问题、部署极轻、文档体系完整，是值得关注的 agent 记忆方案；但 0.3.x 预发布状态、64 个 open issue、自报基准未经独立验证，尚不足以给 A。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 7,
+          "deployment": 8,
+          "learning": 8
+        },
+        "reported_grade": "B",
+        "assessment": "reasonable",
+        "note": "usage/deployment 与独立评分一致；learning 低 1 分，因为仓库内可读的核心是检索融合与 CLI 编排，缺少可迁移的复杂工程实践。等级判断与 Muse 一致。"
+      },
+      "flags": [
+        {
+          "code": "PRE_1_0_WITH_BACKLOG",
+          "severity": "low",
+          "evidence": "最新 release v0.3.48（2026-12-09），仓库 open_issues_count = 64，stars 仅 16。",
+          "impact": "版本处于 0.3.x 预发布阶段且 issue 积压相对项目规模偏高，接口与行为可能变动，接入生产 agent 流程需锁定版本。"
+        },
+        {
+          "code": "SELF_REPORTED_BENCHMARK",
+          "severity": "low",
+          "evidence": "README 的 97.4% 来自 shmem.secondmoment.ai/docs/latest/benchmarks/，由 Claude Sonnet 5 作为裁判，未见第三方复现。",
+          "impact": "性能数字不能作为选型依据，需要自行在自有语料上验证。"
+        },
+        {
+          "code": "AGENT_CONFIG_MUTATION",
+          "severity": "low",
+          "evidence": "README：`shmem install` \"connects every agent it finds (Claude Code, Codex, Antigravity, OpenCode) with hooks that save each session, imports the sessions they already have\"。",
+          "impact": "安装即自动改写多个 agent 的配置与 hooks 并导入历史会话，在受管环境中属于需要预先评估的副作用。"
+        }
+      ],
+      "note": "stars 从数据包的 15 涨到 16（6.25%），小基数下即触发 mismatch，但实质只是 1 颗星的漂移。核心断言（无向量数据库、v0.3.48、64 个 open issue）全部核实为真；97.4% 因属自报基准判 unverifiable。"
+    },
+    {
+      "repo": "FrankerRewool/franker-compiler",
+      "exists": true,
+      "canonical_repo": "FrankerRewool/franker-compiler",
+      "archived": false,
+      "metadata": {
+        "stars": {
+          "packet": 2,
+          "verified": 3,
+          "status": "mismatch"
+        },
+        "forks": {
+          "packet": 0,
+          "verified": 0,
+          "status": "match"
+        },
+        "license": {
+          "packet": "Apache-2.0",
+          "verified": "Apache-2.0",
+          "status": "match"
+        },
+        "language": {
+          "packet": "Rust",
+          "verified": "Rust",
+          "status": "match"
+        },
+        "updated_at": {
+          "packet": "2026-12-08T04:39:54Z",
+          "verified": "2026-12-10T04:15:21Z",
+          "status": "match"
+        },
+        "latest_commit_at": "2026-12-08T04:39:31Z",
+        "days_since_last_commit": 2,
+        "latest_release": {
+          "packet": null,
+          "verified": null,
+          "status": "none"
+        }
+      },
+      "claims": [
+        {
+          "claim": "2 / 0",
+          "result": "false",
+          "evidence": [
+            {
+              "source": "GitHub API /repos",
+              "url": "https://api.github.com/repos/FrankerRewool/franker-compiler",
+              "quote": "\"stargazers_count\": 3, \"forks_count\": 0"
+            }
+          ],
+          "reason": "forks 一致（0），stars 实测 3 对数据包 2，误差率 33% 远超 5% 容差；绝对差仅 1 star，但按规则判 false。"
+        },
+        {
+          "claim": "无任何 GitHub release",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "GitHub API /releases",
+              "url": "https://api.github.com/repos/FrankerRewool/franker-compiler/releases?per_page=3",
+              "quote": "[]（空数组）"
+            },
+            {
+              "source": "GitHub API /tags",
+              "url": "https://api.github.com/repos/FrankerRewool/franker-compiler/tags?per_page=3",
+              "quote": "[]（空数组）"
+            },
+            {
+              "source": "GitHub API /releases/latest",
+              "url": "https://api.github.com/repos/FrankerRewool/franker-compiler/releases/latest",
+              "quote": "HTTP 404 {\"message\":\"Not Found\"}"
+            }
+          ],
+          "reason": "releases 与 tags 均返回空数组，latest release 返回 404，确认仓库没有任何 Release 或 tag。"
+        },
+        {
+          "claim": "19 个 crate",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/FrankerRewool/franker-compiler/main/README.md",
+              "quote": "crates/ 下列出 frc-diagnostics、frc-lexer、frc-preprocessor、frc-ast、frc-parser、frc-sema、frc-ir、frc-ir-verifier、frc-irgen、frc-optimizer、frc-parallel、frc-incremental、frc-codegen、frc-backend-cranelift、frc-backend-native、frc-fuzz、frc-driver、frc-bench、frc-playground"
+            }
+          ],
+          "reason": "README 的 Repository layout 逐一列出 19 个 crates/ 子目录，与断言数量一致。"
+        },
+        {
+          "claim": "franker-native",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/FrankerRewool/franker-compiler/main/README.md",
+              "quote": "Machine code comes from a pluggable backend: Cranelift (default) or **franker-native**, Franker's own x86-64 register allocator, instruction encoder and ELF writer (experimental)."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/FrankerRewool/franker-compiler/main/README.md",
+              "quote": "frcc build main.c --backend franker-native"
+            }
+          ],
+          "reason": "README 明确说明 franker-native 是自有 x86-64 后端，并给出对应 CLI 参数。"
+        },
+        {
+          "claim": "仅 Linux x86-64",
+          "result": "true",
+          "evidence": [
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/FrankerRewool/franker-compiler/main/README.md",
+              "quote": "Requirements: stable Rust (1.85+), a C toolchain for linking (`gcc` or `clang` providing `cc`), Linux x86-64."
+            },
+            {
+              "source": "README",
+              "url": "https://raw.githubusercontent.com/FrankerRewool/franker-compiler/main/README.md",
+              "quote": "FRC compiles and runs a documented subset of C11 on x86-64 Linux, checked against gcc by end-to-end tests and a differential fuzzer."
+            }
+          ],
+          "reason": "README 两处明确限定 Linux x86-64 平台与 C11 子集。"
+        }
+      ],
+      "scores": {
+        "usage": 3,
+        "deployment": 2,
+        "learning": 8
+      },
+      "score_reasons": {
+        "usage": "自研 C11 编译器已有 lexer/预处理器/解析/语义/FIR/优化器/可插拔后端全链路，能编出可运行程序，但只覆盖文档化的 C11 子集、仅 Linux x86-64、无 Release，现阶段是研究与教学工具而非生产编译器。",
+        "deployment": "需自行 cargo build --release，依赖 Rust 1.85+ 与系统 cc 做链接，仅 Linux x86-64，没有任何预编译产物或包管理器分发，装完还要 frcc doctor 自检。",
+        "learning": "自有 SSA IR（FIR）、IR verifier、mem2reg/SCCP/CSE/DSE 等优化 pass、Cranelift 与自研 x86-64 后端双实现，配 ARCHITECTURE/FIR/OPTIMIZER 文档与对 gcc 的差分 fuzzer，是编译器学习的优秀素材。"
+      },
+      "grade": "C",
+      "grade_reason": "学习价值高但成熟度低：milestone 2 阶段、单一初始提交、无 Release、平台受限，作为可用工具推荐价值弱，按第 5 节给 C；其学习价值不足以单独把使用推荐抬到 B。",
+      "reported_score_review": {
+        "reported_scores": {
+          "usage": 3,
+          "deployment": 2,
+          "learning": 8
+        },
+        "reported_grade": "C",
+        "assessment": "reasonable",
+        "note": "三个维度与独立评分完全一致。README 自述 \"milestone 2 done, milestone 6 started\" 与 \"makes no claim of superiority over GCC or Clang\"，也印证了低成熟度定位。"
+      },
+      "flags": [
+        {
+          "code": "EARLY_STAGE_REPO",
+          "severity": "medium",
+          "evidence": "created_at 2026-12-08T04:34:43Z，commits 仅 1 条（FrankerRewool，2026-12-08T04:39:31Z）；releases 与 tags 均为空数组；README 状态为 \"milestone 2 done, milestone 6 started\"。",
+          "impact": "项目处于极早期且无任何发布版本，接口与实现随时可能重写，除学习外不建议依赖。"
+        },
+        {
+          "code": "PLATFORM_LIMITED",
+          "severity": "low",
+          "evidence": "README：Requirements 与状态段均限定 \"Linux x86-64\"，C11 覆盖为 \"documented subset\"。",
+          "impact": "非 Linux x86-64 环境与完整 C11 代码无法使用，评估时不能按通用 C 编译器对待。"
+        }
+      ],
+      "note": "仓库创建两天、单一初始提交、无 Release/tag，属典型极早期项目。五项断言中四项有 README 直接证据；\"2 / 0\" 因 stars 涨到 3（误差 33%）判 false。数据包 latest_release 为 null，与 API 404（无 Release）一致。"
+    }
+  ],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "数据包 learning_pick 为 null，本次未提供学习资料库推荐，按第 8 节不做核查。"
+  }
+}
