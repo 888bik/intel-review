@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-12",
+  "run_id": "ghrec-20261212",
+  "overall": {
+    "status": "failed",
+    "expected_projects": 0,
+    "checked_projects": 0,
+    "learning_pick_checked": false,
+    "failures": [
+      "PACKET_NOT_FOUND: 未找到 2026-12-12 的核查数据包，按规范未编造任何仓库或评分，verdicts 为空。",
+      "PACKET_LOOKUP_REMOTE: 首选路径 https://raw.githubusercontent.com/888bik/intel-review/main/packets/packet-2026-12-12.json 返回 HTTP 404（ghfetch 重试 2 次、web_fetch 各 1 次，均为 404，非网络抖动）。",
+      "PACKET_LOOKUP_REMOTE_API: https://api.github.com/repos/888bik/intel-review/contents/packets 列表仅到 packet-2026-12-10.json；contents/packets/packet-2026-12-11.json 与 packet-2026-12-12.json 均 404；git/trees/main?recursive=1 全量 181 条目中 2026-12-1x 只有 packets/packet-2026-12-10.json 与 verdicts/verdict-2026-12-10.json。",
+      "PACKET_LOOKUP_LOCAL: packets/ 下仅 packet-2026-11-27.json、dsh-packet-2026-11-21.json，无文件名含 2026-12-12 的 .json；packets/ 内无今天（2026-12-12）修改的 .json（最新修改时间 2026-11-27 18:28）。",
+      "PACKET_LOOKUP_DOWNLOADS: C:\\Users\\bik\\Downloads\\ 下无文件名同时含 packet 与 2026-12-12 的 .json（最近文件为 2026-12-12 12:37 的 md 文档，无 packet 文件）。",
+      "PACKET_LOOKUP_WORKSPACE: 工作区内 packet*.json 最新为 tmp/packet-2026-12-10.json，无 2026-12-11 / 2026-12-12 数据包；全盘按文件名 *2026-12-12* 搜索无结果。",
+      "NO_PROJECTS_CHECKED: 无数据包即无 repo 列表、无 claims、无 proposed_scores，未发起任何 GitHub 仓库元数据/Release/commits/README 请求，expected_projects=0，checked_projects=0。"
+    ]
+  },
+  "verdicts": [],
+  "learning_pick": {
+    "repo": null,
+    "exists": null,
+    "canonical_repo": null,
+    "owner_ok": null,
+    "archived": null,
+    "stars": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "license": {
+      "packet": null,
+      "verified": null,
+      "status": "not_applicable"
+    },
+    "flags": [],
+    "note": "未找到 2026-12-12 数据包，数据包未提供 learning_pick，无对象可核查，按第 8 节不做核查。"
+  }
+}
